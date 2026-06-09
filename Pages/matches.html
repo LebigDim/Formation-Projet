@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BetZone - Matchs</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/matches.css">
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span>BetZone</span>
+    </div>
+
+    <nav>
+        <a href="Index.html">🏠 Home</a>
+        <a class="active" href="matches.html">🏆 Matchs</a>
+        <a href="#">📊 Classement</a>
+        <a href="#">🎁 Boutique</a>
+        <a href="#">👤 Profil</a>
+    </nav>
+
+    <div class="auth-user">
+        <div class="points-badge">
+            <span>⚡</span>
+            <span>340 pts</span>
+        </div>
+        <div class="avatar-circle">DV</div>
+    </div>
+
+
+  </header>
+
+  <main class="matches-container">
+
+    <section class="page-header">
+      <div class="header-left">
+        <h1>Matchs du Jour</h1>
+        <p>Choisissez un match et faites votre pronostic pour gagner des points</p>
+      </div>
+      <div class="header-right">
+        <span class="date-badge">📅 Mardi, 2 Juillet 2026</span>
+      </div>
+    </section>
+
+    <section class="filters-bar">
+      <div class="category-buttons">
+        <button class="cat-btn active">Tous</button>
+        <button class="cat-btn inactive">Ligue 1</button>
+      </div>
+   
+    </section>
+
+    <section class="matches-grid">
+
+      <!-- Card 1: Paris vs OM - Live -->
+      <div class="match-card">
+        <div class="card-header">
+          <span class="league-badge">Ligue 1</span>
+          <span class="status-badge live">En cours</span>
+        </div>
+
+        <div class="teams-area">
+          <div class="team">
+            <div class="team-badge">PSG</div>
+            <p>Paris</p>
+          </div>
+
+          <div class="score-center">
+            <span class="score-text">2 - 1</span>
+            <span class="score-time">67'</span>
+          </div>
+
+          <div class="team">
+            <div class="team-badge">OM</div>
+            <p>Marseille</p>
+          </div>
+        </div>
+
+        <a href="pronostic.html?match=psg-om" class="card-action-btn">Pronostiquer →</a>
+      </div>
+
+      <!-- Card 2: Nice vs Monaco - Upcoming -->
+      <div class="match-card">
+        <div class="card-header">
+          <span class="league-badge">Ligue 1</span>
+          <span class="status-badge upcoming">A venir</span>
+        </div>
+
+        <div class="teams-area">
+          <div class="team">
+            <div class="team-badge">NIC</div>
+            <p>Nice</p>
+          </div>
+
+          <div class="score-center">
+            <span class="time-text">18:30</span>
+            <span class="time-label">Demain</span>
+          </div>
+
+          <div class="team">
+            <div class="team-badge">ASM</div>
+            <p>Monaco</p>
+          </div>
+        </div>
+
+        <a href="pronostic.html?match=nice-monaco" class="card-action-btn">Pronostiquer →</a>
+      </div>
+
+      <!-- Card 3: Lyon vs Lille - Upcoming (Copy from mockup) -->
+      <div class="match-card">
+        <div class="card-header">
+          <span class="league-badge">Ligue 1</span>
+          <span class="status-badge upcoming">A venir</span>
+        </div>
+
+        <div class="teams-area">
+          <div class="team">
+            <div class="team-badge">OL</div>
+            <p>Lyon</p>
+          </div>
+
+          <div class="score-center">
+            <span class="score-text">2 - 1</span>
+            <span class="score-time">67'</span>
+          </div>
+
+          <div class="team">
+            <div class="team-badge">LIL</div>
+            <p>Lille</p>
+          </div>
+        </div>
+
+        <a href="pronostic.html?match=lyon-lille" class="card-action-btn">Pronostiquer →</a>
+      </div>
+
+      <!-- Card 4: Brest vs Strasbourg - Live (Copy from mockup) -->
+      <div class="match-card">
+        <div class="card-header">
+          <span class="league-badge">Ligue 1</span>
+          <span class="status-badge live">En cours</span>
+        </div>
+
+        <div class="teams-area">
+          <div class="team">
+            <div class="team-badge">BST</div>
+            <p>Brest</p>
+          </div>
+
+          <div class="score-center">
+            <span class="score-text">2 - 1</span>
+            <span class="score-time">67'</span>
+          </div>
+
+          <div class="team">
+            <div class="team-badge">RCS</div>
+            <p>Strasbourg</p>
+          </div>
+        </div>
+
+        <a href="pronostic.html?match=brest-strasbourg" class="card-action-btn">Pronostiquer →</a>
+      </div>
+
+      <!-- Card 5: Renne vs Lens - Upcoming -->
+      <div class="match-card">
+        <div class="card-header">
+          <span class="league-badge">Ligue 1</span>
+          <span class="status-badge upcoming">A venir</span>
+        </div>
+
+        <div class="teams-area">
+          <div class="team">
+            <div class="team-badge">REN</div>
+            <p>Renne</p>
+          </div>
+
+          <div class="score-center">
+            <span class="score-text">2 - 1</span>
+            <span class="score-time">67'</span>
+          </div>
+
+          <div class="team">
+            <div class="team-badge">RCL</div>
+            <p>Lens</p>
+          </div>
+        </div>
+
+        <a href="pronostic.html?match=renne-lens" class="card-action-btn">Pronostiquer →</a>
+      </div>
+
+      <!-- Card 6: Le Havre vs Saint-etienne - Finished -->
+      <div class="match-card">
+        <div class="card-header">
+          <span class="league-badge">Ligue 1</span>
+          <span class="status-badge finished">✓ Terminé</span>
+        </div>
+
+        <div class="teams-area">
+          <div class="team">
+            <div class="team-badge alt">LHV</div>
+            <p>Le Havre</p>
+          </div>
+
+          <div class="score-center">
+            <span class="score-text">3 - 0</span>
+            <span class="time-label">FT</span>
+          </div>
+
+          <div class="team">
+            <div class="team-badge alt">STE</div>
+            <p>Saint-etienne</p>
+          </div>
+        </div>
+
+        <button class="card-action-btn disabled" disabled>Terminé</button>
+      </div>
+
+    </section>
+
+    <!-- Pagination footer -->
+    <section class="pagination-row">
+      <div class="pagination-info">
+        Affichage 1-6 sur 24 matchs
+      </div>
+      <div class="pagination-controls">
+        <button class="pag-btn">&lt;</button>
+        <button class="pag-btn active">1</button>
+        <button class="pag-btn">2</button>
+        <button class="pag-btn">3</button>
+        <button class="pag-btn">4</button>
+        <button class="pag-btn">&gt;</button>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

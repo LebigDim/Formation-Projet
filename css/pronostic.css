@@ -1,0 +1,104 @@
+/* pronostic.css - Page specific styling for pronostic.html */
+
+/* Container for the pronostic form */
+.pronostic-container {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 12px 24px rgba(255, 107, 43, 0.06);
+  border: 1px solid #ffdcd0;
+}
+
+.pronostic-header h1 {
+  font-size: 36px;
+  color: #ff6b2b;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.pronostic-header p {
+  color: #666;
+  font-size: 15px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #444;
+}
+
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: #ff6b2b;
+}
+
+/* Match information section */
+.match-info {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.match-info h2 {
+  font-size: 28px;
+  color: #ff6b2b;
+  margin-bottom: 12px;
+}
+
+.match-info input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.match-info input:focus {
+  outline: none;
+  border-color: #ff6b2b;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px 20px;
+  background: #ff6b2b;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.submit-btn:hover {
+  background: #e05318;
+}
+
+@media (max-width: 600px) {
+  .pronostic-container {
+    margin: 30px 15px;
+    padding: 20px;
+  }
+  .pronostic-header h1 {
+    font-size: 28px;
+  }
+}
