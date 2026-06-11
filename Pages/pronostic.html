@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BetZone - Pronostiquer</title>
+  <title>BetZone - Pronostic</title>
+  <meta name="description" content="Placez votre pronostic sur le match sélectionné. Choisissez le résultat et misez vos points sur BetZone." />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/pronostic.css" />
-  <!-- SEO meta -->
-  <meta name="description" content="Placez vos pronostics sur les matchs du jour avec BetZone. Interface claire, navigation fluide et points à gagner." />
 </head>
 <body>
+
+  <!-- HEADER -->
   <header>
     <div class="logo">
       <span class="logo-icon">⚡</span>
@@ -17,88 +18,287 @@
     </div>
     <nav>
       <a href="Index.html">🏠 Home</a>
-      <a href="matches.html">🏆 Matchs</a>
-      <a href="#">📊 Classement</a>
-      <a href="#">🎁 Boutique</a>
-      <a href="#">👤 Profil</a>
+      <a href="matches.html" class="active">🏆 Matchs</a>
+      <a href="classement.html">📊 Classement</a>
+      <a href="profil.html">👤 Profil</a>
     </nav>
     <div class="auth-user">
       <div class="points-badge">
         <span>⚡</span>
-        <span>340 pts</span>
+        <span id="headerPoints">340 pts</span>
       </div>
       <div class="avatar-circle">DV</div>
     </div>
   </header>
 
-  <main class="pronostic-container">
-        <div id="matchInfo" class="match-info"></div>
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="matches.html">Matchs</a>
+    <span class="bc-sep">›</span>
+    <span id="bcTeams">PSG VS Real Madrid</span>
+    <span class="bc-sep">›</span>
+    <span>Pronostic</span>
+  </div>
 
-    <section class="pronostic-form">
-      <form id="predictionForm">
-          <div class="form-group" style="display:none;">
-            <label for="matchSelect">Match</label>
-            <select id="matchSelect" name="match" required>
-              <option value="" disabled selected>Choisir un match</option>
-              <option value="psg-om">Paris SG vs Olympique de Marseille</option>
-              <option value="nice-monaco">Nice vs Monaco</option>
-              <option value="lyon-lille">Lyon vs Lille</option>
-              <option value="brest-strasbourg">Brest vs Strasbourg</option>
-              <option value="renne-lens">Rennes vs Lens</option>
-            </select>
+  <main class="pronostic-page">
+
+    <!-- MATCH CARD -->
+    <section class="match-banner">
+      <div class="match-meta">
+        <span class="league-pill" id="leagueName">Ligue 1</span>
+        <span class="match-datetime" id="matchDatetime">📅 Mardi 2 Juillet 2026 · 21:00</span>
+      </div>
+
+      <div class="matchup">
+        <!-- Team 1 -->
+        <div class="matchup-team" id="team1Side">
+          <div class="club-logo" id="logo1">
+            <span id="badge1">PSG</span>
           </div>
-        <div class="form-group">
-          <label for="prediction">Pronostic</label>
-          <select id="prediction" name="prediction" required>
-            <option value="" disabled selected>Choisir un résultat</option>
-            <option value="home_win">Victoire à domicile</option>
-            <option value="draw">Match nul</option>
-            <option value="away_win">Victoire à l'extérieur</option>
-          </select>
+          <p class="club-name" id="team1Name">Paris SG</p>
         </div>
-        <button type="submit" class="submit-btn">Valider le pronostic</button>
-      </form>
+
+        <!-- VS -->
+        <div class="vs-block">
+          <span class="vs-text">VS</span>
+        </div>
+
+        <!-- Team 2 -->
+        <div class="matchup-team" id="team2Side">
+          <div class="club-logo" id="logo2">
+            <span id="badge2">OM</span>
+          </div>
+          <p class="club-name" id="team2Name">Marseille</p>
+        </div>
+      </div>
     </section>
+
+    <!-- STEP 1: PREDICTION CHOICE -->
+    <section class="prediction-section">
+      <div class="step-label">
+        <span class="step-number">Étape 1</span>
+        <span class="step-desc">Choisissez votre pronostic</span>
+      </div>
+
+      <div class="choice-cards">
+        <!-- Option 1: Team 1 wins -->
+        <div class="choice-card" id="choice-1" data-value="home_win" onclick="selectChoice(this)">
+          <div class="choice-num">1</div>
+          <p class="choice-label" id="choiceLabel1">Victoire équipe 1</p>
+          <div class="choice-pts">⚡ +5 pts</div>
+        </div>
+
+        <!-- Option X: Draw -->
+        <div class="choice-card" id="choice-X" data-value="draw" onclick="selectChoice(this)">
+          <div class="choice-num">X</div>
+          <p class="choice-label">Match nul</p>
+          <div class="choice-pts">⚡ +5 pts</div>
+        </div>
+
+        <!-- Option 2: Team 2 wins -->
+        <div class="choice-card" id="choice-2" data-value="away_win" onclick="selectChoice(this)">
+          <div class="choice-num">2</div>
+          <p class="choice-label" id="choiceLabel2">Victoire équipe 2</p>
+          <div class="choice-pts">⚡ +5 pts</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKET RECAP -->
+    <section class="ticket-section">
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <span class="ticket-title">🎫 Récap du pronostic</span>
+          <span class="ticket-container-label">Mon ticket</span>
+        </div>
+
+        <div class="ticket-row">
+          <span class="ticket-key">Ta prédiction</span>
+          <span class="ticket-value prediction-display" id="predictionDisplay">
+            <span class="dot-indicator"></span>
+            <span id="predictionText">— Aucune sélection —</span>
+          </span>
+        </div>
+
+        <div class="ticket-divider"></div>
+
+        <!-- STEP 2: Points to play -->
+        <div class="ticket-row stake-row">
+          <span class="ticket-key">Points en jeu</span>
+          <div class="stake-buttons">
+            <button class="stake-btn" id="stake5" onclick="selectStake(5)">5 pts</button>
+            <button class="stake-btn" id="stake10" onclick="selectStake(10)">10 pts</button>
+          </div>
+        </div>
+
+        <div class="ticket-row">
+          <span class="ticket-key">Gain potentiel</span>
+          <span class="ticket-value gain-value" id="gainValue">— pts si victoire</span>
+        </div>
+
+        <div class="ticket-divider"></div>
+
+        <div class="ticket-footer-note">
+          Les pronostics sont verrouillés 15 minutes avant le coup d'envoi. Aucune modification possible après validation.
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBMIT BUTTON -->
+    <div class="submit-wrapper">
+      <button class="validate-btn" id="validateBtn" onclick="submitPronostic()" disabled>
+        <span>⚡</span> Valider mon pronostic
+      </button>
+    </div>
+
   </main>
 
-    <script>
-      // Data for matches
-      const matchData = {
-        'psg-om': {team1: 'Paris SG', team2: 'Olympique de Marseille'},
-        'nice-monaco': {team1: 'Nice', team2: 'Monaco'},
-        'lyon-lille': {team1: 'Lyon', team2: 'Lille'},
-        'brest-strasbourg': {team1: 'Brest', team2: 'Strasbourg'},
-        'renne-lens': {team1: 'Rennes', team2: 'Lens'}
+  <script>
+    // ─── Match data ───────────────────────────────────────────────────────────
+    const matchData = {
+      'psg-om': {
+        team1: 'Paris SG', badge1: 'PSG',
+        team2: 'Marseille', badge2: 'OM',
+        league: 'Ligue 1', datetime: '📅 Mardi 2 Juillet 2026 · 21:00',
+        color1: '#004170', color2: '#00A8E0'
+      },
+      'nice-monaco': {
+        team1: 'Nice', badge1: 'NIC',
+        team2: 'Monaco', badge2: 'ASM',
+        league: 'Ligue 1', datetime: '📅 Mercredi 3 Juillet 2026 · 18:30',
+        color1: '#D50032', color2: '#E31837'
+      },
+      'lyon-lille': {
+        team1: 'Lyon', badge1: 'OL',
+        team2: 'Lille', badge2: 'LIL',
+        league: 'Ligue 1', datetime: '📅 Mercredi 3 Juillet 2026 · 20:00',
+        color1: '#003399', color2: '#FF0000'
+      },
+      'brest-strasbourg': {
+        team1: 'Brest', badge1: 'BST',
+        team2: 'Strasbourg', badge2: 'RCS',
+        league: 'Ligue 1', datetime: '📅 Jeudi 4 Juillet 2026 · 19:00',
+        color1: '#EE2D22', color2: '#0052A1'
+      },
+      'renne-lens': {
+        team1: 'Rennes', badge1: 'REN',
+        team2: 'Lens', badge2: 'RCL',
+        league: 'Ligue 1', datetime: '📅 Jeudi 4 Juillet 2026 · 21:00',
+        color1: '#CC0000', color2: '#FFD700'
+      }
+    };
+
+    // ─── State ────────────────────────────────────────────────────────────────
+    let selectedChoice = null;
+    let selectedStake  = null;
+    let currentMatch   = null;
+
+    // ─── Init from URL ────────────────────────────────────────────────────────
+    const urlParams      = new URLSearchParams(window.location.search);
+    const matchKey       = urlParams.get('match');
+
+    if (matchKey && matchData[matchKey]) {
+      currentMatch = matchData[matchKey];
+      const m = currentMatch;
+
+      document.getElementById('team1Name').textContent    = m.team1;
+      document.getElementById('team2Name').textContent    = m.team2;
+      document.getElementById('badge1').textContent       = m.badge1;
+      document.getElementById('badge2').textContent       = m.badge2;
+      document.getElementById('logo1').style.background   = m.color1;
+      document.getElementById('logo2').style.background   = m.color2;
+      document.getElementById('leagueName').textContent   = m.league;
+      document.getElementById('matchDatetime').textContent = m.datetime;
+      document.getElementById('bcTeams').textContent       = `${m.team1} VS ${m.team2}`;
+
+      document.getElementById('choiceLabel1').textContent = `Victoire ${m.team1}`;
+      document.getElementById('choiceLabel2').textContent = `Victoire ${m.team2}`;
+
+      document.title = `BetZone · ${m.team1} vs ${m.team2}`;
+    }
+
+    // ─── Select prediction ────────────────────────────────────────────────────
+    function selectChoice(el) {
+      document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedChoice = el.dataset.value;
+
+      // Update ticket
+      const labelMap = {
+        home_win : currentMatch ? `Victoire ${currentMatch.team1}` : 'Victoire équipe 1',
+        draw     : 'Match nul',
+        away_win : currentMatch ? `Victoire ${currentMatch.team2}` : 'Victoire équipe 2',
+      };
+      document.getElementById('predictionText').textContent = labelMap[selectedChoice];
+      document.querySelector('.dot-indicator').style.background = '#ff6b2b';
+      updateGain();
+      checkValid();
+    }
+
+    // ─── Select stake ─────────────────────────────────────────────────────────
+    function selectStake(pts) {
+      document.querySelectorAll('.stake-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`stake${pts}`).classList.add('active');
+      selectedStake = pts;
+      updateGain();
+      checkValid();
+    }
+
+    // ─── Update gain display ──────────────────────────────────────────────────
+    function updateGain() {
+      const gainEl = document.getElementById('gainValue');
+      if (selectedStake) {
+        gainEl.textContent = `${selectedStake * 2} pts si victoire ✨`;
+        gainEl.classList.add('has-value');
+      } else {
+        gainEl.textContent = '— pts si victoire';
+        gainEl.classList.remove('has-value');
+      }
+    }
+
+    // ─── Enable submit ────────────────────────────────────────────────────────
+    function checkValid() {
+      const btn = document.getElementById('validateBtn');
+      if (selectedChoice && selectedStake) {
+        btn.disabled = false;
+        btn.classList.add('ready');
+      } else {
+        btn.disabled = true;
+        btn.classList.remove('ready');
+      }
+    }
+
+    // ─── Submit ───────────────────────────────────────────────────────────────
+    function submitPronostic() {
+      if (!selectedChoice || !selectedStake) return;
+      const labelMap = {
+        home_win : currentMatch ? `Victoire ${currentMatch.team1}` : 'Victoire équipe 1',
+        draw     : 'Match nul',
+        away_win : currentMatch ? `Victoire ${currentMatch.team2}` : 'Victoire équipe 2',
       };
 
-      const form = document.getElementById('predictionForm');
-      const urlParams = new URLSearchParams(window.location.search);
-      const selectedMatch = urlParams.get('match');
+      // Show confirmation overlay
+      const overlay = document.getElementById('confirmOverlay');
+      document.getElementById('confirmMsg').innerHTML =
+        `<strong>${labelMap[selectedChoice]}</strong><br>${selectedStake} pts misés · gain potentiel <strong>${selectedStake * 2} pts</strong>`;
+      overlay.classList.add('show');
+    }
 
-      // Populate match info if query param present
-      const matchInfoDiv = document.getElementById('matchInfo');
-      if (selectedMatch && matchData[selectedMatch]) {
-        const {team1, team2} = matchData[selectedMatch];
-        matchInfoDiv.innerHTML = `
-          <h2>${team1} vs ${team2}</h2>
-          <div class="form-group">
-            <label for="betAmount">Mise (points)</label>
-            <input type="number" id="betAmount" name="bet" min="1" placeholder="Entrez le nombre de points" required />
-          </div>`;
-        // set hidden match value
-        const matchSelect = document.getElementById('matchSelect');
-        if (matchSelect) matchSelect.value = selectedMatch;
-      }
+    function closeConfirm() {
+      document.getElementById('confirmOverlay').classList.remove('show');
+      window.location.href = 'matches.html';
+    }
+  </script>
 
-      form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const match = urlParams.get('match') || document.getElementById('matchSelect').value;
-        const prediction = document.getElementById('prediction').value;
-        const bet = document.getElementById('betAmount') ? document.getElementById('betAmount').value : null;
-        alert(`Pronostic enregistré!\nMatch: ${match}\nRésultat: ${prediction}\nMise: ${bet ? bet + ' pts' : 'N/A'}`);
-        this.reset();
-        if (matchInfoDiv) matchInfoDiv.innerHTML = '';
-      });
-    </script>
+  <!-- Confirmation overlay -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-card">
+      <div class="confirm-icon">✅</div>
+      <h3>Pronostic validé !</h3>
+      <p id="confirmMsg"></p>
+      <button class="validate-btn ready" onclick="closeConfirm()">Retour aux matchs</button>
+    </div>
+  </div>
+
 </body>
 </html>

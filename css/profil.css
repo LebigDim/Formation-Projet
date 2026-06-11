@@ -1,0 +1,527 @@
+/* ============================================================
+   classement.css — Page Classement / Profil · BetZone DA
+   ============================================================ */
+
+/* ── Shared header extras ──────────────────────────────────── */
+body { background: #f5f7fa; color: #333; }
+
+.auth-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.points-badge {
+  background: #fff2ea;
+  color: #ff6b2b;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(255,107,43,0.08);
+}
+
+.avatar-circle {
+  background: #eaeaea;
+  color: #666;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  border: 1px solid #ddd;
+}
+
+/* ── Page layout ───────────────────────────────────────────── */
+.profil-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 30px 60px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LEFT — Profile Column
+   ═══════════════════════════════════════════════════════════ */
+.profile-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Profile Card */
+.profile-card {
+  background: white;
+  border-radius: 22px;
+  padding: 32px 24px 28px;
+  border: 1px solid #ffdcd0;
+  box-shadow: 0 12px 32px rgba(255,107,43,0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative top gradient strip */
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #ff6b2b, #ffb899, #ff6b2b);
+}
+
+/* Avatar */
+.profile-avatar-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.profile-avatar {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b2b, #ff8c42);
+  color: white;
+  font-size: 26px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(255,107,43,0.30);
+  position: relative;
+  z-index: 1;
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2.5px dashed #ffb899;
+  animation: spin 12s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.online-dot {
+  position: absolute;
+  bottom: 4px; right: 4px;
+  width: 14px; height: 14px;
+  background: #2ec4b6;
+  border-radius: 50%;
+  border: 2.5px solid white;
+  z-index: 2;
+}
+
+/* Name & rank */
+.profile-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.profile-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff2ea;
+  color: #ff6b2b;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+/* Big points display */
+.profile-pts-big {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.pts-num {
+  font-size: 42px;
+  font-weight: 900;
+  color: #ff6b2b;
+  line-height: 1;
+}
+
+.pts-label {
+  font-size: 14px;
+  color: #aaa;
+  font-weight: 600;
+}
+
+/* Divider */
+.profile-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f0ede8, transparent);
+  margin-bottom: 18px;
+}
+
+/* Mini stats */
+.mini-stats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  justify-content: space-around;
+}
+
+.mini-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.mini-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: #333;
+}
+
+.mini-key {
+  font-size: 11px;
+  color: #aaa;
+  font-weight: 600;
+}
+
+.mini-stat-sep {
+  width: 1px;
+  height: 32px;
+  background: #f0ede8;
+}
+
+/* Vitrine Card */
+.vitrine-card {
+  background: white;
+  border-radius: 22px;
+  padding: 22px 22px 20px;
+  border: 1px solid #ffdcd0;
+  box-shadow: 0 12px 32px rgba(255,107,43,0.07);
+}
+
+.vitrine-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.vitrine-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #222;
+}
+
+.vitrine-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ff6b2b;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.vitrine-link:hover { opacity: 0.75; }
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.badge-item {
+  height: 54px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.badge-item.earned {
+  background: #fff2ea;
+  border: 1.5px solid #ffdcd0;
+}
+.badge-item.earned:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255,107,43,0.18);
+}
+
+.badge-item.locked {
+  background: #f5f5f5;
+  border: 1.5px solid #eee;
+  filter: grayscale(0.5);
+  opacity: 0.55;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RIGHT — Stats Column
+   ═══════════════════════════════════════════════════════════ */
+.stats-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Stat Cards Row ─────────────────────────────────────────── */
+.stat-cards-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px 18px 18px;
+  border: 1px solid #ffdcd0;
+  box-shadow: 0 8px 24px rgba(255,107,43,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(255,107,43,0.12);
+}
+
+.stat-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.stat-icon.orange  { background: #fff2ea; }
+.stat-icon.green   { background: #eafaf1; }
+.stat-icon.blue    { background: #eaf3ff; }
+.stat-icon.purple  { background: #f3eaff; }
+
+.stat-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: #222;
+  line-height: 1;
+}
+
+.stat-desc {
+  font-size: 12px;
+  color: #aaa;
+  font-weight: 600;
+}
+
+/* ── History Card ───────────────────────────────────────────── */
+.history-card {
+  background: white;
+  border-radius: 22px;
+  padding: 26px 28px;
+  border: 1px solid #ffdcd0;
+  box-shadow: 0 12px 32px rgba(255,107,43,0.07);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.history-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.history-sub {
+  font-size: 12px;
+  color: #aaa;
+  font-weight: 600;
+}
+
+.voir-tout {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ff6b2b;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+.voir-tout:hover { opacity: 0.75; }
+
+/* Table */
+.history-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid #f5f0eb;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.history-table thead {
+  background: #fdf9f7;
+}
+
+.history-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 800;
+  color: #bbb;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid #f5f0eb;
+}
+
+.history-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #fdf9f7;
+  color: #444;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.history-table tr:last-child td { border-bottom: none; }
+
+.history-table tbody tr {
+  transition: background 0.2s;
+}
+.history-table tbody tr:hover { background: #fffaf7; }
+
+.match-rank { margin-right: 6px; }
+
+/* Result badges */
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.result-badge.correct {
+  background: #eafaf1;
+  color: #27ae60;
+  border: 1px solid #c3f0d0;
+}
+
+.result-badge.incorrect {
+  background: #fef0f0;
+  color: #e74c3c;
+  border: 1px solid #fad5d5;
+}
+
+/* Points column */
+.pts-col {
+  font-weight: 900;
+  font-size: 15px;
+}
+.pts-col.plus { color: #27ae60; }
+.pts-col.zero { color: #bbb; }
+
+/* ── Chart Card ─────────────────────────────────────────────── */
+.chart-card {
+  background: white;
+  border-radius: 22px;
+  padding: 26px 28px;
+  border: 1px solid #ffdcd0;
+  box-shadow: 0 12px 32px rgba(255,107,43,0.07);
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.chart-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.chart-sub {
+  font-size: 12px;
+  color: #aaa;
+  font-weight: 600;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #888;
+  font-weight: 600;
+}
+
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.orange-dot { background: #ff6b2b; }
+
+.chart-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.chart-wrap canvas {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .classement-page {
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+    padding: 24px 20px 50px;
+  }
+  .stat-cards-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .classement-page {
+    grid-template-columns: 1fr;
+    padding: 20px 16px 50px;
+  }
+  .profile-card { padding: 24px 18px 22px; }
+  .stat-cards-row { grid-template-columns: repeat(2, 1fr); }
+  .history-card, .chart-card { padding: 20px 16px; }
+}
+
+@media (max-width: 480px) {
+  .stat-cards-row { grid-template-columns: 1fr; }
+}
