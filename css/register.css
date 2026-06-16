@@ -1,0 +1,12 @@
+@import url("login.css");
+
+/* Styles spécifiques à la page d'inscription si nécessaire */
+.auth-card label {
+  margin-top: 4px;
+}
+.input-box {
+  margin-bottom: 12px;
+}
+.form-options {
+  margin-bottom: 14px;
+}
