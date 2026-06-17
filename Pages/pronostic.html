@@ -14,18 +14,18 @@
   <!-- HEADER -->
   <header>
     <div class="logo">
-      <span class="logo-icon">⚡</span>
+      <span class="logo-icon"><img src="../images/icons/lightning.svg" class="logo-icon-img" alt=""></span>
       <span>BetZone</span>
     </div>
     <nav>
-      <a href="Index.html">🏠 Home</a>
-      <a href="matches.html" class="active">🏆 Matchs</a>
-      <a href="classement.html">📊 Classement</a>
-      <a href="profil.html">👤 Profil</a>
+      <a href="Index.html"><img src="../images/icons/home.svg" class="nav-icon" alt=""> Home</a>
+      <a href="matches.html" class="active"><img src="../images/icons/trophy.svg" class="nav-icon" alt=""> Matchs</a>
+      <a href="classement.html"><img src="../images/icons/chart.svg" class="nav-icon" alt=""> Classement</a>
+      <a href="profil.html"><img src="../images/icons/user.svg" class="nav-icon" alt=""> Profil</a>
     </nav>
     <div class="auth-user">
       <div class="points-badge">
-        <span>⚡</span>
+        <img src="../images/icons/lightning.svg" class="icon-sm" alt="">
         <span id="headerPoints">340 pts</span>
       </div>
       <div class="avatar-circle">DV</div>
@@ -47,7 +47,7 @@
     <section class="match-banner">
       <div class="match-meta">
         <span class="league-pill" id="leagueName">Ligue 1</span>
-        <span class="match-datetime" id="matchDatetime">📅 Mardi 2 Juillet 2026 · 21:00</span>
+        <span class="match-datetime"><img src="../images/icons/calendar.svg" class="icon-xs" alt=""> <span id="matchDatetime">Mardi 2 Juillet 2026 · 21:00</span></span>
       </div>
 
       <div class="matchup">
@@ -86,21 +86,21 @@
         <div class="choice-card" id="choice-1" data-value="home_win" onclick="selectChoice(this)">
           <div class="choice-num">1</div>
           <p class="choice-label" id="choiceLabel1">Victoire équipe 1</p>
-          <div class="choice-pts">⚡ +5 pts</div>
+          <div class="choice-pts"><img src="../images/icons/lightning.svg" class="icon-xs" alt=""> +5 pts</div>
         </div>
 
         <!-- Option X: Draw -->
         <div class="choice-card" id="choice-X" data-value="draw" onclick="selectChoice(this)">
           <div class="choice-num">X</div>
           <p class="choice-label">Match nul</p>
-          <div class="choice-pts">⚡ +5 pts</div>
+          <div class="choice-pts"><img src="../images/icons/lightning.svg" class="icon-xs" alt=""> +5 pts</div>
         </div>
 
         <!-- Option 2: Team 2 wins -->
         <div class="choice-card" id="choice-2" data-value="away_win" onclick="selectChoice(this)">
           <div class="choice-num">2</div>
           <p class="choice-label" id="choiceLabel2">Victoire équipe 2</p>
-          <div class="choice-pts">⚡ +5 pts</div>
+          <div class="choice-pts"><img src="../images/icons/lightning.svg" class="icon-xs" alt=""> +5 pts</div>
         </div>
       </div>
     </section>
@@ -109,7 +109,7 @@
     <section class="ticket-section">
       <div class="ticket-card">
         <div class="ticket-header">
-          <span class="ticket-title">🎫 Récap du pronostic</span>
+          <span class="ticket-title"><img src="../images/icons/ticket.svg" class="icon-sm" alt=""> Récap du pronostic</span>
           <span class="ticket-container-label">Mon ticket</span>
         </div>
 
@@ -148,7 +148,7 @@
     <!-- SUBMIT BUTTON -->
     <div class="submit-wrapper">
       <button class="validate-btn" id="validateBtn" onclick="submitPronostic()" disabled>
-        <span>⚡</span> Valider mon pronostic
+        <img src="../images/icons/lightning.svg" class="btn-icon" alt=""> Valider mon pronostic
       </button>
     </div>
 
@@ -160,31 +160,31 @@
       'psg-om': {
         team1: 'Paris SG', badge1: 'PSG',
         team2: 'Marseille', badge2: 'OM',
-        league: 'Ligue 1', datetime: '📅 Mardi 2 Juillet 2026 · 21:00',
+        league: 'Ligue 1', datetime: 'Mardi 2 Juillet 2026 · 21:00',
         color1: '#004170', color2: '#00A8E0'
       },
       'nice-monaco': {
         team1: 'Nice', badge1: 'NIC',
         team2: 'Monaco', badge2: 'ASM',
-        league: 'Ligue 1', datetime: '📅 Mercredi 3 Juillet 2026 · 18:30',
+        league: 'Ligue 1', datetime: 'Mercredi 3 Juillet 2026 · 18:30',
         color1: '#D50032', color2: '#E31837'
       },
       'lyon-lille': {
         team1: 'Lyon', badge1: 'OL',
         team2: 'Lille', badge2: 'LIL',
-        league: 'Ligue 1', datetime: '📅 Mercredi 3 Juillet 2026 · 20:00',
+        league: 'Ligue 1', datetime: 'Mercredi 3 Juillet 2026 · 20:00',
         color1: '#003399', color2: '#FF0000'
       },
       'brest-strasbourg': {
         team1: 'Brest', badge1: 'BST',
         team2: 'Strasbourg', badge2: 'RCS',
-        league: 'Ligue 1', datetime: '📅 Jeudi 4 Juillet 2026 · 19:00',
+        league: 'Ligue 1', datetime: 'Jeudi 4 Juillet 2026 · 19:00',
         color1: '#EE2D22', color2: '#0052A1'
       },
       'renne-lens': {
         team1: 'Rennes', badge1: 'REN',
         team2: 'Lens', badge2: 'RCL',
-        league: 'Ligue 1', datetime: '📅 Jeudi 4 Juillet 2026 · 21:00',
+        league: 'Ligue 1', datetime: 'Jeudi 4 Juillet 2026 · 21:00',
         color1: '#CC0000', color2: '#FFD700'
       }
     };
@@ -249,7 +249,7 @@
     function updateGain() {
       const gainEl = document.getElementById('gainValue');
       if (selectedStake) {
-        gainEl.textContent = `${selectedStake * 2} pts si victoire ✨`;
+        gainEl.textContent = `${selectedStake * 2} pts si victoire`;
         gainEl.classList.add('has-value');
       } else {
         gainEl.textContent = '— pts si victoire';
@@ -294,7 +294,7 @@
   <!-- Confirmation overlay -->
   <div class="confirm-overlay" id="confirmOverlay">
     <div class="confirm-card">
-      <div class="confirm-icon">✅</div>
+      <div class="confirm-icon"><img src="../images/icons/check-circle.svg" class="confirm-icon-img" alt=""></div>
       <h3>Pronostic validé !</h3>
       <p id="confirmMsg"></p>
       <button class="validate-btn ready" onclick="closeConfirm()">Retour aux matchs</button>

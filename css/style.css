@@ -87,7 +87,7 @@ nav a{
     rgba(0,0,0,.55),
     rgba(0,0,0,.35)
     ),
-    url("../images/Fondprojet.png");
+    url("../images/backgrnd/Fondprojet.png");
 
     background-size:cover;
     background-position:center;
@@ -443,4 +443,107 @@ nav a{
 .avatar-dropdown a:hover {
   background: #fff2ea;
   color: #ff6b2b !important;
+}
+
+/* ── Icon utilities (replaces emojis) ── */
+.nav-icon {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-right: 4px;
+  opacity: 0.7;
+  filter: invert(40%) sepia(0%) saturate(0%);
+  transition: opacity 0.2s;
+}
+
+nav a:hover .nav-icon,
+nav a.active .nav-icon {
+  opacity: 1;
+  filter: invert(50%) sepia(80%) saturate(500%) hue-rotate(340deg) brightness(1);
+}
+
+.logo-icon-img {
+  width: 20px;
+  height: 20px;
+  filter: invert(50%) sepia(80%) saturate(600%) hue-rotate(340deg) brightness(1.1);
+}
+
+.icon-xs {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+  margin-right: 3px;
+  opacity: 0.65;
+  filter: invert(40%) sepia(0%) saturate(0%);
+}
+
+.icon-sm {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+  filter: invert(50%) sepia(80%) saturate(500%) hue-rotate(340deg) brightness(1);
+}
+
+.btn-icon {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+  margin-right: 5px;
+  filter: invert(50%) sepia(80%) saturate(500%) hue-rotate(340deg) brightness(1);
+}
+
+.section-icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  margin-right: 6px;
+  filter: invert(50%) sepia(80%) saturate(500%) hue-rotate(340deg) brightness(1);
+}
+
+.stat-icon-img {
+  width: 24px;
+  height: 24px;
+  display: block;
+  margin: 0 auto;
+}
+
+.badge-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.rank-icon-img {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+.podium-crown-img {
+  width: 28px;
+  height: 28px;
+  display: block;
+  margin: 0 auto;
+}
+
+.shop-img-icon {
+  width: 40px;
+  height: 40px;
+  display: block;
+  margin: 0 auto;
+  opacity: 0.75;
+}
+
+.heading-icon {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+  margin-right: 6px;
+  filter: invert(40%) sepia(0%) saturate(0%);
+}
+
+.confirm-icon-img {
+  width: 48px;
+  height: 48px;
+  filter: invert(55%) sepia(60%) saturate(400%) hue-rotate(90deg) brightness(1);
 }
