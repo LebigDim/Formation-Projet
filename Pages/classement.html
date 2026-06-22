@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/classement.css" />
   <script src="../js/auth.js"></script>
+  <script src="../js/classement.js"></script>
 </head>
 <body>
 
@@ -32,6 +33,19 @@
     </div>
   </header>
 
+  <!-- ═══ BANNER ══════════════════════════════════════════════════ -->
+  <div class="page-banner banner-classement">
+    <div class="banner-content">
+      <h2>Classement <span>Général</span></h2>
+      <p>Ligue 1 · Saison 2025/26 · Compétition gratuite</p>
+    </div>
+    <div class="banner-stats">
+      <div class="banner-stat"><strong id="bannerTotal">—</strong><span>joueurs</span></div>
+      <div class="banner-sep"></div>
+      <div class="banner-stat"><strong>25</strong><span>pts / jour bonus</span></div>
+    </div>
+  </div>
+
   <!-- ═══ PAGE BODY ═════════════════════════════════════════════ -->
   <main class="classement-page">
 
@@ -40,7 +54,7 @@
 
       <div class="section-heading">
         <h1><img src="../images/icons/trophy.svg" class="heading-icon" alt=""> Classement Global</h1>
-        <span class="season-tag">Saison 2026</span>
+        <span class="season-tag">Saison 2025/26</span>
       </div>
 
       <!-- PODIUM TOP 3 -->
@@ -238,29 +252,7 @@
     </aside>
   </main>
 
-  <script>
-    // ─── Countdown to midnight ───────────────────────────────────
-    function updateCountdown() {
-      const now  = new Date();
-      const end  = new Date();
-      end.setHours(24, 0, 0, 0);
-      const diff = end - now;
-      const h = String(Math.floor(diff / 3600000)).padStart(2,'0');
-      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
-      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
-      document.getElementById('countdown').textContent = `${h}:${m}:${s}`;
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // ─── Claim reward ────────────────────────────────────────────
-    function claimReward() {
-      const btn = document.getElementById('claimBtn');
-      btn.innerHTML = '<img src="../images/icons/check-circle.svg" class="btn-icon" alt=""> Points récupérés !';
-      btn.disabled = true;
-      btn.style.background = '#2ec4b6';
-    }
-  </script>
+  <!-- Logique gérée par js/classement.js -->
 
 </body>
 </html>

@@ -1,9 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
 }
+
+html { scroll-behavior: smooth; }
 
 body {
   background: #1f1f1f;
@@ -80,9 +84,26 @@ nav a.active {
 }
 
 .left-panel {
-  background: rgba(0, 0, 0, 0.28);
+  position: relative;
   padding: 58px 80px;
   color: #fff;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(15, 15, 15, 0.82) 0%,
+      rgba(30, 15, 5, 0.75) 50%,
+      rgba(180, 60, 0, 0.45) 100%
+    ),
+    url('../images/backgrnd/stadium_night.jpg') center 40% / cover no-repeat;
+  overflow: hidden;
+}
+
+.left-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 110%, rgba(255, 107, 43, 0.18) 0%, transparent 65%);
+  pointer-events: none;
 }
 
 .brand-title {
@@ -116,6 +137,8 @@ nav a.active {
   font-size: 48px;
   line-height: 1.15;
   font-weight: 900;
+  letter-spacing: -0.8px;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
 }
 
 .intro {
@@ -176,25 +199,32 @@ nav a.active {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f8f8f8;
+  background: linear-gradient(160deg, #fff 55%, #fff5f0 100%);
 }
 
 .auth-card {
   width: 430px;
-  background: #fff7f5;
-  padding: 32px;
-  border-radius: 22px;
-  border: 1px solid #eadcff;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  padding: 36px;
+  border-radius: 24px;
+  border: 1px solid #ffdcd0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  animation: slideInRight 0.4s ease both;
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
 
 .tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #ddd8d8;
+  background: #eeeeee;
   padding: 4px;
-  border-radius: 9px;
-  margin-bottom: 22px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  gap: 4px;
 }
 
 .tab {
@@ -202,17 +232,23 @@ nav a.active {
   background: transparent;
   text-align: center;
   padding: 12px;
-  border-radius: 7px;
-  color: #333;
+  border-radius: 9px;
+  color: #777;
   text-decoration: none;
   font-weight: 700;
   font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.55);
+  color: #444;
 }
 
 .tab.active {
   background: #fff;
   color: #ff6b2b;
-  box-shadow: 0 0 10px rgba(255, 107, 43, 0.25);
+  box-shadow: 0 2px 14px rgba(255, 107, 43, 0.16);
 }
 
 .auth-card h2 {
@@ -237,19 +273,27 @@ nav a.active {
 }
 
 .input-box {
-  height: 46px;
-  background: #ddd7d7;
-  border-radius: 10px;
+  height: 48px;
+  background: #f7f7f7;
+  border: 1.5px solid #ebebeb;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   padding: 0 14px;
   gap: 10px;
   margin-bottom: 16px;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-box:focus-within {
+  border-color: #ff6b2b;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 107, 43, 0.10);
 }
 
 .input-box.selected {
-  border: 1.5px solid #bdb3ff;
-  background: #f3eeee;
+  border: 1.5px solid #ff6b2b;
+  background: #fff;
 }
 
 .input-box input {
@@ -257,8 +301,14 @@ nav a.active {
   outline: none;
   background: transparent;
   flex: 1;
-  color: #ff6b2b;
-  font-weight: 600;
+  color: #333;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.input-box input::placeholder {
+  color: #bbb;
+  font-weight: 400;
 }
 
 .form-options {
@@ -285,14 +335,28 @@ nav a.active {
 
 .submit-btn {
   width: 100%;
-  height: 48px;
+  height: 50px;
   border: none;
-  border-radius: 10px;
-  background: #ddd7d7;
-  color: #ff6b2b;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff6b2b, #ff8c42);
+  color: white;
   font-weight: 800;
-  box-shadow: 0 12px 20px rgba(255, 107, 43, 0.22);
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 24px rgba(255, 107, 43, 0.35);
   cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #e05318, #ff6b2b);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(255, 107, 43, 0.48);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(255, 107, 43, 0.3);
 }
 
 .separator {
@@ -310,11 +374,22 @@ nav a.active {
 
 .socials button {
   height: 44px;
-  border: none;
-  border-radius: 9px;
-  background: #ddd8d8;
+  border: 1.5px solid #eee;
+  border-radius: 10px;
+  background: #f7f7f7;
   font-weight: 700;
   cursor: pointer;
+  color: #444;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.socials button:hover {
+  background: #fff;
+  border-color: #ff6b2b;
+  color: #ff6b2b;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 107, 43, 0.12);
 }
 
 @media (max-width: 900px) {

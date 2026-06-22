@@ -478,3 +478,46 @@ body { background: #f5f7fa; color: #333; }
   .lb-row { grid-template-columns: 36px 1fr auto; }
   .lb-rate { display: none; }
 }
+
+/* ══ Entrance animations ═════════════════════════════════════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.podium-card { animation: fadeInUp 0.5s ease both; }
+.rank-2 { animation-delay: 0.06s; }
+.rank-1 { animation-delay: 0.14s; }
+.rank-3 { animation-delay: 0.20s; }
+
+.podium-avatar { transition: transform 0.3s ease; }
+.podium-card:hover .podium-avatar { transform: scale(1.1) translateY(-2px); }
+
+.lb-row { animation: fadeInUp 0.38s ease both; }
+.lb-rows .lb-row:nth-child(1) { animation-delay: 0.05s; }
+.lb-rows .lb-row:nth-child(2) { animation-delay: 0.09s; }
+.lb-rows .lb-row:nth-child(3) { animation-delay: 0.13s; }
+.lb-rows .lb-row:nth-child(4) { animation-delay: 0.17s; }
+.lb-rows .lb-row:nth-child(5) { animation-delay: 0.21s; }
+.lb-rows .lb-row:nth-child(6) { animation-delay: 0.25s; }
+.lb-rows .lb-row:nth-child(7) { animation-delay: 0.29s; }
+
+.lb-card { animation: fadeInUp 0.45s 0.1s ease both; }
+
+.daily-card { animation: fadeInUp 0.5s 0.18s ease both; }
+
+.shop-item { animation: fadeInUp 0.42s ease both; }
+.shop-grid .shop-item:nth-child(1) { animation-delay: 0.08s; }
+.shop-grid .shop-item:nth-child(2) { animation-delay: 0.14s; }
+.shop-grid .shop-item:nth-child(3) { animation-delay: 0.20s; }
+.shop-grid .shop-item:nth-child(4) { animation-delay: 0.26s; }
+
+.shop-btn:not(.locked):not([disabled]) {
+  box-shadow: 0 4px 14px rgba(255, 107, 43, 0.25);
+}
+
+.daily-countdown {
+  min-width: 90px;
+  text-align: center;
+  letter-spacing: 1px;
+}

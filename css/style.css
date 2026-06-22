@@ -1,13 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:'Inter', Arial, Helvetica, sans-serif;
+    user-select:none;
+    -webkit-user-select:none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+input, textarea, [contenteditable] {
+    user-select:text;
+    -webkit-user-select:text;
 }
 
 button{
     font-family:inherit;
 }
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #ff6b2b; }
 
 body{
     background:#f5f5f5;
@@ -20,7 +39,10 @@ header{
     justify-content:space-between;
     align-items:center;
     padding:0 60px;
-    box-shadow:0 2px 10px rgba(0,0,0,.05);
+    box-shadow:0 2px 12px rgba(0,0,0,.06);
+    position:sticky;
+    top:0;
+    z-index:100;
 }
 
 .logo{
@@ -48,12 +70,29 @@ nav{
 nav a{
     text-decoration:none;
     color:#666;
-    font-size:16px;
+    font-size:15px;
     font-weight:600;
+    position:relative;
+    transition:color 0.2s ease;
+    padding-bottom:4px;
+}
+
+nav a:hover {
+    color:#444;
 }
 
 .active{
     color:#ff6b2b;
+}
+
+nav a.active::after {
+    content:'';
+    position:absolute;
+    bottom:-4px;
+    left:0; right:0;
+    height:2px;
+    background:#ff6b2b;
+    border-radius:2px;
 }
 
 .auth{
@@ -80,12 +119,14 @@ nav a{
 }
 
 .hero{
-    height:500px;
+    height:520px;
 
     background:
     linear-gradient(
-    rgba(0,0,0,.55),
-    rgba(0,0,0,.35)
+    160deg,
+    rgba(0,0,0,.68) 0%,
+    rgba(0,0,0,.42) 55%,
+    rgba(180,60,0,.22) 100%
     ),
     url("../images/backgrnd/Fondprojet.png");
 
@@ -100,11 +141,14 @@ nav a{
     padding-left:80px;
 
     position:relative;
+    overflow:hidden;
 }
 
 .hero h1{
-    font-size:72px;
+    font-size:66px;
     line-height:1.1;
+    letter-spacing:-1.5px;
+    text-shadow:0 4px 28px rgba(0,0,0,0.3);
 }
 
 .hero span{
@@ -120,35 +164,63 @@ nav a{
 .btn-white{
     border:none;
     background:white;
-    padding:14px 24px;
+    padding:14px 28px;
     border-radius:30px;
-    font-weight:600;
+    font-weight:700;
     font-size:15px;
     cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.18);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-white:hover {
+    transform:translateY(-2px);
+    box-shadow:0 8px 28px rgba(0,0,0,0.24);
 }
 
 .btn-orange{
     border:none;
-    background:#ff6b2b;
+    background:linear-gradient(135deg, #ff6b2b, #ff8c42);
     color:white;
-    padding:14px 24px;
+    padding:14px 28px;
     border-radius:30px;
-    font-weight:600;
+    font-weight:700;
     font-size:15px;
     cursor:pointer;
+    box-shadow:0 4px 20px rgba(255,107,43,0.45);
+    transition:all 0.2s ease;
+}
+
+.btn-orange:hover {
+    background:linear-gradient(135deg, #e05318, #ff6b2b);
+    transform:translateY(-2px);
+    box-shadow:0 8px 30px rgba(255,107,43,0.55);
 }
 
 .hero p{
     margin-top:20px;
+    font-size:15px;
+    color:rgba(255,255,255,0.82);
+    max-width:460px;
+    line-height:1.6;
 }
 
 .season-badge{
     position:absolute;
     right:40px;
     bottom:40px;
-    border:1px solid #ff6b2b;
-    padding:10px 20px;
+    border:1px solid rgba(255,107,43,0.55);
+    padding:10px 22px;
     border-radius:20px;
+    background:rgba(255,107,43,0.12);
+    backdrop-filter:blur(8px);
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.4px;
+    animation:fadeInUp 0.6s 0.3s ease both;
 }
 
 .features {
@@ -163,32 +235,41 @@ nav a{
 .feature-card {
     background: white;
     padding: 30px;
-    border-radius: 18px;
-    border: 1px solid rgba(255, 107, 43, 0.05);
-    box-shadow: 0 10px 25px rgba(255, 107, 43, 0.04), 0 2px 5px rgba(0,0,0,0.02);
+    border-radius: 20px;
+    border: 1px solid #ffdcd0;
+    box-shadow: 0 8px 24px rgba(255, 107, 43, 0.05);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.5s ease both;
 }
+.features .feature-card:nth-child(1) { animation-delay: 0.05s; }
+.features .feature-card:nth-child(2) { animation-delay: 0.12s; }
+.features .feature-card:nth-child(3) { animation-delay: 0.19s; }
 
 .feature-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(255, 107, 43, 0.08);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(255, 107, 43, 0.12);
 }
 
 .feature-icon {
     width: 60px;
     height: 60px;
-    background: #f7f7f7;
-    border-radius: 50%;
+    background: #fff2ea;
+    border-radius: 16px;
     display: flex;
     justify-content: center;
     align-items: center;
     margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.1) rotate(-3deg);
 }
 
 .feat-icon-svg {
     width: 28px;
     height: 28px;
-    stroke: #555;
+    stroke: #ff6b2b;
 }
 
 .feature-card h3 {
@@ -332,23 +413,31 @@ nav a{
 .predict-btn {
     width: 100%;
     border: none;
-    background: #cccccc;
-    color: #666;
+    background: linear-gradient(135deg, #ff6b2b, #ff8c42);
+    color: white;
     padding: 12px;
     border-radius: 20px;
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: background 0.3s, color 0.3s;
+    transition: all 0.25s ease;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 6px;
+    box-shadow: 0 4px 14px rgba(255, 107, 43, 0.25);
 }
 
-.predict-btn:hover {
-    background: #ff6b2b;
-    color: white;
+.predict-btn:hover:not([disabled]) {
+    background: linear-gradient(135deg, #e05318, #ff6b2b);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(255, 107, 43, 0.38);
+}
+
+.predict-btn[disabled] {
+    background: #b5b5b5;
+    box-shadow: none;
+    cursor: not-allowed;
 }
 
 /* ── Shared Header Auth Styles ── */
@@ -546,4 +635,274 @@ nav a.active .nav-icon {
   width: 48px;
   height: 48px;
   filter: invert(55%) sepia(60%) saturate(400%) hue-rotate(90deg) brightness(1);
+}
+
+/* ══ Entrance animation ══════════════════════════════════════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Home match cards */
+.matches .match-card { animation: fadeInUp 0.45s ease both; }
+.matches .match-card:nth-child(1) { animation-delay: 0.05s; }
+.matches .match-card:nth-child(2) { animation-delay: 0.12s; }
+.matches .match-card:nth-child(3) { animation-delay: 0.19s; }
+
+/* Hero content fade-in */
+.hero-content {
+  max-width: 520px;
+  animation: fadeInUp 0.55s 0.1s ease both;
+}
+
+/* Section title hover link */
+.section-title a {
+  transition: color 0.2s, opacity 0.2s;
+}
+.section-title a:hover { color: #ff6b2b; }
+
+/* Auth buttons hover */
+.btn.dark:hover {
+  background: #444;
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+.btn.light:hover {
+  background: #ff6b2b;
+  color: white;
+  border-color: #ff6b2b;
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+.btn { transition: all 0.2s ease; }
+
+/* ══ Page banner (matches, classement, profil) ════════════════════ */
+.page-banner {
+  height: 160px;
+  background:
+    linear-gradient(155deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.45) 55%, rgba(180,60,0,0.32) 100%),
+    url('../images/backgrnd/stadium_night.jpg') center 40% / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  color: white;
+  animation: fadeInUp 0.45s ease both;
+}
+
+/* Image unique par page */
+.banner-matches {
+  background:
+    linear-gradient(155deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.42) 55%, rgba(180,55,0,0.28) 100%),
+    url('../images/backgrnd/stadium_night.jpg') center 40% / cover no-repeat;
+}
+
+.banner-classement {
+  background:
+    linear-gradient(155deg, rgba(0,0,0,0.60) 0%, rgba(0,0,0,0.38) 55%, rgba(160,50,0,0.30) 100%),
+    url('../images/backgrnd/stadium_crowd.jpg') center 35% / cover no-repeat;
+}
+
+.banner-profil {
+  background:
+    linear-gradient(155deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.45) 55%, rgba(180,60,0,0.25) 100%),
+    url('../images/backgrnd/stadium_interior.jpg') center 45% / cover no-repeat;
+}
+
+.banner-content h2 {
+  font-size: 26px;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 5px;
+  letter-spacing: -0.4px;
+}
+
+.banner-content h2 span { color: #ff8c42; }
+
+.banner-content p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+  font-weight: 600;
+}
+
+.banner-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 14px 22px;
+}
+
+.banner-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.banner-stat strong {
+  font-size: 22px;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+}
+
+.banner-stat span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.banner-sep {
+  width: 1px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ══ CTA Band (home page) ════════════════════════════════════════ */
+.cta-band {
+  background:
+    linear-gradient(160deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.50) 55%, rgba(180,60,0,0.38) 100%),
+    url('../images/backgrnd/stadium_aerial.jpg') center 50% / cover no-repeat;
+  padding: 70px 80px;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 120%, rgba(255,107,43,0.22) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.cta-band-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cta-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.cta-band h3 {
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+  margin-bottom: 14px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.cta-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff6b2b, #ff8c42);
+  color: white;
+  text-decoration: none;
+  padding: 15px 32px;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 8px 28px rgba(255,107,43,0.50);
+  transition: all 0.25s ease;
+  letter-spacing: 0.2px;
+}
+
+.cta-btn:hover {
+  background: linear-gradient(135deg, #e05318, #ff6b2b);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 38px rgba(255,107,43,0.60);
+}
+
+/* ══ Mobile responsive ════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  header {
+    padding: 0 24px;
+    height: 64px;
+    gap: 16px;
+  }
+
+  nav { gap: 20px; }
+  nav a { font-size: 14px; }
+
+  .hero {
+    height: auto;
+    min-height: 420px;
+    padding: 60px 28px 80px;
+  }
+
+  .hero h1 { font-size: 46px; }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    padding: 40px 24px;
+    gap: 20px;
+  }
+
+  .matches {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .matches-section { padding: 30px 24px; }
+
+  .season-badge {
+    right: 20px;
+    bottom: 20px;
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+
+  .page-banner {
+    padding: 0 24px;
+    height: 130px;
+  }
+
+  .banner-stats { display: none; }
+
+  .cta-band {
+    padding: 50px 28px;
+  }
+
+  .cta-band h3 { font-size: 26px; }
+  .cta-sub { font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 36px; }
+  header { padding: 0 16px; }
+  nav { gap: 14px; }
+  nav a { font-size: 13px; }
+  .page-banner { height: 110px; padding: 0 16px; }
 }

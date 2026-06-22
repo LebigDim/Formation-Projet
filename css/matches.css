@@ -1,8 +1,14 @@
 /* matches.css - Page Matchs */
 
 body {
-  background: #f5f5f5;
+  background: #f5f7fa;
   color: #333;
+}
+
+/* ── Entrance animation ─────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 header {
@@ -49,7 +55,7 @@ header {
 .matches-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px;
+  padding: 36px 40px 60px;
 }
 
 /* Page Header */
@@ -61,15 +67,20 @@ header {
 }
 
 .header-left h1 {
-  font-size: 36px;
-  color: #ff6b2b;
-  font-weight: 800;
+  font-size: 34px;
+  color: #222;
+  font-weight: 900;
   margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.header-left h1 span {
+  color: #ff6b2b;
 }
 
 .header-left p {
-  color: #888;
-  font-size: 15px;
+  color: #999;
+  font-size: 14px;
 }
 
 .header-right .date-badge {
@@ -84,30 +95,33 @@ header {
 
 
 .cat-btn {
-  border: none;
-  padding: 10px 20px;
+  border: 1.5px solid transparent;
+  padding: 9px 20px;
   border-radius: 20px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.22s ease;
   margin-top: 5px;
   margin-bottom: 30px;
 }
 
 .cat-btn.active {
-  background: #ff6b2b;
+  background: linear-gradient(135deg, #ff6b2b, #ff8c42);
   color: white;
-  box-shadow: 0 4px 12px rgba(255, 107, 43, 0.2);
+  box-shadow: 0 4px 16px rgba(255, 107, 43, 0.28);
 }
 
 .cat-btn.inactive {
-  background: #e2e2e2;
-  color: #666;
+  background: #efefef;
+  color: #777;
+  border-color: #e8e8e8;
 }
 
 .cat-btn.inactive:hover {
-  background: #d5d5d5;
+  background: #fff;
+  border-color: #ffb899;
+  color: #ff6b2b;
 }
 
 .filter-settings {
@@ -136,20 +150,28 @@ header {
 /* Match Card styling */
 .match-card {
   background: white;
-  border-radius: 18px;
-  padding: 25px 20px;
+  border-radius: 20px;
+  padding: 24px 20px;
   border: 1px solid #ffdcd0;
-  box-shadow: 0 12px 24px rgba(255, 107, 43, 0.06);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 24px rgba(255, 107, 43, 0.06);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 280px;
+  animation: fadeInUp 0.42s ease both;
 }
 
+.matches-grid .match-card:nth-child(1) { animation-delay: 0.04s; }
+.matches-grid .match-card:nth-child(2) { animation-delay: 0.08s; }
+.matches-grid .match-card:nth-child(3) { animation-delay: 0.12s; }
+.matches-grid .match-card:nth-child(4) { animation-delay: 0.16s; }
+.matches-grid .match-card:nth-child(5) { animation-delay: 0.20s; }
+.matches-grid .match-card:nth-child(6) { animation-delay: 0.24s; }
+
 .match-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(255, 107, 43, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(255, 107, 43, 0.13);
 }
 
 .card-header {
@@ -308,7 +330,7 @@ header {
 .card-action-btn {
   width: 100%;
   border: none;
-  background: #ff6b2b;
+  background: linear-gradient(135deg, #ff6b2b, #ff8c42);
   color: white;
   padding: 12px;
   border-radius: 20px;
@@ -319,13 +341,14 @@ header {
   justify-content: center;
   align-items: center;
   gap: 6px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(255, 107, 43, 0.15);
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(255, 107, 43, 0.22);
 }
 
 .card-action-btn:hover {
-  background: #e05318;
-  box-shadow: 0 6px 20px rgba(255, 107, 43, 0.25);
+  background: linear-gradient(135deg, #e05318, #ff6b2b);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(255, 107, 43, 0.32);
 }
 
 .card-action-btn.disabled {
@@ -383,6 +406,153 @@ header {
   cursor: not-allowed;
 }
 
+/* ── Logos équipes ─────────────────────────────────────────── */
+.team-logo-wrap {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-logo-img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));
+  transition: transform 0.2s;
+}
+
+.match-card:hover .team-logo-img {
+  transform: scale(1.08);
+}
+
+.team-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #555;
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* ── Carte live mise en valeur ─────────────────────────────── */
+.match-card-live {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 0 2px rgba(255,77,77,0.15), 0 12px 24px rgba(255,77,77,0.1);
+}
+
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #ff4d4d;
+  border-radius: 50%;
+  animation: pulse 1.4s infinite;
+}
+
+/* ── Badges count sur filtres ──────────────────────────────── */
+.filter-count {
+  background: rgba(255,255,255,0.35);
+  color: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin-left: 6px;
+}
+
+.cat-btn.active .filter-count {
+  background: rgba(255,255,255,0.3);
+  color: white;
+}
+
+.filter-count.live-pulse {
+  background: #ff4d4d;
+  color: white;
+  animation: pulse 1.4s infinite;
+}
+
+/* ── Badge refresh ─────────────────────────────────────────── */
+.refresh-badge {
+  font-size: 12px;
+  color: #aaa;
+  font-weight: 600;
+}
+
+.filters-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+/* ── Empty state ───────────────────────────────────────────── */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: #aaa;
+}
+
+.empty-state p { font-size: 1.1rem; margin-bottom: 8px; }
+.empty-state small { font-size: 0.85rem; }
+.empty-state.error p { color: #e74c3c; }
+
+/* ── Skeleton loading ──────────────────────────────────────── */
+.match-card.skeleton {
+  pointer-events: none;
+  background: #f9f9f9;
+  border-color: #eee;
+  box-shadow: none;
+}
+
+.skel-line {
+  height: 14px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.skel-line.short { width: 60%; }
+
+.skel-teams {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.skel-circle {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skel-score {
+  width: 60px; height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Bouton live verrouillé ────────────────────────────────── */
+.card-action-btn.locked {
+  background: #888;
+  cursor: default;
+  pointer-events: none;
+}
+
 @media (max-width: 992px) {
   .matches-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -397,5 +567,9 @@ header {
     flex-direction: column;
     align-items: flex-start;
     gap: 15px;
+  }
+  .filters-bar {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 }
