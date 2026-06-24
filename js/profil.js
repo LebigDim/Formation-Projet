@@ -150,14 +150,19 @@ function loadPredictionHistory() {
 
       var resultBadge, pointsDisplay;
 
+      // ┌──────────────────────────────────────────────────────────────────┐
+      // │  📸  POWERPOINT — Slide : HISTORIQUE DES PARIS (PROFIL)        │
+      // │  Badges : ✓ Réussi / ✗ Perdu / En attente + points gagnés     │
+      // └──────────────────────────────────────────────────────────────────┘
+
       if (isPending) {
         resultBadge    = '<span class="result-badge" style="background:#f39c12;color:#fff;padding:2px 10px;border-radius:20px;font-size:0.78rem;">En attente</span>';
         pointsDisplay  = '<span style="color:#f39c12;">—</span>';
       } else if (isWin) {
-        resultBadge    = '<span class="result-badge correct">✓ Correct</span>';
+        resultBadge    = '<span class="result-badge correct">✓ Réussi</span>';
         pointsDisplay  = '<span class="pts-col plus">+' + pred.points_won + '</span>';
       } else {
-        resultBadge    = '<span class="result-badge incorrect">✗ Incorrect</span>';
+        resultBadge    = '<span class="result-badge incorrect">✗ Perdu</span>';
         pointsDisplay  = '<span class="pts-col zero">+0</span>';
       }
 

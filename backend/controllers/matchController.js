@@ -91,6 +91,11 @@ exports.syncMatches = async (req, res) => {
     // 1. Synchroniser depuis l'API Football (ou Mocks)
     const syncResult = await footballApiService.syncMatches();
 
+    // ┌──────────────────────────────────────────────────────────────────┐
+    // │  📸  POWERPOINT — Slide : CALCUL DES POINTS GAGNANTS/PERDANTS  │
+    // │  Gagnant → mise × 2 restituée | Perdant → points_won = 0       │
+    // └──────────────────────────────────────────────────────────────────┘
+
     // 2. Lancer le calcul automatique des points pour les pronostics en suspens
     // Requête A : Pour les pronostics GAGNANTS (mise doublée ajoutée au solde)
     // Nous mettons à jour la table 'users' et la table 'predictions' en une seule transaction

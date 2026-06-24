@@ -46,6 +46,11 @@ exports.register = async (req, res) => {
       });
     }
 
+    // ┌─────────────────────────────────────────────────────────────┐
+    // │  📸  POWERPOINT — Slide : SÉCURITÉ                         │
+    // │  Hachage bcrypt du mot de passe + Génération du token JWT  │
+    // └─────────────────────────────────────────────────────────────┘
+
     // Hachage du mot de passe pour la sécurité
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);

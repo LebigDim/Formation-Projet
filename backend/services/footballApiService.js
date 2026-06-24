@@ -184,6 +184,20 @@ class FootballApiService {
           const home_team_id = homeTeam[0].id;
           const away_team_id = awayTeam[0].id;
 
+          // Vérifier qu'aucune des deux équipes ne joue déjà ce jour-là (autre match)
+          const [conflict] = await db.query(`
+            SELECT id FROM matches
+            WHERE DATE(match_date) = DATE(?)
+              AND (home_team_id = ? OR away_team_id = ? OR home_team_id = ? OR away_team_id = ?)
+              AND NOT (api_id <=> ?)
+            LIMIT 1
+          `, [fix.match_date, home_team_id, home_team_id, away_team_id, away_team_id, fix.api_id]);
+
+          if (conflict.length > 0) {
+            console.warn(`[Football Service] Conflit de planning ignoré : api_id=${fix.api_id} (une équipe joue déjà ce jour-là).`);
+            continue;
+          }
+
           // Calculer le résultat final du match si terminé
           let result = null;
           if (fix.status === 'finished' && fix.home_score !== null && fix.away_score !== null) {
@@ -193,13 +207,17 @@ class FootballApiService {
           }
 
           await db.query(
-            `INSERT INTO matches (api_id, home_team_id, away_team_id, home_score, away_score, status, match_date, result) 
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?) 
-             ON DUPLICATE KEY UPDATE 
-               home_score = VALUES(home_score), 
-               away_score = VALUES(away_score), 
-               status = VALUES(status),
-               result = VALUES(result)`,
+            `INSERT INTO matches (api_id, home_team_id, away_team_id, home_score, away_score, status, match_date, result)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+             ON DUPLICATE KEY UPDATE
+               home_score = VALUES(home_score),
+               away_score = VALUES(away_score),
+               status = IF(
+                 status = 'finished' OR (status = 'live' AND VALUES(status) = 'upcoming'),
+                 status,
+                 VALUES(status)
+               ),
+               result = COALESCE(result, VALUES(result))`,
             [fix.api_id, home_team_id, away_team_id, fix.home_score, fix.away_score, fix.status, fix.match_date, result]
           );
           insertedCount++;
@@ -220,6 +238,22 @@ class FootballApiService {
           const [homeTeam] = await db.query('SELECT id FROM teams WHERE api_id = ?', [fix.home_api_id]);
           const [awayTeam] = await db.query('SELECT id FROM teams WHERE api_id = ?', [fix.away_api_id]);
           if (homeTeam.length > 0 && awayTeam.length > 0) {
+            const home_team_id = homeTeam[0].id;
+            const away_team_id = awayTeam[0].id;
+
+            const [conflict] = await db.query(`
+              SELECT id FROM matches
+              WHERE DATE(match_date) = DATE(?)
+                AND (home_team_id = ? OR away_team_id = ? OR home_team_id = ? OR away_team_id = ?)
+                AND NOT (api_id <=> ?)
+              LIMIT 1
+            `, [fix.match_date, home_team_id, home_team_id, away_team_id, away_team_id, fix.api_id]);
+
+            if (conflict.length > 0) {
+              console.warn(`[Football Service] Conflit de planning ignoré (secours) : api_id=${fix.api_id}.`);
+              continue;
+            }
+
             let result = null;
             if (fix.status === 'finished') {
               if (fix.home_score > fix.away_score) result = 'home_win';
@@ -227,10 +261,18 @@ class FootballApiService {
               else result = 'draw';
             }
             await db.query(
-              `INSERT INTO matches (api_id, home_team_id, away_team_id, home_score, away_score, status, match_date, result) 
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?) 
-               ON DUPLICATE KEY UPDATE home_score=VALUES(home_score), away_score=VALUES(away_score), status=VALUES(status), result=VALUES(result)`,
-              [fix.api_id, homeTeam[0].id, awayTeam[0].id, fix.home_score, fix.away_score, fix.status, fix.match_date, result]
+              `INSERT INTO matches (api_id, home_team_id, away_team_id, home_score, away_score, status, match_date, result)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+               ON DUPLICATE KEY UPDATE
+                 home_score = VALUES(home_score),
+                 away_score = VALUES(away_score),
+                 status = IF(
+                   status = 'finished' OR (status = 'live' AND VALUES(status) = 'upcoming'),
+                   status,
+                   VALUES(status)
+                 ),
+                 result = COALESCE(result, VALUES(result))`,
+              [fix.api_id, home_team_id, away_team_id, fix.home_score, fix.away_score, fix.status, fix.match_date, result]
             );
             count++;
           }

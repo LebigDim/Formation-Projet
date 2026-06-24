@@ -28,10 +28,10 @@ function adjustHeaderHome() {
     authDiv.outerHTML =
       '<div class="auth-user" style="display:flex;align-items:center;gap:12px;">' +
         '<div class="points-badge" style="background:#fff2ea;color:#ff6b2b;padding:8px 16px;border-radius:20px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;">' +
-          '<img src="images/icons/lightning.svg" style="width:15px;height:15px;" alt="">' +
+          '<img src="../images/icons/lightning.svg" style="width:15px;height:15px;" alt="">' +
           '<span>' + (user.points || 0) + ' pts</span>' +
         '</div>' +
-        '<a href="Pages/profil.html" style="background:#eaeaea;color:#666;width:38px;height:38px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-weight:700;font-size:14px;text-decoration:none;">' + avatar + '</a>' +
+        '<a href="profil.html" style="background:#eaeaea;color:#666;width:38px;height:38px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-weight:700;font-size:14px;text-decoration:none;">' + avatar + '</a>' +
       '</div>';
   }
 }
@@ -86,12 +86,12 @@ function buildHomeCard(m) {
 
   var btn = m.status === 'finished'
     ? '<button class="predict-btn" disabled style="opacity:0.5;cursor:not-allowed;">Terminé</button>'
-    : '<a href="Pages/pronostic.html?id=' + m.id + '" class="predict-btn" style="text-decoration:none;display:flex;justify-content:center;align-items:center;">Pronostiquer →</a>';
+    : '<a href="pronostic.html?id=' + m.id + '" class="predict-btn" style="text-decoration:none;display:flex;justify-content:center;align-items:center;">Pronostiquer →</a>';
 
   return (
     '<div class="match-card">' +
       '<div class="card-header">' +
-        '<span class="league"><img src="images/icons/trophy.svg" class="icon-xs" alt=""> Ligue 1</span>' +
+        '<span class="league"><img src="../images/icons/trophy.svg" class="icon-xs" alt=""> Ligue 1</span>' +
         '<span class="status" style="' + statusStyle + 'padding:4px 12px;border-radius:15px;font-size:11px;font-weight:700;">' + statusLabel + '</span>' +
       '</div>' +
       '<div class="teams">' +
@@ -99,7 +99,7 @@ function buildHomeCard(m) {
         center +
         '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;">' + awayImg + '<p>' + m.away_team_name + '</p></div>' +
       '</div>' +
-      '<p class="date"><img src="images/icons/calendar.svg" class="icon-xs" alt=""> ' + timeStr + '</p>' +
+      '<p class="date"><img src="../images/icons/calendar.svg" class="icon-xs" alt=""> ' + timeStr + '</p>' +
       btn +
     '</div>'
   );

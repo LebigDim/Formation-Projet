@@ -35,6 +35,11 @@ exports.placePrediction = async (req, res) => {
       });
     }
 
+    // ┌──────────────────────────────────────────────────────────────────┐
+    // │  📸  POWERPOINT — Slide : LOGIQUE MÉTIER DES PARIS             │
+    // │  Transaction atomique : vérif solde → déduction → enregistrement│
+    // └──────────────────────────────────────────────────────────────────┘
+
     // Démarrer une transaction MySQL pour garantir la cohérence
     // (Déduction des points utilisateur + Insertion du pronostic)
     await connection.beginTransaction();
@@ -61,14 +66,14 @@ exports.placePrediction = async (req, res) => {
       });
     }
 
-    // Vérifier si le match commence dans moins de 15 minutes (Optionnel mais recommandé)
+    // Vérifier si le match commence dans moins de 5 minutes
     const timeLimit = new Date(match.match_date);
-    timeLimit.setMinutes(timeLimit.getMinutes() - 15);
+    timeLimit.setMinutes(timeLimit.getMinutes() - 5);
     if (new Date() > timeLimit) {
       await connection.rollback();
-      return res.status(400).json({ 
-        success: false, 
-        message: "Les pronostics sont verrouillés 15 minutes avant le coup d'envoi." 
+      return res.status(400).json({
+        success: false,
+        message: "Les pronostics sont verrouillés 5 minutes avant le coup d'envoi."
       });
     }
 

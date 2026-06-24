@@ -123,6 +123,11 @@ function updateFilterCounts() {
   });
 }
 
+// ┌──────────────────────────────────────────────────────────────────┐
+// │  📸  POWERPOINT — Slide : INTERFACE DYNAMIQUE (FRONTEND)        │
+// │  Carte match générée selon statut : live / à venir / terminé    │
+// └──────────────────────────────────────────────────────────────────┘
+
 // ─── Construction d'une carte match ──────────────────────────────────
 function buildMatchCard(match) {
   var date     = new Date(match.match_date);
@@ -222,9 +227,7 @@ function buildSkeletons(count) {
 
 // ─── Auto-refresh toutes les 60 secondes ─────────────────────────────
 function startAutoRefresh() {
-  var hasLive = allMatches.some(function (m) { return m.status === 'live'; });
-  if (!hasLive) return; // Refresh uniquement si des matchs sont en direct
-
+  if (refreshTimer) clearInterval(refreshTimer); // Eviter les doublons
   refreshCountdown = REFRESH_INTERVAL;
   updateRefreshBadge();
 

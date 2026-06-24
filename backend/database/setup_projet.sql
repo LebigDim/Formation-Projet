@@ -21,6 +21,11 @@ DROP TABLE IF EXISTS `users`;
 -- Réactiver les vérifications
 SET FOREIGN_KEY_CHECKS = 1;
 
+-- ┌──────────────────────────────────────────────────────────────────┐
+-- │  📸  POWERPOINT — Slide : BASE DE DONNÉES / MODÉLISATION        │
+-- │  4 tables reliées : users → predictions → matches ← teams       │
+-- └──────────────────────────────────────────────────────────────────┘
+
 -- ---------------------------------------------------------------------
 -- TABLE 1 : USERS
 -- Stocke les comptes des joueurs
@@ -83,6 +88,59 @@ CREATE TABLE `predictions` (
   FOREIGN KEY (`user_id`)  REFERENCES `users`(`id`)   ON DELETE CASCADE,
   FOREIGN KEY (`match_id`) REFERENCES `matches`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- =====================================================================
+-- TRIGGERS : Empêcher une équipe de jouer deux fois le même jour
+-- =====================================================================
+
+DROP TRIGGER IF EXISTS `before_match_insert`;
+DROP TRIGGER IF EXISTS `before_match_update`;
+
+DELIMITER $$
+
+CREATE TRIGGER `before_match_insert`
+BEFORE INSERT ON `matches`
+FOR EACH ROW
+BEGIN
+  DECLARE conflict_count INT DEFAULT 0;
+  SELECT COUNT(*) INTO conflict_count
+  FROM `matches`
+  WHERE DATE(`match_date`) = DATE(NEW.`match_date`)
+    AND (
+      `home_team_id` = NEW.`home_team_id` OR
+      `away_team_id` = NEW.`home_team_id` OR
+      `home_team_id` = NEW.`away_team_id` OR
+      `away_team_id` = NEW.`away_team_id`
+    )
+    AND NOT (`api_id` <=> NEW.`api_id`);
+  IF conflict_count > 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Conflit : une équipe ne peut pas jouer deux fois le même jour.';
+  END IF;
+END$$
+
+CREATE TRIGGER `before_match_update`
+BEFORE UPDATE ON `matches`
+FOR EACH ROW
+BEGIN
+  DECLARE conflict_count INT DEFAULT 0;
+  SELECT COUNT(*) INTO conflict_count
+  FROM `matches`
+  WHERE DATE(`match_date`) = DATE(NEW.`match_date`)
+    AND (
+      `home_team_id` = NEW.`home_team_id` OR
+      `away_team_id` = NEW.`home_team_id` OR
+      `home_team_id` = NEW.`away_team_id` OR
+      `away_team_id` = NEW.`away_team_id`
+    )
+    AND `id` != NEW.`id`;
+  IF conflict_count > 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Conflit : une équipe ne peut pas jouer deux fois le même jour.';
+  END IF;
+END$$
+
+DELIMITER ;
 
 -- =====================================================================
 -- Vérification finale
