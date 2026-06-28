@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BetZone - Pronostic</title>
-  <meta name="description" content="Placez votre pronostic sur le match sélectionné. Choisissez le résultat et misez vos points sur BetZone." />
+  <meta name="description"
+    content="Placez votre pronostic sur le match sélectionné. Choisissez le résultat et misez vos points sur BetZone." />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/pronostic.css" />
   <script src="../js/auth.js"></script>
   <script src="../js/pronostic.js"></script>
 </head>
+
 <body>
 
-  <!-- HEADER -->
+  <!-- Header -->
   <header>
     <div class="logo">
       <span class="logo-icon"><img src="../images/icons/lightning.svg" class="logo-icon-img" alt=""></span>
@@ -33,7 +36,6 @@
     </div>
   </header>
 
-  <!-- BREADCRUMB -->
   <div class="breadcrumb">
     <a href="matches.html">Matchs</a>
     <span class="bc-sep">›</span>
@@ -44,15 +46,16 @@
 
   <main class="pronostic-page">
 
-    <!-- MATCH CARD -->
+    <!-- Match sélectionné (1 / X / 2)-->
     <section class="match-banner">
       <div class="match-meta">
         <span class="league-pill" id="leagueName">Ligue 1</span>
-        <span class="match-datetime"><img src="../images/icons/calendar.svg" class="icon-xs" alt=""> <span id="matchDatetime">—</span></span>
+        <span class="match-datetime"><img src="../images/icons/calendar.svg" class="icon-xs" alt=""> <span
+            id="matchDatetime">—</span></span>
       </div>
 
       <div class="matchup">
-        <!-- Team 1 -->
+
         <div class="matchup-team" id="team1Side">
           <div class="club-logo" id="logo1">
             <span id="badge1">PSG</span>
@@ -60,12 +63,12 @@
           <p class="club-name" id="team1Name">Paris SG</p>
         </div>
 
-        <!-- VS -->
+
         <div class="vs-block">
           <span class="vs-text">VS</span>
         </div>
 
-        <!-- Team 2 -->
+
         <div class="matchup-team" id="team2Side">
           <div class="club-logo" id="logo2">
             <span id="badge2">OM</span>
@@ -75,7 +78,7 @@
       </div>
     </section>
 
-    <!-- STEP 1: PREDICTION CHOICE -->
+    <!-- choix / pari  -->
     <section class="prediction-section">
       <div class="step-label">
         <span class="step-number">Étape 1</span>
@@ -83,21 +86,21 @@
       </div>
 
       <div class="choice-cards">
-        <!-- Option 1: Team 1 wins -->
+
         <div class="choice-card" id="choice-1" data-value="home_win" onclick="selectChoice(this)">
           <div class="choice-num">1</div>
           <p class="choice-label" id="choiceLabel1">Victoire équipe 1</p>
           <div class="choice-pts"><img src="../images/icons/lightning.svg" class="icon-xs" alt=""> +5 pts</div>
         </div>
 
-        <!-- Option X: Draw -->
+
         <div class="choice-card" id="choice-X" data-value="draw" onclick="selectChoice(this)">
           <div class="choice-num">X</div>
           <p class="choice-label">Match nul</p>
           <div class="choice-pts"><img src="../images/icons/lightning.svg" class="icon-xs" alt=""> +5 pts</div>
         </div>
 
-        <!-- Option 2: Team 2 wins -->
+
         <div class="choice-card" id="choice-2" data-value="away_win" onclick="selectChoice(this)">
           <div class="choice-num">2</div>
           <p class="choice-label" id="choiceLabel2">Victoire équipe 2</p>
@@ -106,11 +109,12 @@
       </div>
     </section>
 
-    <!-- TICKET RECAP -->
+    <!-- Recap paris -->
     <section class="ticket-section">
       <div class="ticket-card">
         <div class="ticket-header">
-          <span class="ticket-title"><img src="../images/icons/ticket.svg" class="icon-sm" alt=""> Récap du pronostic</span>
+          <span class="ticket-title"><img src="../images/icons/ticket.svg" class="icon-sm" alt=""> Récap du
+            pronostic</span>
           <span class="ticket-container-label">Mon ticket</span>
         </div>
 
@@ -124,7 +128,7 @@
 
         <div class="ticket-divider"></div>
 
-        <!-- STEP 2: Points to play -->
+        <!-- points -->
         <div class="ticket-row stake-row">
           <span class="ticket-key">Points en jeu</span>
           <div class="stake-buttons">
@@ -141,12 +145,13 @@
         <div class="ticket-divider"></div>
 
         <div class="ticket-footer-note">
-          Les pronostics sont verrouillés 15 minutes avant le coup d'envoi. Aucune modification possible après validation.
+          Les pronostics sont verrouillés 15 minutes avant le coup d'envoi. Aucune modification possible après
+          validation.
         </div>
       </div>
     </section>
 
-    <!-- SUBMIT BUTTON -->
+    <!-- valider -->
     <div class="submit-wrapper">
       <button class="validate-btn" id="validateBtn" onclick="submitPronostic()" disabled>
         <img src="../images/icons/lightning.svg" class="btn-icon" alt=""> Valider mon pronostic
@@ -155,9 +160,7 @@
 
   </main>
 
-  <!-- Logique gérée par js/pronostic.js -->
 
-  <!-- Confirmation overlay -->
   <div class="confirm-overlay" id="confirmOverlay">
     <div class="confirm-card">
       <div class="confirm-icon"><img src="../images/icons/check-circle.svg" class="confirm-icon-img" alt=""></div>
@@ -168,4 +171,5 @@
   </div>
 
 </body>
+
 </html>

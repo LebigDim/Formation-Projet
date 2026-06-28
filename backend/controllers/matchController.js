@@ -2,7 +2,7 @@ const db = require('../config/db');
 const footballApiService = require('../services/footballApiService');
 
 /**
- * 1. OBTENIR TOUS LES MATCHS (Avec infos équipes domicile & extérieur)
+ * 1. match
  */
 exports.getMatches = async (req, res) => {
   try {
@@ -14,7 +14,7 @@ exports.getMatches = async (req, res) => {
       await footballApiService.syncMatches();
     }
 
-    // Étape B : Récupération des matchs avec les détails des équipes associées
+    // détails des équipes
     const [matches] = await db.query(`
       SELECT 
         m.id, 
@@ -52,7 +52,7 @@ exports.getMatches = async (req, res) => {
 };
 
 /**
- * 2. OBTENIR UN MATCH PAR SON ID (pour la page pronostic)
+ * 2. match par ID
  */
 exports.getMatchById = async (req, res) => {
   try {
@@ -82,13 +82,12 @@ exports.getMatchById = async (req, res) => {
 };
 
 /**
- * 3. DÉCLENCHER UNE SYNCHRONISATION MANUELLE DEPUIS L'API + CALCUL DE POINTS
+ * 3. Synchro match + points
  */
 exports.syncMatches = async (req, res) => {
   try {
     console.log('[Match Controller] Lancement de la synchronisation des matchs et calcul des points...');
     
-    // 1. Synchroniser depuis l'API Football (ou Mocks)
     const syncResult = await footballApiService.syncMatches();
 
     // ┌──────────────────────────────────────────────────────────────────┐
@@ -112,8 +111,8 @@ exports.syncMatches = async (req, res) => {
         AND p.prediction = m.result
     `);
 
-    // Requête B : Pour les pronostics PERDANTS (points_won = 0 et status = 'loss')
-    // Rappel: les points de mise ont déjà été déduits de la balance de l'utilisateur lors du placement du pari.
+    // Perdu = 0
+  
     const [losersUpdate] = await db.query(`
       UPDATE predictions p
       JOIN matches m ON p.match_id = m.id

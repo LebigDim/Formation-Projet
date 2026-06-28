@@ -1,7 +1,7 @@
 const db = require('../config/db');
 
 /**
- * 1. ENREGISTRER UN NOUVEAU PRONOSTIC
+ * 1. prono
  */
 exports.placePrediction = async (req, res) => {
   const connection = await db.getConnection();
@@ -9,7 +9,7 @@ exports.placePrediction = async (req, res) => {
     const userId = req.user.id; // Injecté par authMiddleware
     const { matchId, prediction, stake } = req.body;
 
-    // Validation des données entrantes
+    // Validation 
     if (!matchId || !prediction || !stake) {
       return res.status(400).json({ 
         success: false, 
@@ -17,7 +17,7 @@ exports.placePrediction = async (req, res) => {
       });
     }
 
-    // Validation de la mise (5 ou 10 points)
+    //  la mise (5 ou 10 points)
     const allowedStakes = [5, 10];
     if (!allowedStakes.includes(Number(stake))) {
       return res.status(400).json({ 
@@ -26,7 +26,7 @@ exports.placePrediction = async (req, res) => {
       });
     }
 
-    // Validation du choix de pronostic
+    // Validation
     const allowedChoices = ['home_win', 'draw', 'away_win'];
     if (!allowedChoices.includes(prediction)) {
       return res.status(400).json({ 
@@ -77,7 +77,7 @@ exports.placePrediction = async (req, res) => {
       });
     }
 
-    // 2. Vérifier si l'utilisateur a déjà pronostiqué ce match
+    // 2. si prono déjà fait 
     const [existing] = await connection.query(
       'SELECT id FROM predictions WHERE user_id = ? AND match_id = ?',
       [userId, matchId]

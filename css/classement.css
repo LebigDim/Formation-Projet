@@ -1,10 +1,8 @@
-/* ============================================================
-   classement.css — Page Classement Global · BetZone DA
-   ============================================================ */
+/* Page classement global */
 
 body { background: #f5f7fa; color: #333; }
 
-/* ── Shared header ──────────────────────────────────────────── */
+/* En-tête partagé */
 .auth-user { display: flex; align-items: center; gap: 12px; }
 
 .points-badge {
@@ -22,9 +20,7 @@ body { background: #f5f7fa; color: #333; }
   font-weight: 700; font-size: 14px; border: 1px solid #ddd;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   PAGE LAYOUT — 2 columns
-   ═══════════════════════════════════════════════════════════ */
+/* Mise en page — 2 colonnes */
 .classement-page {
   max-width: 1200px;
   margin: 0 auto;
@@ -35,7 +31,7 @@ body { background: #f5f7fa; color: #333; }
   align-items: start;
 }
 
-/* ── Section Heading ────────────────────────────────────────── */
+/* Titre de section */
 .section-heading {
   display: flex;
   align-items: center;
@@ -72,9 +68,7 @@ body { background: #f5f7fa; color: #333; }
 }
 .voir-tout-link:hover { opacity: 0.75; }
 
-/* ═══════════════════════════════════════════════════════════
-   PODIUM
-   ═══════════════════════════════════════════════════════════ */
+/* Podium top 3 */
 .podium-wrap {
   display: flex;
   align-items: flex-end;
@@ -97,7 +91,7 @@ body { background: #f5f7fa; color: #333; }
   line-height: 1;
 }
 
-/* Avatar circles */
+/* Avatar rond */
 .podium-avatar {
   width: 64px; height: 64px;
   border-radius: 50%;
@@ -126,7 +120,7 @@ body { background: #f5f7fa; color: #333; }
   margin-bottom: 12px;
 }
 
-/* The bar block under the name */
+/* Barre sous le nom */
 .podium-bar {
   width: 100%;
   display: flex;
@@ -157,9 +151,7 @@ body { background: #f5f7fa; color: #333; }
   opacity: 0.85;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   LEADERBOARD TABLE
-   ═══════════════════════════════════════════════════════════ */
+/* Tableau du classement */
 .lb-card {
   background: white;
   border-radius: 22px;
@@ -168,7 +160,7 @@ body { background: #f5f7fa; color: #333; }
   overflow: hidden;
 }
 
-/* Table header labels */
+/* En-têtes du tableau */
 .lb-table-header {
   display: grid;
   grid-template-columns: 48px 1fr 120px 110px;
@@ -184,7 +176,7 @@ body { background: #f5f7fa; color: #333; }
 
 .lbh-pts, .lbh-rate { text-align: right; }
 
-/* Rows */
+/* Lignes du tableau */
 .lb-rows { padding: 8px 0; }
 
 .lb-row {
@@ -196,7 +188,7 @@ body { background: #f5f7fa; color: #333; }
 }
 .lb-row:hover { background: #fffaf7; }
 
-/* Current user highlight */
+/* Ligne de l'utilisateur connecté */
 .lb-row-me {
   background: #fff8f4;
   border-left: 3px solid #ff6b2b;
@@ -204,13 +196,13 @@ body { background: #f5f7fa; color: #333; }
 }
 .lb-row-me:hover { background: #fff4ee; }
 
-/* Rank number */
+/* Numéro de rang */
 .lb-rank {
   font-size: 14px; font-weight: 800; color: #aaa;
   width: 28px;
 }
 
-/* User cell */
+/* Cellule utilisateur */
 .lb-user {
   display: flex;
   align-items: center;
@@ -249,7 +241,7 @@ body { background: #f5f7fa; color: #333; }
   font-size: 14px; font-weight: 800; color: #ff6b2b;
 }
 
-/* Rate */
+/* Taux de réussite */
 .lb-rate {
   text-align: right;
   font-size: 13px; font-weight: 700;
@@ -258,16 +250,14 @@ body { background: #f5f7fa; color: #333; }
 .lb-rate.mid   { color: #f39c12; }
 .lb-rate.low   { color: #e74c3c; }
 
-/* ═══════════════════════════════════════════════════════════
-   RIGHT COLUMN
-   ═══════════════════════════════════════════════════════════ */
+/* Colonne droite */
 .classement-right {
   display: flex;
   flex-direction: column;
   gap: 22px;
 }
 
-/* ── Shop Grid ──────────────────────────────────────────────── */
+/* Grille boutique */
 .shop-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -331,7 +321,7 @@ body { background: #f5f7fa; color: #333; }
 }
 .shop-btn.locked:hover { background: #eee; transform: none; }
 
-/* ── Daily Reward ───────────────────────────────────────────── */
+/* Récompense journalière */
 .daily-card {
   background: white;
   border: 1px solid #ffdcd0;
@@ -342,7 +332,7 @@ body { background: #f5f7fa; color: #333; }
   overflow: hidden;
 }
 
-/* Top gradient strip */
+/* Bande de couleur en haut */
 .daily-card::before {
   content: '';
   position: absolute;
@@ -379,7 +369,7 @@ body { background: #f5f7fa; color: #333; }
   flex-shrink: 0;
 }
 
-/* Day dots */
+/* Cases des jours */
 .daily-days {
   display: flex;
   gap: 6px;
@@ -420,7 +410,7 @@ body { background: #f5f7fa; color: #333; }
   background: #f9f0ff; border-color: #d4aaff; color: #9b59b6;
 }
 
-/* Claim button */
+/* Bouton réclamation */
 .claim-btn {
   width: 100%;
   border: none;
@@ -444,9 +434,7 @@ body { background: #f5f7fa; color: #333; }
 }
 .claim-btn:disabled { cursor: default; background: #2ec4b6; box-shadow: none; }
 
-/* ═══════════════════════════════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════════════════════════════ */
+/* Responsive */
 @media (max-width: 1024px) {
   .classement-page {
     grid-template-columns: 1fr 280px;
@@ -479,7 +467,7 @@ body { background: #f5f7fa; color: #333; }
   .lb-rate { display: none; }
 }
 
-/* ══ Entrance animations ═════════════════════════════════════════ */
+/* Animations d'entrée */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(22px); }
   to   { opacity: 1; transform: translateY(0); }

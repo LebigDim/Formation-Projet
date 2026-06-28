@@ -1,12 +1,10 @@
-// =====================================================================
-// BETZONE — matches.js  (refonte UX complète)
-// =====================================================================
+// API Match //
 
-var allMatches   = [];   // Cache de tous les matchs chargés
-var activeFilter = 'all'; // Filtre actif : 'all' | 'upcoming' | 'live' | 'finished'
+var allMatches = [];
+var activeFilter = 'all'; // Filtre //
 var refreshTimer = null;
-var REFRESH_INTERVAL = 60; // secondes
-var refreshCountdown  = REFRESH_INTERVAL;
+var REFRESH_INTERVAL = 60;
+var refreshCountdown = REFRESH_INTERVAL;
 
 document.addEventListener('DOMContentLoaded', function () {
   updateDateBadge();
@@ -14,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
   loadMatches();
 });
 
-// ─── Date dans le header ──────────────────────────────────────────────
+// Date //
 function updateDateBadge() {
   var badge = document.querySelector('.date-badge');
   if (!badge) return;
@@ -23,7 +21,7 @@ function updateDateBadge() {
     new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-// ─── Branchement des boutons de filtre ───────────────────────────────
+// Filtres //
 function setupFilters() {
   document.querySelectorAll('.cat-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -39,7 +37,7 @@ function setupFilters() {
   });
 }
 
-// ─── Chargement depuis l'API ─────────────────────────────────────────
+// API //
 function loadMatches() {
   var grid = document.querySelector('.matches-grid');
   if (!grid) return;
@@ -54,7 +52,7 @@ function loadMatches() {
         return;
       }
 
-      // Tri : live > upcoming > finished
+      // live > bientôt > fini //
       allMatches = data.matches.sort(function (a, b) {
         var order = { live: 0, upcoming: 1, finished: 2 };
         return (order[a.status] || 1) - (order[b.status] || 1);
@@ -68,13 +66,13 @@ function loadMatches() {
     .catch(function () {
       grid.innerHTML =
         '<div class="empty-state error">' +
-          '<p>Impossible de charger les matchs.</p>' +
-          '<small>Vérifiez que le back-end est démarré sur <strong>http://localhost:3000</strong></small>' +
+        '<p>Impossible de charger les matchs.</p>' +
+        '<small>Vérifiez que le back-end est démarré sur <strong>http://localhost:3000</strong></small>' +
         '</div>';
     });
 }
 
-// ─── Affiche les matchs selon le filtre actif ─────────────────────────
+// Matchs par filtres  //
 function renderMatches() {
   var grid = document.querySelector('.matches-grid');
   var info = document.querySelector('.pagination-info');
@@ -87,7 +85,7 @@ function renderMatches() {
   if (filtered.length === 0) {
     grid.innerHTML =
       '<div class="empty-state">' +
-        '<p>Aucun match dans cette catégorie.</p>' +
+      '<p>Aucun match dans cette catégorie.</p>' +
       '</div>';
     if (info) info.textContent = '0 match';
     return;
@@ -97,20 +95,20 @@ function renderMatches() {
 
   if (info) {
     var label = activeFilter === 'all' ? 'matchs au total'
-              : activeFilter === 'live' ? 'match(s) en cours'
-              : activeFilter === 'upcoming' ? 'match(s) à venir'
-              : 'match(s) terminés';
+      : activeFilter === 'live' ? 'match(s) en cours'
+        : activeFilter === 'upcoming' ? 'match(s) à venir'
+          : 'match(s) terminés';
     info.textContent = filtered.length + ' ' + label;
   }
 }
 
-// ─── Mettre à jour les badges count sur les filtres ──────────────────
+// Update des filtres  //
 function updateFilterCounts() {
   var counts = { all: allMatches.length, live: 0, upcoming: 0, finished: 0 };
   allMatches.forEach(function (m) { if (counts[m.status] !== undefined) counts[m.status]++; });
 
   document.querySelectorAll('.cat-btn').forEach(function (btn) {
-    var f   = btn.dataset.filter || 'all';
+    var f = btn.dataset.filter || 'all';
     var cnt = counts[f] || 0;
     var badge = btn.querySelector('.filter-count');
     if (!badge) {
@@ -128,11 +126,11 @@ function updateFilterCounts() {
 // │  Carte match générée selon statut : live / à venir / terminé    │
 // └──────────────────────────────────────────────────────────────────┘
 
-// ─── Construction d'une carte match ──────────────────────────────────
+// Construction d'une carte match //
 function buildMatchCard(match) {
-  var date     = new Date(match.match_date);
-  var timeStr  = date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-  var today    = new Date().toDateString();
+  var date = new Date(match.match_date);
+  var timeStr = date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  var today = new Date().toDateString();
   var tomorrow = new Date(Date.now() + 86400000).toDateString();
   var dayLabel;
 
@@ -173,61 +171,60 @@ function buildMatchCard(match) {
 
   return (
     '<div class="match-card' + (match.status === 'live' ? ' match-card-live' : '') + '">' +
-      '<div class="card-header">' +
-        '<span class="league-badge">🏆 Ligue 1</span>' +
-        statusBadge +
-      '</div>' +
-      '<div class="teams-area">' +
-        '<div class="team">' +
-          homeLogo +
-          '<p class="team-name">' + match.home_team_name + '</p>' +
-        '</div>' +
-        '<div class="score-center">' + centerBlock + '</div>' +
-        '<div class="team">' +
-          awayLogo +
-          '<p class="team-name">' + match.away_team_name + '</p>' +
-        '</div>' +
-      '</div>' +
-      actionBtn +
+    '<div class="card-header">' +
+    '<span class="league-badge">🏆 Ligue 1</span>' +
+    statusBadge +
+    '</div>' +
+    '<div class="teams-area">' +
+    '<div class="team">' +
+    homeLogo +
+    '<p class="team-name">' + match.home_team_name + '</p>' +
+    '</div>' +
+    '<div class="score-center">' + centerBlock + '</div>' +
+    '<div class="team">' +
+    awayLogo +
+    '<p class="team-name">' + match.away_team_name + '</p>' +
+    '</div>' +
+    '</div>' +
+    actionBtn +
     '</div>'
   );
 }
 
-// ─── Logo ou fallback texte ───────────────────────────────────────────
+// Logo /fallback texte / Skelett //
 function buildTeamLogo(logoUrl, teamName) {
   if (logoUrl) {
     return (
       '<div class="team-logo-wrap">' +
-        '<img class="team-logo-img" src="' + logoUrl + '" alt="' + teamName + '" ' +
-          'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
-        '<div class="team-badge" style="display:none">' + makeAbbr(teamName) + '</div>' +
+      '<img class="team-logo-img" src="' + logoUrl + '" alt="' + teamName + '" ' +
+      'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
+      '<div class="team-badge" style="display:none">' + makeAbbr(teamName) + '</div>' +
       '</div>'
     );
   }
   return '<div class="team-badge">' + makeAbbr(teamName) + '</div>';
 }
 
-// ─── Squelettes de chargement ─────────────────────────────────────────
 function buildSkeletons(count) {
   var html = '';
   for (var i = 0; i < count; i++) {
     html +=
       '<div class="match-card skeleton">' +
-        '<div class="skel-line short"></div>' +
-        '<div class="skel-teams">' +
-          '<div class="skel-circle"></div>' +
-          '<div class="skel-score"></div>' +
-          '<div class="skel-circle"></div>' +
-        '</div>' +
-        '<div class="skel-line"></div>' +
+      '<div class="skel-line short"></div>' +
+      '<div class="skel-teams">' +
+      '<div class="skel-circle"></div>' +
+      '<div class="skel-score"></div>' +
+      '<div class="skel-circle"></div>' +
+      '</div>' +
+      '<div class="skel-line"></div>' +
       '</div>';
   }
   return html;
 }
 
-// ─── Auto-refresh toutes les 60 secondes ─────────────────────────────
+// refresh toutes les 60 secondes /Doublons 
 function startAutoRefresh() {
-  if (refreshTimer) clearInterval(refreshTimer); // Eviter les doublons
+  if (refreshTimer) clearInterval(refreshTimer);
   refreshCountdown = REFRESH_INTERVAL;
   updateRefreshBadge();
 
@@ -247,16 +244,15 @@ function updateRefreshBadge() {
   badge.textContent = 'Màj dans ' + refreshCountdown + 's';
 }
 
-// ─── Mise à jour du banner ────────────────────────────────────────────
+// Mise à jour du banner  //
 function updateBannerStats() {
-  var live     = allMatches.filter(function (m) { return m.status === 'live'; }).length;
+  var live = allMatches.filter(function (m) { return m.status === 'live'; }).length;
   var upcoming = allMatches.filter(function (m) { return m.status === 'upcoming'; }).length;
   var liveEl = document.getElementById('bannerLive');
-  var upEl   = document.getElementById('bannerUpcoming');
+  var upEl = document.getElementById('bannerUpcoming');
   if (liveEl) liveEl.textContent = live;
-  if (upEl)   upEl.textContent   = upcoming;
+  if (upEl) upEl.textContent = upcoming;
 
-  // Mise à jour de la date dans le header
   var todaySpan = document.getElementById('todayDate');
   if (todaySpan) {
     todaySpan.textContent = new Date().toLocaleDateString('fr-FR', {
@@ -265,7 +261,7 @@ function updateBannerStats() {
   }
 }
 
-// ─── Abréviation 2-3 lettres ─────────────────────────────────────────
+// nom = 2-3 lettre  //
 function makeAbbr(name) {
   if (!name) return '???';
   var words = name.split(' ');

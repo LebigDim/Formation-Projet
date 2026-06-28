@@ -1,8 +1,6 @@
-/* ============================================================
-   classement.css — Page Classement / Profil · BetZone DA
-   ============================================================ */
+/* Page profil */
 
-/* ── Shared header extras ──────────────────────────────────── */
+/* En-tête partagé */
 body { background: #f5f7fa; color: #333; }
 
 .auth-user {
@@ -37,7 +35,7 @@ body { background: #f5f7fa; color: #333; }
   border: 1px solid #ddd;
 }
 
-/* ── Page layout ───────────────────────────────────────────── */
+/* Mise en page de la page */
 .profil-page {
   max-width: 1200px;
   margin: 0 auto;
@@ -48,16 +46,14 @@ body { background: #f5f7fa; color: #333; }
   align-items: start;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   LEFT — Profile Column
-   ═══════════════════════════════════════════════════════════ */
+/* Colonne profil gauche */
 .profile-column {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* Profile Card */
+/* Carte profil */
 .profile-card {
   background: white;
   border-radius: 22px;
@@ -72,7 +68,7 @@ body { background: #f5f7fa; color: #333; }
   overflow: hidden;
 }
 
-/* Cover photo */
+/* Photo de couverture */
 .profile-card::before {
   content: '';
   position: absolute;
@@ -126,7 +122,7 @@ body { background: #f5f7fa; color: #333; }
   z-index: 2;
 }
 
-/* Name & rank */
+/* Nom et rang */
 .profile-name {
   font-size: 22px;
   font-weight: 800;
@@ -147,7 +143,7 @@ body { background: #f5f7fa; color: #333; }
   margin-bottom: 16px;
 }
 
-/* Big points display */
+/* Affichage des points */
 .profile-pts-big {
   display: flex;
   align-items: baseline;
@@ -168,7 +164,7 @@ body { background: #f5f7fa; color: #333; }
   font-weight: 600;
 }
 
-/* Divider */
+/* Séparateur */
 .profile-divider {
   width: 100%;
   height: 1px;
@@ -176,7 +172,7 @@ body { background: #f5f7fa; color: #333; }
   margin-bottom: 18px;
 }
 
-/* Mini stats */
+/* Petites statistiques */
 .mini-stats {
   display: flex;
   align-items: center;
@@ -210,7 +206,7 @@ body { background: #f5f7fa; color: #333; }
   background: #f0ede8;
 }
 
-/* Vitrine Card */
+/* Carte vitrine badges */
 .vitrine-card {
   background: white;
   border-radius: 22px;
@@ -274,16 +270,14 @@ body { background: #f5f7fa; color: #333; }
   opacity: 0.55;
 }
 
-/* ═══════════════════════════════════════════════════════════
-   RIGHT — Stats Column
-   ═══════════════════════════════════════════════════════════ */
+/* Colonne stats droite */
 .stats-column {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-/* ── Stat Cards Row ─────────────────────────────────────────── */
+/* Cartes statistiques */
 .stat-cards-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -335,7 +329,7 @@ body { background: #f5f7fa; color: #333; }
   font-weight: 600;
 }
 
-/* ── History Card ───────────────────────────────────────────── */
+/* Carte historique */
 .history-card {
   background: white;
   border-radius: 22px;
@@ -374,7 +368,7 @@ body { background: #f5f7fa; color: #333; }
 }
 .voir-tout:hover { opacity: 0.75; }
 
-/* Table */
+/* Tableau historique */
 .history-table-wrap {
   overflow-x: auto;
   border-radius: 14px;
@@ -419,7 +413,7 @@ body { background: #f5f7fa; color: #333; }
 
 .match-rank { margin-right: 6px; }
 
-/* Result badges */
+/* Badges de résultats */
 .result-badge {
   display: inline-flex;
   align-items: center;
@@ -442,7 +436,7 @@ body { background: #f5f7fa; color: #333; }
   border: 1px solid #fad5d5;
 }
 
-/* Points column */
+/* Colonne points */
 .pts-col {
   font-weight: 900;
   font-size: 15px;
@@ -450,7 +444,7 @@ body { background: #f5f7fa; color: #333; }
 .pts-col.plus { color: #27ae60; }
 .pts-col.zero { color: #bbb; }
 
-/* ── Chart Card ─────────────────────────────────────────────── */
+/* Carte graphique */
 .chart-card {
   background: white;
   border-radius: 22px;
@@ -506,7 +500,7 @@ body { background: #f5f7fa; color: #333; }
   display: block;
 }
 
-/* ── Responsive ─────────────────────────────────────────────── */
+/* Responsive */
 @media (max-width: 1024px) {
   .profil-page {
     grid-template-columns: 240px 1fr;
@@ -530,7 +524,7 @@ body { background: #f5f7fa; color: #333; }
   .stat-cards-row { grid-template-columns: 1fr; }
 }
 
-/* ══ Entrance animations ═════════════════════════════════════════ */
+/* Animations d'entrée */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(22px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -548,16 +542,16 @@ body { background: #f5f7fa; color: #333; }
 .history-card { animation: fadeInUp 0.5s 0.22s ease both; }
 .chart-card   { animation: fadeInUp 0.5s 0.28s ease both; }
 
-/* Avatar ring glow on hover */
+/* Lueur de l'avatar au survol */
 .profile-avatar { transition: box-shadow 0.3s ease; }
 .profile-card:hover .profile-avatar {
   box-shadow: 0 10px 32px rgba(255, 107, 43, 0.42);
 }
 
-/* Badge hover lift */
+/* Badge se soulève au survol */
 .badge-item.earned:hover { transform: translateY(-4px) scale(1.05); }
 
-/* Mini stat pulse on load */
+/* Pulse du score au chargement */
 .pts-num {
   animation: fadeInUp 0.6s 0.3s ease both;
 }

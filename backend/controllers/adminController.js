@@ -1,7 +1,7 @@
 const db = require('../config/db');
 
 /**
- * 1. STATS GLOBALES DU DASHBOARD ADMIN
+ * 1. stats globals admin
  */
 exports.getStats = async (req, res) => {
   try {
@@ -21,7 +21,7 @@ exports.getStats = async (req, res) => {
 };
 
 /**
- * 2. LISTE DE TOUS LES UTILISATEURS
+ * 2. Liste users
  */
 exports.getUsers = async (req, res) => {
   try {
@@ -43,7 +43,7 @@ exports.getUsers = async (req, res) => {
 };
 
 /**
- * 3. SUPPRIMER UN UTILISATEUR
+ * 3. Supprimer un user
  */
 exports.deleteUser = async (req, res) => {
   try {
@@ -67,7 +67,7 @@ exports.deleteUser = async (req, res) => {
 };
 
 /**
- * 4. LISTE DE TOUS LES MATCHS (vue admin)
+ * 4. Listes match (vue admin)
  */
 exports.getMatches = async (req, res) => {
   try {
@@ -88,7 +88,7 @@ exports.getMatches = async (req, res) => {
 };
 
 /**
- * 5. METTRE À JOUR LE RÉSULTAT D'UN MATCH + CALCUL DES POINTS
+ * 5. Mettre a jours + calcules
  */
 exports.updateMatchResult = async (req, res) => {
   const connection = await db.getConnection();
@@ -105,7 +105,7 @@ exports.updateMatchResult = async (req, res) => {
       return res.status(404).json({ success: false, message: "Match introuvable." });
     }
 
-    // Déterminer le résultat
+    // resultat
     let result;
     if (Number(home_score) > Number(away_score)) result = 'home_win';
     else if (Number(home_score) < Number(away_score)) result = 'away_win';
@@ -149,7 +149,7 @@ exports.updateMatchResult = async (req, res) => {
 };
 
 /**
- * 6. LISTE DE TOUS LES PRONOSTICS
+ * 6. listes prediction
  */
 exports.getPredictions = async (req, res) => {
   try {

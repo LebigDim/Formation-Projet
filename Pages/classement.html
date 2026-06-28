@@ -1,18 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BetZone — Classement Global</title>
-  <meta name="description" content="Découvrez le classement général de tous les joueurs BetZone. Comparez vos points et grimpez dans le tableau." />
+  <meta name="description"
+    content="Découvrez le classement général de tous les joueurs BetZone. Comparez vos points et grimpez dans le tableau." />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/classement.css" />
   <script src="../js/auth.js"></script>
   <script src="../js/classement.js"></script>
 </head>
+
 <body>
 
-  <!-- ═══ HEADER ════════════════════════════════════════════════ -->
+  <!-- en-tête de la page avec logo, navigation et profil utilisateur -->
   <header>
     <div class="logo">
       <span class="logo-icon"><img src="../images/icons/lightning.svg" class="logo-icon-img" alt=""></span>
@@ -21,7 +24,8 @@
     <nav>
       <a href="Index.html"><img src="../images/icons/home.svg" class="nav-icon" alt=""> Home</a>
       <a href="matches.html"><img src="../images/icons/trophy.svg" class="nav-icon" alt=""> Matchs</a>
-      <a href="classement.html" class="active"><img src="../images/icons/chart.svg" class="nav-icon" alt=""> Classement</a>
+      <a href="classement.html" class="active"><img src="../images/icons/chart.svg" class="nav-icon" alt="">
+        Classement</a>
       <a href="profil.html"><img src="../images/icons/user.svg" class="nav-icon" alt=""> Profil</a>
     </nav>
     <div class="auth-user">
@@ -33,7 +37,7 @@
     </div>
   </header>
 
-  <!-- ═══ BANNER ══════════════════════════════════════════════════ -->
+  <!-- bannière de la page avec le titre et les statistiques globales -->
   <div class="page-banner banner-classement">
     <div class="banner-content">
       <h2>Classement <span>Général</span></h2>
@@ -46,21 +50,19 @@
     </div>
   </div>
 
-  <!-- ═══ PAGE BODY ═════════════════════════════════════════════ -->
+  <!-- contenu principal de la page -->
   <main class="classement-page">
 
-    <!-- ── GAUCHE : Classement ──────────────────────────────────── -->
+    <!-- section de gauche contenant le classement avec le podium et le tableau -->
     <section class="classement-left">
 
       <div class="section-heading">
         <h1><img src="../images/icons/trophy.svg" class="heading-icon" alt=""> Classement Global</h1>
         <span class="season-tag">Saison 2025/26</span>
       </div>
-
-      <!-- PODIUM TOP 3 -->
       <div class="podium-wrap">
 
-        <!-- 2nd -->
+
         <div class="podium-card rank-2">
           <div class="podium-crown"><img src="../images/icons/silver-medal.svg" class="podium-crown-img" alt=""></div>
           <div class="podium-avatar av-2">EB</div>
@@ -71,7 +73,7 @@
           </div>
         </div>
 
-        <!-- 1st -->
+
         <div class="podium-card rank-1">
           <div class="podium-crown"><img src="../images/icons/crown.svg" class="podium-crown-img" alt=""></div>
           <div class="podium-avatar av-1">LM</div>
@@ -82,7 +84,7 @@
           </div>
         </div>
 
-        <!-- 3rd -->
+
         <div class="podium-card rank-3">
           <div class="podium-crown"><img src="../images/icons/bronze-medal.svg" class="podium-crown-img" alt=""></div>
           <div class="podium-avatar av-3">TH</div>
@@ -95,7 +97,7 @@
 
       </div>
 
-      <!-- LEADERBOARD TABLE -->
+      <!-- tableau des scores avec les détails des joueurs classés -->
       <div class="lb-card">
         <div class="lb-table-header">
           <span class="lbh-rang">Rang</span>
@@ -136,7 +138,7 @@
             <span class="lb-rate good">65%</span>
           </div>
 
-          <!-- CURRENT USER ROW -->
+          <!-- ligne représentant l'utilisateur connecté -->
           <div class="lb-row lb-row-me">
             <span class="lb-rank">7</span>
             <div class="lb-user">
@@ -180,11 +182,11 @@
 
         </div>
       </div>
-      <!-- END TABLE -->
+      <!-- fin du tableau des scores -->
 
     </section>
 
-    <!-- ── DROITE : Boutique + Récompense ──────────────────────── -->
+    <!-- section de droite contenant la boutique et la récompense quotidienne -->
     <aside class="classement-right">
 
       <div class="section-heading">
@@ -219,16 +221,18 @@
           <div class="shop-img"><img src="../images/icons/jersey.svg" class="shop-img-icon" alt=""></div>
           <p class="shop-name">Tenue VIP</p>
           <p class="shop-price"><img src="../images/icons/lightning.svg" class="icon-xs" alt=""> 1 200 pts</p>
-          <button class="shop-btn locked"><img src="../images/icons/lock.svg" class="btn-icon" alt=""> Verrouillé</button>
+          <button class="shop-btn locked"><img src="../images/icons/lock.svg" class="btn-icon" alt="">
+            Verrouillé</button>
         </div>
 
       </div>
 
-      <!-- Daily Reward -->
+      <!-- module de la récompense quotidienne avec le compte à rebours -->
       <div class="daily-card">
         <div class="daily-header">
           <div>
-            <p class="daily-title"><img src="../images/icons/gift.svg" class="icon-sm" alt=""> Récompense Quotidienne</p>
+            <p class="daily-title"><img src="../images/icons/gift.svg" class="icon-sm" alt=""> Récompense Quotidienne
+            </p>
             <p class="daily-sub">Reviens chaque jour pour gagner des points bonus</p>
           </div>
           <div class="daily-countdown" id="countdown">23:14:08</div>
@@ -252,7 +256,8 @@
     </aside>
   </main>
 
-  <!-- Logique gérée par js/classement.js -->
+  <!-- script de gestion de la logique dynamique de la page -->
 
 </body>
+
 </html>

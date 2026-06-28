@@ -1,11 +1,11 @@
-/* matches.css - Page Matchs */
+/* Page des matchs */
 
 body {
   background: #f5f7fa;
   color: #333;
 }
 
-/* ── Entrance animation ─────────────────────────────────────── */
+/* Animation d'entrée */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -17,7 +17,7 @@ header {
   z-index: 1000;
 }
 
-/* User Profile Menu in Header */
+/* Menu profil en-tête */
 .auth-user {
   display: flex;
   align-items: center;
@@ -51,14 +51,14 @@ header {
   border: 1px solid #ddd;
 }
 
-/* Main Container */
+/* Conteneur principal */
 .matches-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 36px 40px 60px;
 }
 
-/* Page Header */
+/* En-tête de page */
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -139,7 +139,7 @@ header {
   color: #ff6b2b;
 }
 
-/* Match Grid */
+/* Grille des matchs */
 .matches-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -147,7 +147,7 @@ header {
   margin-bottom: 40px;
 }
 
-/* Match Card styling */
+/* Carte de match */
 .match-card {
   background: white;
   border-radius: 20px;
@@ -249,7 +249,7 @@ header {
   }
 }
 
-/* Teams styling */
+/* Affichage des équipes */
 .teams-area {
   display: flex;
   justify-content: space-between;
@@ -326,7 +326,7 @@ header {
   margin-top: 4px;
 }
 
-/* Button styling */
+/* Bouton d'action */
 .card-action-btn {
   width: 100%;
   border: none;
@@ -358,7 +358,7 @@ header {
   box-shadow: none;
 }
 
-/* Footer Pagination styling */
+/* Pagination */
 .pagination-row {
   display: flex;
   justify-content: space-between;
@@ -406,7 +406,7 @@ header {
   cursor: not-allowed;
 }
 
-/* ── Logos équipes ─────────────────────────────────────────── */
+/* Logos des équipes */
 .team-logo-wrap {
   width: 54px;
   height: 54px;
@@ -435,7 +435,7 @@ header {
   text-align: center;
 }
 
-/* ── Carte live mise en valeur ─────────────────────────────── */
+/* Carte live mise en valeur */
 .match-card-live {
   border-color: #ff4d4d;
   box-shadow: 0 0 0 2px rgba(255,77,77,0.15), 0 12px 24px rgba(255,77,77,0.1);
@@ -450,7 +450,7 @@ header {
   animation: pulse 1.4s infinite;
 }
 
-/* ── Badges count sur filtres ──────────────────────────────── */
+/* Compteur sur les filtres */
 .filter-count {
   background: rgba(255,255,255,0.35);
   color: inherit;
@@ -472,7 +472,7 @@ header {
   animation: pulse 1.4s infinite;
 }
 
-/* ── Badge refresh ─────────────────────────────────────────── */
+/* Badge de mise à jour */
 .refresh-badge {
   font-size: 12px;
   color: #aaa;
@@ -486,7 +486,7 @@ header {
   margin-bottom: 10px;
 }
 
-/* ── Empty state ───────────────────────────────────────────── */
+/* Aucun résultat */
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
@@ -498,7 +498,7 @@ header {
 .empty-state small { font-size: 0.85rem; }
 .empty-state.error p { color: #e74c3c; }
 
-/* ── Skeleton loading ──────────────────────────────────────── */
+/* Chargement squelette */
 .match-card.skeleton {
   pointer-events: none;
   background: #f9f9f9;
@@ -546,7 +546,7 @@ header {
   100% { background-position: -200% 0; }
 }
 
-/* ── Bouton live verrouillé ────────────────────────────────── */
+/* Bouton live verrouillé */
 .card-action-btn.locked {
   background: #888;
   cursor: default;

@@ -1,117 +1,222 @@
-// =====================================================================
-// BETZONE — auth.js
-// Gère l'authentification, la protection des pages et le header.
-// Ce fichier est chargé sur TOUTES les pages (via <script src="../js/auth.js">)
-// =====================================================================
 
-// URL de base du serveur back-end (Express)
+// ============================================================
+//  auth.js — Gestion de l'authentification côté FRONT-END
+// ============================================================
+//
+//  Ce fichier est chargé sur TOUTES les pages du site (via <script src="../js/auth.js">).
+//  Son rôle : gérer la session utilisateur sans rechargement de page,
+//  en s'appuyant sur le localStorage du navigateur et les tokens JWT.
+//
+//  POURQUOI CE FICHIER EST CHARGÉ SUR TOUTES LES PAGES ?
+//  → Il s'exécute dès le chargement et met à jour le header automatiquement
+//    (avatar, points, boutons connexion/inscription) selon si l'utilisateur est connecté ou non.
+// ============================================================
+
+
+// ============================================================
+//  1. URL DE BASE DE L'API BACK-END
+// ============================================================
+//
+//  Toutes les requêtes HTTP (fetch) partent vers cette adresse.
+//  Le front-end (fichiers HTML) et le back-end (Node.js/Express) tournent
+//  sur des ports différents : le front ouvre les .html directement dans
+//  le navigateur, le back écoute sur le port 3000.
+//  CORS est activé côté serveur pour autoriser ces requêtes cross-origin.
+// ============================================================
 var API_URL = 'http://localhost:3000/api';
 
-// ─── Clés utilisées dans localStorage ────────────────────────────────
-var TOKEN_KEY = 'bz_token'; // Le JWT reçu après connexion
-var USER_KEY  = 'bz_user';  // Les données utilisateur (pseudo, points, etc.)
 
-// ─── Fonctions utilitaires (accessibles dans les autres scripts JS) ──
+// ============================================================
+//  2. CLÉS DE STOCKAGE DANS LE localStorage
+// ============================================================
+//
+//  POURQUOI LE localStorage ET PAS LES COOKIES ?
+//  → Le localStorage est plus simple à utiliser en JavaScript pur
+//    (pas besoin de parser des chaînes de cookies).
+//  → Il persiste après fermeture de l'onglet, ce qui permet de rester
+//    connecté d'une visite à l'autre (comme sur la plupart des sites).
+//  → Pas d'envoi automatique avec chaque requête HTTP (contrairement aux cookies),
+//    donc on contrôle précisément quand on envoie le token.
+//
+//  POURQUOI DES NOMS PRÉFIXÉS "bz_" ?
+//  → Pour éviter les conflits si d'autres scripts ou bibliothèques
+//    utilisent aussi des clés "token" ou "user" dans le localStorage.
+// ============================================================
+var TOKEN_KEY = 'bz_token'; // Stocke le JWT reçu après connexion ou inscription
+var USER_KEY  = 'bz_user';  // Stocke les données utilisateur (pseudo, points, is_admin...)
 
+
+// ============================================================
+//  3. FONCTIONS UTILITAIRES DE SESSION
+// ============================================================
+
+// Lit le token JWT depuis le localStorage
 function getToken() {
   return localStorage.getItem(TOKEN_KEY);
 }
 
+// Lit et désérialise les données utilisateur depuis le localStorage
 function getUser() {
   var str = localStorage.getItem(USER_KEY);
   return str ? JSON.parse(str) : null;
+  // JSON.parse : le localStorage ne stocke que des chaînes de caractères,
+  // donc l'objet utilisateur a été converti en JSON lors de la sauvegarde.
 }
 
+// Vérifie si un token est présent → l'utilisateur est considéré connecté
 function isLoggedIn() {
-  return !!getToken(); // Retourne true si un token JWT est stocké
+  return !!getToken();
+  // !! convertit la valeur en booléen :
+  //   null → false  (pas de token = pas connecté)
+  //   "eyJ..." → true (token présent = connecté)
+  // Note : on ne vérifie pas ici si le token est encore valide (non expiré).
+  // La validation côté serveur se fait automatiquement à chaque appel API.
 }
 
+// ============================================================
+//  saveSession — appelée après connexion ou inscription réussie
+//
+//  POURQUOI STOCKER LE TOKEN JWT DANS LE localStorage ?
+//  → Le back-end ne garde PAS de session en mémoire (il est "stateless").
+//    Il ne sait pas qui est connecté entre deux requêtes.
+//    Le token JWT est la preuve d'identité que le front-end doit renvoyer
+//    à chaque requête pour prouver "je suis bien l'utilisateur X".
+//
+//  COMMENT ÇA FONCTIONNE ?
+//    1. L'utilisateur se connecte → le back-end génère un JWT signé et le renvoie.
+//    2. On le sauvegarde ici dans le localStorage.
+//    3. À chaque requête protégée (paris, profil, admin...), on l'envoie
+//       dans le header HTTP : Authorization: Bearer <token>
+//    4. Le back-end vérifie la signature du token, et si elle est valide,
+//       il sait qui fait la requête sans consulter la base de données.
+// ============================================================
 function saveSession(token, user) {
   localStorage.setItem(TOKEN_KEY, token);
   localStorage.setItem(USER_KEY, JSON.stringify(user));
+  // JSON.stringify : convertit l'objet JS en chaîne pour le localStorage
 }
 
+// Supprime le token et les données utilisateur → déconnexion
 function clearSession() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
+  // Après cette suppression, isLoggedIn() retournera false
+  // et toutes les pages protégées redirigeront vers login.html
 }
 
-// ─── Protection des pages ─────────────────────────────────────────────
-// Ces pages nécessitent d'être connecté pour y accéder
+
+// ============================================================
+//  4. PROTECTION DES PAGES (GARDE DE NAVIGATION)
+// ============================================================
+//
+//  POURQUOI FAIRE ÇA CÔTÉ FRONT-END ?
+//  → Pour une meilleure UX : redirection immédiate sans attendre une réponse serveur.
+//  → La vraie sécurité est assurée côté back-end : même si quelqu'un
+//    contournait cette redirection, toute requête API sans token valide
+//    serait rejetée avec une erreur 401 (Unauthorized).
+//
+//  Pages protégées : nécessitent d'être connecté pour y accéder
+//  Pages auth      : accessibles uniquement si NON connecté
+// ============================================================
 var protectedPages = ['profil.html', 'pronostic.html'];
-// Ces pages redirigent vers le profil si l'utilisateur est déjà connecté
 var authPages      = ['login.html', 'register.html'];
 
 var currentPage = window.location.pathname.split('/').pop();
 
-// Rediriger vers login si page protégée et pas connecté
+// Si l'utilisateur n'est pas connecté et essaie d'accéder à une page protégée → login
 if (protectedPages.includes(currentPage) && !isLoggedIn()) {
   window.location.href = 'login.html';
 }
-// Rediriger vers le profil si déjà connecté et sur une page d'auth
+// Si l'utilisateur est déjà connecté et essaie d'accéder à login/register → profil
 if (authPages.includes(currentPage) && isLoggedIn()) {
   window.location.href = 'profil.html';
 }
 
-// ─── Initialisation au chargement du DOM ─────────────────────────────
+
+// ============================================================
+//  5. MISE À JOUR DU HEADER AU CHARGEMENT DE LA PAGE
+// ============================================================
+//
+//  Dès que le DOM est prêt, on met à jour le header dynamiquement :
+//  → Connecté  : affiche l'avatar avec les initiales + les points
+//  → Déconnecté: affiche les boutons "Connexion" et "Inscription"
+//
+//  POURQUOI EN JAVASCRIPT PLUTÔT QU'EN HTML STATIQUE ?
+//  → Le header est identique sur toutes les pages, mais son contenu
+//    change selon l'état de connexion. On évite ainsi de dupliquer
+//    deux versions du header dans chaque fichier HTML.
+// ============================================================
 document.addEventListener('DOMContentLoaded', function () {
-  adjustHeader(); // Adapter le header (connecté vs déconnecté)
-  setupForm();    // Brancher les formulaires login/register sur l'API
+  adjustHeader();
+  setupForm();
 });
 
-// ─── Adapter le header selon l'état de connexion ─────────────────────
-function adjustHeader() {
-  var user     = getUser();
-  var loggedIn = isLoggedIn();
-  var header   = document.querySelector('header');
-  if (!header) return;
+var user     = getUser();
+var loggedIn = isLoggedIn();
+var header   = document.querySelector('header');
+if (!header) return; // Sécurité : certaines pages peuvent ne pas avoir de header
 
-  var authDiv     = header.querySelector('.auth');
-  var authUserDiv = header.querySelector('.auth-user');
+var authDiv     = header.querySelector('.auth');
+var authUserDiv = header.querySelector('.auth-user');
 
-  if (loggedIn && user) {
-    // Calculer l'avatar (2 premières lettres du pseudo en majuscule)
-    var name   = user.username || 'JO';
-    var avatar = (name[0] + (name[1] || '')).toUpperCase();
+if (loggedIn && user) {
+  // ── Utilisateur connecté ─────────────────────────────────
+  // Génère les initiales de l'avatar depuis le pseudo (ex: "Lucas" → "LU")
+  var name   = user.username || 'JO';
+  var avatar = (name[0] + (name[1] || '')).toUpperCase();
 
-    if (authDiv) {
-      // Remplacer le bloc connexion/inscription par le bloc utilisateur connecté
-      var newAuthUser = document.createElement('div');
-      newAuthUser.className = 'auth-user';
-      newAuthUser.innerHTML =
-        '<div class="points-badge">' +
-          '<img src="../images/icons/lightning.svg" class="icon-sm" alt="">' +
-          '<span>' + (user.points !== undefined ? user.points : 340) + ' pts</span>' +
-        '</div>' +
-        '<div class="avatar-circle">' + avatar + '</div>';
-      authDiv.parentNode.replaceChild(newAuthUser, authDiv);
-    } else if (authUserDiv) {
-      // Mettre à jour les valeurs existantes avec les données réelles
-      var ptsSpan = authUserDiv.querySelector('.points-badge span:last-child, .points-badge span');
-      var av      = authUserDiv.querySelector('.avatar-circle');
-      if (ptsSpan) ptsSpan.textContent = (user.points !== undefined ? user.points : 340) + ' pts';
-      if (av) av.textContent = avatar;
-    }
-    setupAvatarDropdown();
-  } else {
-    // Remplacer le bloc utilisateur par les boutons connexion/inscription
-    if (authUserDiv) {
-      var newAuth = document.createElement('div');
-      newAuth.className = 'auth';
-      newAuth.innerHTML =
-        '<a href="login.html" class="btn dark">Connexion</a>' +
-        '<a href="register.html" class="btn light">Inscription</a>';
-      authUserDiv.parentNode.replaceChild(newAuth, authUserDiv);
-    }
+  if (authDiv) {
+    // Remplace les boutons connexion/inscription par le bloc utilisateur connecté
+    var newAuthUser = document.createElement('div');
+    newAuthUser.className = 'auth-user';
+    newAuthUser.innerHTML =
+      '<div class="points-badge">' +
+      '<img src="../images/icons/lightning.svg" class="icon-sm" alt="">' +
+      '<span>' + (user.points !== undefined ? user.points : 340) + ' pts</span>' +
+      '</div>' +
+      '<div class="avatar-circle">' + avatar + '</div>';
+    authDiv.parentNode.replaceChild(newAuthUser, authDiv);
+
+  } else if (authUserDiv) {
+    // Met à jour les valeurs déjà présentes dans le HTML statique
+    var ptsSpan = authUserDiv.querySelector('.points-badge span:last-child, .points-badge span');
+    var av      = authUserDiv.querySelector('.avatar-circle');
+    if (ptsSpan) ptsSpan.textContent = (user.points !== undefined ? user.points : 340) + ' pts';
+    if (av)      av.textContent = avatar;
+  }
+
+  setupAvatarDropdown();
+
+} else {
+  // ── Utilisateur non connecté ──────────────────────────────
+  // Remplace l'avatar par les boutons "Connexion" / "Inscription"
+  if (authUserDiv) {
+    var newAuth = document.createElement('div');
+    newAuth.className = 'auth';
+    newAuth.innerHTML =
+      '<a href="login.html" class="btn dark">Connexion</a>' +
+      '<a href="register.html" class="btn light">Inscription</a>';
+    authUserDiv.parentNode.replaceChild(newAuth, authUserDiv);
   }
 }
 
-// ─── Menu déroulant sur l'avatar (Profil + Déconnexion) ──────────────
+
+// ============================================================
+//  6. MENU DÉROULANT SUR L'AVATAR (Profil + Déconnexion)
+// ============================================================
+//
+//  Un clic sur l'avatar affiche un petit menu avec :
+//  → "Mon Profil" → redirige vers profil.html
+//  → "Déconnexion" → appelle clearSession() puis redirige vers login.html
+//
+//  La déconnexion côté front-end consiste simplement à supprimer le token
+//  du localStorage. Le back-end n'a rien à faire car il est stateless :
+//  sans token valide envoyé, les requêtes sont automatiquement rejetées.
+// ============================================================
 function setupAvatarDropdown() {
   var avatarCircle = document.querySelector('.avatar-circle');
   var authUserDiv  = document.querySelector('.auth-user');
 
-  // Éviter de créer le dropdown en double
   if (!avatarCircle || !authUserDiv || authUserDiv.querySelector('.avatar-wrapper')) return;
 
   var wrapper = document.createElement('div');
@@ -133,7 +238,7 @@ function setupAvatarDropdown() {
   logoutLink.textContent = '👋 Déconnexion';
   logoutLink.addEventListener('click', function (e) {
     e.preventDefault();
-    clearSession();
+    clearSession(); // Supprime le token JWT et les données user du localStorage
     window.location.href = 'login.html';
   });
   dropdown.appendChild(logoutLink);
@@ -148,7 +253,18 @@ function setupAvatarDropdown() {
   });
 }
 
-// ─── Brancher les formulaires login / register sur l'API ─────────────
+
+// ============================================================
+//  7. GESTION DES FORMULAIRES (Login / Inscription)
+// ============================================================
+//
+//  Les formulaires envoient les données au back-end via fetch() (requête HTTP).
+//  On n'utilise PAS le comportement natif du formulaire (rechargement de page)
+//  car on veut :
+//    → Afficher les erreurs sans rechargement
+//    → Récupérer le token JWT de la réponse et le stocker
+//    → Rediriger vers profil.html après succès
+// ============================================================
 function setupForm() {
   var form = document.querySelector('.auth-card');
   if (!form) return;
@@ -160,13 +276,26 @@ function setupForm() {
   }
 }
 
-// ─── CONNEXION ────────────────────────────────────────────────────────
+
+// ============================================================
+//  handleLogin — Connexion de l'utilisateur
+// ============================================================
+//
+//  Flux complet :
+//    1. Récupère email/pseudo + mot de passe du formulaire
+//    2. Envoie une requête POST /api/auth/login au back-end
+//    3. Le back-end vérifie le mot de passe (bcrypt) et retourne un JWT
+//    4. On sauvegarde le token dans le localStorage via saveSession()
+//    5. Redirection vers profil.html
+//
+//  En cas d'échec : affichage du message d'erreur dans le formulaire
+// ============================================================
 function handleLogin(e) {
-  e.preventDefault();
-  var form      = e.target;
-  var inputs    = form.querySelectorAll('input[type="text"], input[type="email"], input[type="password"]');
-  var loginId   = inputs[0] ? inputs[0].value.trim() : '';
-  var password  = inputs[1] ? inputs[1].value : '';
+  e.preventDefault(); // Empêche le rechargement natif de la page
+  var form     = e.target;
+  var inputs   = form.querySelectorAll('input[type="text"], input[type="email"], input[type="password"]');
+  var loginId  = inputs[0] ? inputs[0].value.trim() : '';
+  var password = inputs[1] ? inputs[1].value : '';
   var submitBtn = form.querySelector('.submit-btn');
 
   if (!loginId || !password) {
@@ -174,7 +303,7 @@ function handleLogin(e) {
     return;
   }
 
-  submitBtn.disabled    = true;
+  submitBtn.disabled = true;
   submitBtn.textContent = 'Connexion en cours...';
 
   fetch(API_URL + '/auth/login', {
@@ -182,25 +311,40 @@ function handleLogin(e) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ loginIdentifier: loginId, password: password })
   })
-  .then(function (res) { return res.json(); })
-  .then(function (data) {
-    if (data.success) {
-      saveSession(data.token, data.user);
-      window.location.href = 'profil.html';
-    } else {
-      showFormError(form, data.message || 'Identifiants incorrects.');
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (data.success) {
+        // ── CONNEXION RÉUSSIE ──────────────────────────────────────
+        // Le back-end renvoie : { success: true, token: "eyJ...", user: {...} }
+        // On stocke le token JWT et les données dans le localStorage
+        // → Toutes les prochaines requêtes incluront ce token dans le header
+        saveSession(data.token, data.user);
+        window.location.href = 'profil.html';
+      } else {
+        showFormError(form, data.message || 'Identifiants incorrects.');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<img src="../images/icons/lightning.svg" class="btn-icon" alt=""> Se connecter';
+      }
+    })
+    .catch(function () {
+      showFormError(form, 'Impossible de contacter le serveur. Vérifiez que le back-end est démarré sur http://localhost:3000');
       submitBtn.disabled = false;
       submitBtn.innerHTML = '<img src="../images/icons/lightning.svg" class="btn-icon" alt=""> Se connecter';
-    }
-  })
-  .catch(function () {
-    showFormError(form, 'Impossible de contacter le serveur. Vérifiez que le back-end est démarré sur http://localhost:3000');
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = '<img src="../images/icons/lightning.svg" class="btn-icon" alt=""> Se connecter';
-  });
+    });
 }
 
-// ─── INSCRIPTION ──────────────────────────────────────────────────────
+
+// ============================================================
+//  handleRegister — Inscription d'un nouvel utilisateur
+// ============================================================
+//
+//  Flux complet :
+//    1. Valide les champs (correspondance des mots de passe, CGU...)
+//    2. Envoie une requête POST /api/auth/register
+//    3. Le back-end hache le mot de passe (bcrypt), crée le compte en BDD,
+//       et retourne immédiatement un JWT pour connexion automatique
+//    4. On stocke la session → l'utilisateur est connecté dès l'inscription
+// ============================================================
 function handleRegister(e) {
   e.preventDefault();
   var form            = e.target;
@@ -225,7 +369,7 @@ function handleRegister(e) {
     return;
   }
 
-  submitBtn.disabled    = true;
+  submitBtn.disabled = true;
   submitBtn.textContent = 'Inscription en cours...';
 
   fetch(API_URL + '/auth/register', {
@@ -233,25 +377,31 @@ function handleRegister(e) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ username: username, email: email, password: password })
   })
-  .then(function (res) { return res.json(); })
-  .then(function (data) {
-    if (data.success) {
-      saveSession(data.token, data.user);
-      window.location.href = 'profil.html';
-    } else {
-      showFormError(form, data.message || "Erreur lors de l'inscription.");
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (data.success) {
+        // ── INSCRIPTION RÉUSSIE ────────────────────────────────────
+        // Le back-end crée le compte et renvoie directement un JWT
+        // → L'utilisateur est connecté automatiquement sans avoir à se reconnecter
+        saveSession(data.token, data.user);
+        window.location.href = 'profil.html';
+      } else {
+        showFormError(form, data.message || "Erreur lors de l'inscription.");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<img src="../images/icons/lightning.svg" class="btn-icon" alt=""> S\'inscrire';
+      }
+    })
+    .catch(function () {
+      showFormError(form, 'Impossible de contacter le serveur. Vérifiez que le back-end est démarré sur http://localhost:3000');
       submitBtn.disabled = false;
       submitBtn.innerHTML = '<img src="../images/icons/lightning.svg" class="btn-icon" alt=""> S\'inscrire';
-    }
-  })
-  .catch(function () {
-    showFormError(form, 'Impossible de contacter le serveur. Vérifiez que le back-end est démarré sur http://localhost:3000');
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = '<img src="../images/icons/lightning.svg" class="btn-icon" alt=""> S\'inscrire';
-  });
+    });
 }
 
-// ─── Afficher un message d'erreur dans le formulaire ─────────────────
+
+// ============================================================
+//  showFormError — Affiche un message d'erreur dans le formulaire
+// ============================================================
 function showFormError(form, message) {
   var errorEl = form.querySelector('.form-error');
   if (!errorEl) {

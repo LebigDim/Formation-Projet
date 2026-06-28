@@ -1,15 +1,13 @@
-/* ============================================================
-   pronostic.css — Page Pronostic · BetZone Design System
-   ============================================================ */
+/* Page pronostic */
 
-/* ── Body override ──────────────────────────────────────────── */
+/* Corps de la page */
 body {
   background: #f5f7fa;
   color: #333;
   min-height: 100vh;
 }
 
-/* ── Auth-user (shared with matches) ─────────────────────────── */
+/* En-tête utilisateur */
 .auth-user {
   display: flex;
   align-items: center;
@@ -43,7 +41,7 @@ body {
   border: 1px solid #ddd;
 }
 
-/* ── Breadcrumb ──────────────────────────────────────────────── */
+/* Fil d'Ariane */
 .breadcrumb {
   max-width: 780px;
   margin: 22px auto 0;
@@ -68,7 +66,7 @@ body {
 
 .breadcrumb span:last-child { color: #ff6b2b; }
 
-/* ── Main page layout ────────────────────────────────────────── */
+/* Mise en page principale */
 .pronostic-page {
   max-width: 780px;
   margin: 0 auto;
@@ -78,7 +76,7 @@ body {
   gap: 24px;
 }
 
-/* ── Match Banner ────────────────────────────────────────────── */
+/* Bannière du match */
 .match-banner {
   background: white;
   border-radius: 22px;
@@ -113,7 +111,7 @@ body {
   font-weight: 600;
 }
 
-/* Teams layout */
+/* Affichage des équipes */
 .matchup {
   display: flex;
   justify-content: space-between;
@@ -174,7 +172,7 @@ body {
   letter-spacing: 2px;
 }
 
-/* Football ball decorative behind VS */
+/* Ballon décoratif derrière VS */
 .vs-block::before {
   content: '';
   position: absolute;
@@ -190,7 +188,7 @@ body {
   position: relative;
 }
 
-/* ── Step label ──────────────────────────────────────────────── */
+/* Étiquette d'étape */
 .step-label {
   display: flex;
   align-items: center;
@@ -215,7 +213,7 @@ body {
   font-weight: 700;
 }
 
-/* ── Prediction Section ──────────────────────────────────────── */
+/* Section pronostic */
 .prediction-section {
   background: white;
   border-radius: 22px;
@@ -224,7 +222,7 @@ body {
   box-shadow: 0 12px 32px rgba(255, 107, 43, 0.07);
 }
 
-/* Choice cards row */
+/* Cartes de choix */
 .choice-cards {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -300,7 +298,7 @@ body {
   border-radius: 20px;
 }
 
-/* ── Ticket Card ─────────────────────────────────────────────── */
+/* Ticket de mise */
 .ticket-section {
   /* wrapper – no extra bg */
 }
@@ -388,7 +386,7 @@ body {
   margin: 6px 0;
 }
 
-/* ── Stake Row ────────────────────────────────────────────────── */
+/* Ligne de mise */
 .stake-row { flex-wrap: wrap; gap: 8px; }
 
 .stake-buttons {
@@ -421,7 +419,7 @@ body {
   box-shadow: 0 4px 14px rgba(255, 107, 43, 0.30);
 }
 
-/* Ticket footer note */
+/* Note en bas du ticket */
 .ticket-footer-note {
   margin-top: 14px;
   font-size: 11px;
@@ -432,7 +430,7 @@ body {
   border-top: 1px solid #f0f0f0;
 }
 
-/* ── Submit Button ────────────────────────────────────────────── */
+/* Bouton valider */
 .submit-wrapper {
   display: flex;
   justify-content: center;
@@ -469,7 +467,7 @@ body {
   transform: translateY(-2px);
 }
 
-/* ── Confirmation Overlay ─────────────────────────────────────── */
+/* Overlay de confirmation */
 .confirm-overlay {
   position: fixed;
   inset: 0;
@@ -522,7 +520,7 @@ body {
   margin-bottom: 28px;
 }
 
-/* ── Entrance animation ──────────────────────────────────────── */
+/* Animation d'entrée */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -533,7 +531,7 @@ body {
 .ticket-card    { animation: fadeInUp 0.45s 0.18s ease both; }
 .submit-wrapper { animation: fadeInUp 0.45s 0.25s ease both; }
 
-/* Validate btn pulse when ready */
+/* Bouton pulsant quand prêt */
 .validate-btn.ready {
   animation: readyGlow 2.5s ease-in-out infinite;
 }
@@ -543,12 +541,12 @@ body {
   50%       { box-shadow: 0 10px 38px rgba(255, 107, 43, 0.58); }
 }
 
-/* Better confirm card */
+/* Animation de la carte de confirmation */
 .confirm-card {
   animation: fadeInUp 0.3s ease both;
 }
 
-/* ── Responsive ──────────────────────────────────────────────── */
+/* Responsive */
 @media (max-width: 600px) {
   .matchup { flex-direction: column; gap: 10px; }
   .vs-text { font-size: 22px; }

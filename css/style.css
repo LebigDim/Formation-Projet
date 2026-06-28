@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
+/* Styles globaux */
 *{
     margin:0;
     padding:0;
@@ -13,25 +14,29 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Champs de saisie sélectionnables */
 input, textarea, [contenteditable] {
     user-select:text;
     -webkit-user-select:text;
 }
 
+/* Police des boutons */
 button{
     font-family:inherit;
 }
 
-/* ── Custom scrollbar ── */
+/* Scrollbar personnalisée */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #f1f1f1; }
 ::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #ff6b2b; }
 
+/* Fond de page */
 body{
     background:#f5f5f5;
 }
 
+/* En-tête fixé en haut */
 header{
     height:75px;
     background:white;
@@ -45,6 +50,7 @@ header{
     z-index:100;
 }
 
+/* Logo */
 .logo{
     display:flex;
     align-items:center;
@@ -62,6 +68,7 @@ header{
     box-shadow:0 0 12px rgba(255,107,43,0.25);
 }
 
+/* Liens de navigation */
 nav{
     display:flex;
     gap:40px;
@@ -95,6 +102,7 @@ nav a.active::after {
     border-radius:2px;
 }
 
+/* Boutons connexion / inscription */
 .auth{
     display:flex;
     gap:10px;
@@ -118,6 +126,7 @@ nav a.active::after {
     color:#ff6b2b;
 }
 
+/* Section hero */
 .hero{
     height:520px;
 
@@ -223,6 +232,7 @@ nav a.active::after {
     animation:fadeInUp 0.6s 0.3s ease both;
 }
 
+/* Cartes de fonctionnalités */
 .features {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -285,6 +295,7 @@ nav a.active::after {
     line-height: 1.5;
 }
 
+/* Section matchs accueil */
 .matches-section {
     padding: 40px;
     max-width: 1200px;
@@ -319,12 +330,14 @@ nav a.active::after {
     color: #ff6b2b;
 }
 
+/* Grille des matchs */
 .matches {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
 }
 
+/* Carte de match */
 .match-card {
     background: white;
     border-radius: 18px;
@@ -440,7 +453,7 @@ nav a.active::after {
     cursor: not-allowed;
 }
 
-/* ── Shared Header Auth Styles ── */
+/* En-tête utilisateur partagé */
 .auth-user {
   display: flex;
   align-items: center;
@@ -460,7 +473,7 @@ nav a.active::after {
   box-shadow: 0 2px 8px rgba(255,107,43,0.08);
 }
 
-/* ── Avatar Dropdown Styles ── */
+/* Menu déroulant avatar */
 .avatar-wrapper {
   position: relative;
   display: inline-block;
@@ -534,7 +547,7 @@ nav a.active::after {
   color: #ff6b2b !important;
 }
 
-/* ── Icon utilities (replaces emojis) ── */
+/* Icônes utilitaires */
 .nav-icon {
   width: 16px;
   height: 16px;
@@ -637,31 +650,31 @@ nav a.active .nav-icon {
   filter: invert(55%) sepia(60%) saturate(400%) hue-rotate(90deg) brightness(1);
 }
 
-/* ══ Entrance animation ══════════════════════════════════════════ */
+/* Animation d'entrée */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Home match cards */
+/* Cartes de matchs */
 .matches .match-card { animation: fadeInUp 0.45s ease both; }
 .matches .match-card:nth-child(1) { animation-delay: 0.05s; }
 .matches .match-card:nth-child(2) { animation-delay: 0.12s; }
 .matches .match-card:nth-child(3) { animation-delay: 0.19s; }
 
-/* Hero content fade-in */
+/* Contenu hero */
 .hero-content {
   max-width: 520px;
   animation: fadeInUp 0.55s 0.1s ease both;
 }
 
-/* Section title hover link */
+/* Lien de section */
 .section-title a {
   transition: color 0.2s, opacity 0.2s;
 }
 .section-title a:hover { color: #ff6b2b; }
 
-/* Auth buttons hover */
+/* Boutons auth */
 .btn.dark:hover {
   background: #444;
   transform: translateY(-1px);
@@ -676,7 +689,7 @@ nav a.active .nav-icon {
 }
 .btn { transition: all 0.2s ease; }
 
-/* ══ Page banner (matches, classement, profil) ════════════════════ */
+/* Bannière des pages */
 .page-banner {
   height: 160px;
   background:
@@ -690,7 +703,7 @@ nav a.active .nav-icon {
   animation: fadeInUp 0.45s ease both;
 }
 
-/* Image unique par page */
+/* Image spécifique par page */
 .banner-matches {
   background:
     linear-gradient(155deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.42) 55%, rgba(180,55,0,0.28) 100%),
@@ -764,7 +777,7 @@ nav a.active .nav-icon {
   background: rgba(255, 255, 255, 0.22);
 }
 
-/* ══ CTA Band (home page) ════════════════════════════════════════ */
+/* Bande CTA (page d'accueil) */
 .cta-band {
   background:
     linear-gradient(160deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.50) 55%, rgba(180,60,0,0.38) 100%),
@@ -839,7 +852,7 @@ nav a.active .nav-icon {
   box-shadow: 0 14px 38px rgba(255,107,43,0.60);
 }
 
-/* ══ Mobile responsive ════════════════════════════════════════════ */
+/* Responsive mobile */
 @media (max-width: 768px) {
   header {
     padding: 0 24px;

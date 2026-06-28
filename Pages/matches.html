@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,34 +10,35 @@
   <script src="../js/auth.js"></script>
   <script src="../js/matches.js"></script>
 </head>
-<body>
 
-<header>
+<body>
+  <!--  header + nav -->
+  <header>
 
     <div class="logo">
-        <span class="logo-icon"><img src="../images/icons/lightning.svg" class="logo-icon-img" alt=""></span>
-        <span>BetZone</span>
+      <span class="logo-icon"><img src="../images/icons/lightning.svg" class="logo-icon-img" alt=""></span>
+      <span>BetZone</span>
     </div>
 
     <nav>
-        <a href="Index.html"><img src="../images/icons/home.svg" class="nav-icon" alt=""> Home</a>
-        <a class="active" href="matches.html"><img src="../images/icons/trophy.svg" class="nav-icon" alt=""> Matchs</a>
-        <a href="classement.html"><img src="../images/icons/chart.svg" class="nav-icon" alt=""> Classement</a>
-        <a href="profil.html"><img src="../images/icons/user.svg" class="nav-icon" alt=""> Profil</a>
+      <a href="Index.html"><img src="../images/icons/home.svg" class="nav-icon" alt=""> Home</a>
+      <a class="active" href="matches.html"><img src="../images/icons/trophy.svg" class="nav-icon" alt=""> Matchs</a>
+      <a href="classement.html"><img src="../images/icons/chart.svg" class="nav-icon" alt=""> Classement</a>
+      <a href="profil.html"><img src="../images/icons/user.svg" class="nav-icon" alt=""> Profil</a>
     </nav>
 
     <div class="auth-user">
-        <div class="points-badge">
-            <img src="../images/icons/lightning.svg" class="icon-sm" alt="">
-            <span>340 pts</span>
-        </div>
-        <div class="avatar-circle">DV</div>
+      <div class="points-badge">
+        <img src="../images/icons/lightning.svg" class="icon-sm" alt="">
+        <span>340 pts</span>
+      </div>
+      <div class="avatar-circle">DV</div>
     </div>
 
 
   </header>
 
-  <!-- ═══ BANNER ══════════════════════════════════════════════════ -->
+  <!-- Page match + bannière -->
   <div class="page-banner banner-matches">
     <div class="banner-content">
       <h2>Matchs <span>Ligue 1</span></h2>
@@ -48,22 +50,22 @@
       <div class="banner-stat"><strong id="bannerUpcoming">—</strong><span>à venir</span></div>
     </div>
   </div>
-
+  <!-- grille des match avec le filtre -->
   <main class="matches-container">
-
     <section class="page-header">
       <div class="header-left">
         <h1>Matchs <span>Ligue 1</span></h1>
         <p>Choisissez un match et faites votre pronostic pour gagner des points</p>
       </div>
       <div class="header-right">
-        <span class="date-badge"><img src="../images/icons/calendar.svg" class="icon-sm" alt=""> <span id="todayDate">—</span></span>
+        <span class="date-badge"><img src="../images/icons/calendar.svg" class="icon-sm" alt=""> <span
+            id="todayDate">—</span></span>
       </div>
     </section>
-
+    <!-- le filtre -->
     <section class="filters-bar">
       <div class="category-buttons">
-        <button class="cat-btn active"   data-filter="all">Tous</button>
+        <button class="cat-btn active" data-filter="all">Tous</button>
         <button class="cat-btn inactive" data-filter="live">En cours</button>
         <button class="cat-btn inactive" data-filter="upcoming">À venir</button>
         <button class="cat-btn inactive" data-filter="finished">Terminés</button>
@@ -71,9 +73,9 @@
       <span class="refresh-badge" id="refresh-badge"></span>
     </section>
 
-    <!-- Les cartes match sont générées dynamiquement par matches.js -->
+    <!-- grille des matchs  -->
     <section class="matches-grid"></section>
-
+    <!-- Page 1 2 3 ... -->
     <section class="pagination-row">
       <div class="pagination-info"></div>
     </section>
@@ -81,4 +83,5 @@
   </main>
 
 </body>
+
 </html>
