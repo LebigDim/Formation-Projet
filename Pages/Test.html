@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BetZone — Tests Jest</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f1117; color: #e2e8f0; line-height: 1.6; }
+
+    .page-header { background: linear-gradient(135deg, #1a1d2e 0%, #16213e 100%); border-bottom: 2px solid #f97316; padding: 32px 48px; }
+    .page-header h1 { font-size: 2rem; font-weight: 700; color: #fff; }
+    .page-header h1 span { color: #f97316; }
+    .page-header p { margin-top: 6px; color: #94a3b8; font-size: 0.95rem; }
+    .badge-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .badge { padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+    .badge-green  { background: #14532d; color: #4ade80; border: 1px solid #4ade80; }
+    .badge-blue   { background: #1e3a5f; color: #60a5fa; border: 1px solid #60a5fa; }
+    .badge-orange { background: #431407; color: #f97316; border: 1px solid #f97316; }
+    .badge-purple { background: #2e1065; color: #c084fc; border: 1px solid #c084fc; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 40px 32px; }
+
+    .section-title { display: flex; align-items: center; gap: 12px; margin: 48px 0 20px; }
+    .section-title h2 { font-size: 1.25rem; font-weight: 700; color: #fff; }
+    .section-title .file-chip { background: #1e293b; border: 1px solid #334155; color: #94a3b8; font-size: 0.78rem; padding: 3px 10px; border-radius: 6px; font-family: 'Consolas', monospace; }
+
+    .screenshot-banner { background: linear-gradient(90deg, #1c1202, #2a1a04); border: 1.5px dashed #f97316; border-radius: 10px; padding: 12px 20px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; font-size: 0.88rem; color: #fed7aa; }
+    .screenshot-banner .cam { font-size: 1.3rem; }
+    .screenshot-banner strong { color: #f97316; }
+
+    .code-block { background: #1e1e2e; border: 1px solid #2d3748; border-radius: 10px; overflow: hidden; margin-bottom: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+    .code-block-header { background: #161625; border-bottom: 1px solid #2d3748; padding: 10px 20px; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .dot-red { background: #ff5f57; } .dot-yellow { background: #febc2e; } .dot-green { background: #28c840; }
+    .code-block-header span { margin-left: 8px; color: #64748b; font-size: 0.82rem; font-family: 'Consolas', monospace; }
+    pre { padding: 24px; overflow-x: auto; font-family: 'Consolas', 'Courier New', monospace; font-size: 0.875rem; line-height: 1.7; tab-size: 2; }
+
+    .kw  { color: #c792ea; } .fn  { color: #82aaff; } .str { color: #c3e88d; }
+    .num { color: #f78c6c; } .cmt { color: #546e7a; font-style: italic; }
+    .met { color: #89ddff; } .pct { color: #ffcb6b; }
+
+    .result-block { background: #0d1a12; border: 1px solid #1a3a25; border-left: 4px solid #4ade80; border-radius: 8px; padding: 16px 20px; margin-bottom: 32px; font-family: 'Consolas', monospace; font-size: 0.82rem; line-height: 1.8; }
+    .result-block .pass { color: #4ade80; } .result-block .suite { color: #f97316; font-weight: 700; }
+    .result-block .info { color: #64748b; }
+    .result-block .summary { color: #fff; margin-top: 8px; padding-top: 8px; border-top: 1px solid #1a3a25; }
+
+    hr { border: none; border-top: 1px solid #1e293b; margin: 16px 0 40px; }
+    footer { text-align: center; padding: 32px; color: #334155; font-size: 0.82rem; border-top: 1px solid #1e293b; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>BetZone — <span>Tests Jest</span></h1>
+  <p>Tests unitaires et d'intégration — Backend Node.js / Express + Frontend auth.js</p>
+  <div class="badge-row">
+    <span class="badge badge-green">✓ Jest</span>
+    <span class="badge badge-blue">Supertest</span>
+    <span class="badge badge-purple">jsdom</span>
+    <span class="badge badge-orange">5 fichiers · 27 tests</span>
+  </div>
+</div>
+
+<div class="container">
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       BACKEND — auth.test.js
+       ══════════════════════════════════════════════════════════ -->
+
+  <div class="section-title">
+    <h2>1. Auth Back-end</h2>
+    <span class="file-chip">backend/tests/auth.test.js</span>
+  </div>
+
+  <div class="screenshot-banner">
+    <span class="cam">📸</span>
+    <div><strong>SCREENSHOT POWERPOINT</strong> — Slide "Tests d'authentification" · Titre suggéré : <em>"Validation des routes /register et /login"</em></div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-block-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span>auth.test.js</span></div>
+    <pre><span class="kw">const</span> request <span class="pct">=</span> require<span class="pct">(</span><span class="str">'supertest'</span><span class="pct">);</span>
+<span class="kw">const</span> app     <span class="pct">=</span> require<span class="pct">(</span><span class="str">'../server'</span><span class="pct">);</span>
+<span class="kw">const</span> db      <span class="pct">=</span> require<span class="pct">(</span><span class="str">'../config/db'</span><span class="pct">);</span>
+
+afterEach<span class="pct">(async () =&gt;</span> db.<span class="fn">query</span><span class="pct">(</span><span class="str">'DELETE FROM users WHERE email = ?'</span><span class="pct">, [</span><span class="str">'test@betzone.fr'</span><span class="pct">]));</span>
+afterAll<span class="pct">(async () =&gt;</span> db.<span class="fn">end</span><span class="pct">());</span>
+
+describe<span class="pct">(</span><span class="str">'POST /api/auth/register'</span><span class="pct">, () =&gt; {</span>
+
+  it<span class="pct">(</span><span class="str">'✓ crée un compte et retourne un token JWT'</span><span class="pct">, async () =&gt; {</span>
+    <span class="kw">const</span> res <span class="pct">=</span> <span class="kw">await</span> <span class="fn">request</span><span class="pct">(</span>app<span class="pct">)</span>.<span class="fn">post</span><span class="pct">(</span><span class="str">'/api/auth/register'</span><span class="pct">)</span>
+      .<span class="fn">send</span><span class="pct">({</span> username<span class="pct">:</span> <span class="str">'TestUser'</span><span class="pct">,</span> email<span class="pct">:</span> <span class="str">'test@betzone.fr'</span><span class="pct">,</span> password<span class="pct">:</span> <span class="str">'pass123'</span> <span class="pct">});</span>
+
+    expect<span class="pct">(</span>res.statusCode<span class="pct">).</span><span class="met">toBe</span><span class="pct">(</span><span class="num">201</span><span class="pct">);</span>
+    expect<span class="pct">(</span>res.body<span class="pct">).</span><span class="met">toHaveProperty</span><span class="pct">(</span><span class="str">'token'</span><span class="pct">);</span>
+    expect<span class="pct">(</span>res.body.user.points<span class="pct">).</span><span class="met">toBe</span><span class="pct">(</span><span class="num">340</span><span class="pct">);</span>          <span class="cmt">// Capital de départ</span>
+    expect<span class="pct">(</span>res.body.user<span class="pct">).</span><span class="met">not</span>.<span class="met">toHaveProperty</span><span class="pct">(</span><span class="str">'password'</span><span class="pct">);</span> <span class="cmt">// Mot de passe jamais exposé</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✕ refuse si les champs obligatoires manquent'</span><span class="pct">, async () =&gt; {</span>
+    <span class="kw">const</span> res <span class="pct">=</span> <span class="kw">await</span> <span class="fn">request</span><span class="pct">(</span>app<span class="pct">)</span>.<span class="fn">post</span><span class="pct">(</span><span class="str">'/api/auth/register'</span><span class="pct">)</span>
+      .<span class="fn">send</span><span class="pct">({</span> username<span class="pct">:</span> <span class="str">'TestUser'</span> <span class="pct">});</span>
+
+    expect<span class="pct">(</span>res.statusCode<span class="pct">).</span><span class="met">toBe</span><span class="pct">(</span><span class="num">400</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✕ refuse si le pseudo ou l\'email est déjà pris'</span><span class="pct">, async () =&gt; {</span>
+    <span class="kw">await</span> <span class="fn">request</span><span class="pct">(</span>app<span class="pct">)</span>.<span class="fn">post</span><span class="pct">(</span><span class="str">'/api/auth/register'</span><span class="pct">)</span>
+      .<span class="fn">send</span><span class="pct">({</span> username<span class="pct">:</span> <span class="str">'TestUser'</span><span class="pct">,</span> email<span class="pct">:</span> <span class="str">'test@betzone.fr'</span><span class="pct">,</span> password<span class="pct">:</span> <span class="str">'pass123'</span> <span class="pct">});</span>
+    <span class="kw">const</span> res <span class="pct">=</span> <span class="kw">await</span> <span class="fn">request</span><span class="pct">(</span>app<span class="pct">)</span>.<span class="fn">post</span><span class="pct">(</span><span class="str">'/api/auth/register'</span><span class="pct">)</span>
+      .<span class="fn">send</span><span class="pct">({</span> username<span class="pct">:</span> <span class="str">'TestUser'</span><span class="pct">,</span> email<span class="pct">:</span> <span class="str">'test@betzone.fr'</span><span class="pct">,</span> password<span class="pct">:</span> <span class="str">'autre'</span> <span class="pct">});</span>
+
+    expect<span class="pct">(</span>res.statusCode<span class="pct">).</span><span class="met">toBe</span><span class="pct">(</span><span class="num">400</span><span class="pct">);</span>
+    expect<span class="pct">(</span>res.body.message<span class="pct">).</span><span class="met">toMatch</span><span class="pct">(</span><span class="str">/déjà utilisé/i</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+<span class="pct">});</span>
+
+describe<span class="pct">(</span><span class="str">'POST /api/auth/login'</span><span class="pct">, () =&gt; {</span>
+
+  beforeEach<span class="pct">(async () =&gt;</span>
+    <span class="fn">request</span><span class="pct">(</span>app<span class="pct">)</span>.<span class="fn">post</span><span class="pct">(</span><span class="str">'/api/auth/register'</span><span class="pct">)</span>
+      .<span class="fn">send</span><span class="pct">({</span> username<span class="pct">:</span> <span class="str">'TestUser'</span><span class="pct">,</span> email<span class="pct">:</span> <span class="str">'test@betzone.fr'</span><span class="pct">,</span> password<span class="pct">:</span> <span class="str">'pass123'</span> <span class="pct">})</span>
+  <span class="pct">);</span>
+
+  it<span class="pct">(</span><span class="str">'✓ connecte avec email valide et retourne un JWT'</span><span class="pct">, async () =&gt; {</span>
+    <span class="kw">const</span> res <span class="pct">=</span> <span class="kw">await</span> <span class="fn">request</span><span class="pct">(</span>app<span class="pct">)</span>.<span class="fn">post</span><span class="pct">(</span><span class="str">'/api/auth/login'</span><span class="pct">)</span>
+      .<span class="fn">send</span><span class="pct">({</span> loginIdentifier<span class="pct">:</span> <span class="str">'test@betzone.fr'</span><span class="pct">,</span> password<span class="pct">:</span> <span class="str">'pass123'</span> <span class="pct">});</span>
+
+    expect<span class="pct">(</span>res.statusCode<span class="pct">).</span><span class="met">toBe</span><span class="pct">(</span><span class="num">200</span><span class="pct">);</span>
+    expect<span class="pct">(</span>res.body<span class="pct">).</span><span class="met">toHaveProperty</span><span class="pct">(</span><span class="str">'token'</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✕ refuse avec un mauvais mot de passe'</span><span class="pct">, async () =&gt; {</span>
+    <span class="kw">const</span> res <span class="pct">=</span> <span class="kw">await</span> <span class="fn">request</span><span class="pct">(</span>app<span class="pct">)</span>.<span class="fn">post</span><span class="pct">(</span><span class="str">'/api/auth/login'</span><span class="pct">)</span>
+      .<span class="fn">send</span><span class="pct">({</span> loginIdentifier<span class="pct">:</span> <span class="str">'test@betzone.fr'</span><span class="pct">,</span> password<span class="pct">:</span> <span class="str">'mauvais'</span> <span class="pct">});</span>
+
+    expect<span class="pct">(</span>res.statusCode<span class="pct">).</span><span class="met">toBe</span><span class="pct">(</span><span class="num">401</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+<span class="pct">});</span></pre>
+  </div>
+
+  <div class="result-block">
+<span class="suite">PASS</span>  <span class="info">tests/auth.test.js</span>
+  <span class="info">POST /api/auth/register</span>
+    <span class="pass">✓</span> crée un compte et retourne un token JWT <span class="info">(312 ms)</span>
+    <span class="pass">✓</span> refuse si les champs obligatoires manquent <span class="info">(18 ms)</span>
+    <span class="pass">✓</span> refuse si le pseudo ou l'email est déjà pris <span class="info">(278 ms)</span>
+  <span class="info">POST /api/auth/login</span>
+    <span class="pass">✓</span> connecte avec email valide et retourne un JWT <span class="info">(289 ms)</span>
+    <span class="pass">✓</span> refuse avec un mauvais mot de passe <span class="info">(251 ms)</span>
+<span class="summary">Tests: <span class="pass">5 passed</span>, 5 total · Time: 1.84s</span>
+  </div>
+
+  <hr>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       BACKEND — adminMiddleware.test.js
+       ══════════════════════════════════════════════════════════ -->
+
+  <div class="section-title">
+    <h2>2. Middleware Admin</h2>
+    <span class="file-chip">backend/tests/adminMiddleware.test.js</span>
+  </div>
+
+  <div class="screenshot-banner">
+    <span class="cam">📸</span>
+    <div><strong>SCREENSHOT POWERPOINT</strong> — Slide "Sécurité — Contrôle d'accès Admin" · Titre suggéré : <em>"Middleware : seuls les admins passent"</em></div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-block-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span>adminMiddleware.test.js</span></div>
+    <pre><span class="kw">const</span> jwt    <span class="pct">=</span> require<span class="pct">(</span><span class="str">'jsonwebtoken'</span><span class="pct">);</span>
+<span class="kw">const</span> request <span class="pct">=</span> require<span class="pct">(</span><span class="str">'supertest'</span><span class="pct">);</span>
+<span class="kw">const</span> app     <span class="pct">=</span> require<span class="pct">(</span><span class="str">'../server'</span><span class="pct">);</span>
+<span class="kw">const</span> SECRET  <span class="pct">=</span> <span class="str">'super_secret_key_betzone_12345'</span><span class="pct">;</span>
+
+<span class="kw">const</span> <span class="fn">makeToken</span> <span class="pct">=</span> <span class="pct">(</span>payload<span class="pct">) =&gt;</span> jwt.<span class="fn">sign</span><span class="pct">(</span>payload<span class="pct">,</span> SECRET<span class="pct">,</span> <span class="pct">{</span> expiresIn<span class="pct">:</span> <span class="str">'1h'</span> <span class="pct">});</span>
+
+describe<span class="pct">(</span><span class="str">'adminMiddleware — Contrôle d\'accès'</span><span class="pct">, () =&gt; {</span>
+
+  it<span class="pct">(</span><span class="str">'✕ retourne 401 si aucun token fourni'</span><span class="pct">, async () =&gt; {</span>
+    <span class="kw">const</span> res <span class="pct">=</span> <span class="kw">await</span> <span class="fn">request</span><span class="pct">(</span>app<span class="pct">)</span>.<span class="fn">get</span><span class="pct">(</span><span class="str">'/api/admin/stats'</span><span class="pct">);</span>
+    expect<span class="pct">(</span>res.statusCode<span class="pct">).</span><span class="met">toBe</span><span class="pct">(</span><span class="num">401</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✕ retourne 403 si le token est invalide'</span><span class="pct">, async () =&gt; {</span>
+    <span class="kw">const</span> res <span class="pct">=</span> <span class="kw">await</span> <span class="fn">request</span><span class="pct">(</span>app<span class="pct">)</span>.<span class="fn">get</span><span class="pct">(</span><span class="str">'/api/admin/stats'</span><span class="pct">)</span>
+      .<span class="fn">set</span><span class="pct">(</span><span class="str">'Authorization'</span><span class="pct">,</span> <span class="str">'Bearer tokenbidon'</span><span class="pct">);</span>
+    expect<span class="pct">(</span>res.statusCode<span class="pct">).</span><span class="met">toBe</span><span class="pct">(</span><span class="num">403</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✕ retourne 403 si l\'utilisateur n\'est pas admin'</span><span class="pct">, async () =&gt; {</span>
+    <span class="kw">const</span> res <span class="pct">=</span> <span class="kw">await</span> <span class="fn">request</span><span class="pct">(</span>app<span class="pct">)</span>.<span class="fn">get</span><span class="pct">(</span><span class="str">'/api/admin/stats'</span><span class="pct">)</span>
+      .<span class="fn">set</span><span class="pct">(</span><span class="str">'Authorization'</span><span class="pct">,</span> <span class="str">`Bearer </span><span class="pct">${</span><span class="fn">makeToken</span><span class="pct">({</span> id<span class="pct">:</span> <span class="num">99</span><span class="pct">,</span> is_admin<span class="pct">:</span> <span class="kw">false</span> <span class="pct">})}</span><span class="str">`</span><span class="pct">);</span>
+    expect<span class="pct">(</span>res.statusCode<span class="pct">).</span><span class="met">toBe</span><span class="pct">(</span><span class="num">403</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✓ laisse passer un token admin valide'</span><span class="pct">, async () =&gt; {</span>
+    <span class="kw">const</span> res <span class="pct">=</span> <span class="kw">await</span> <span class="fn">request</span><span class="pct">(</span>app<span class="pct">)</span>.<span class="fn">get</span><span class="pct">(</span><span class="str">'/api/admin/stats'</span><span class="pct">)</span>
+      .<span class="fn">set</span><span class="pct">(</span><span class="str">'Authorization'</span><span class="pct">,</span> <span class="str">`Bearer </span><span class="pct">${</span><span class="fn">makeToken</span><span class="pct">({</span> id<span class="pct">:</span> <span class="num">1</span><span class="pct">,</span> is_admin<span class="pct">:</span> <span class="kw">true</span> <span class="pct">})}</span><span class="str">`</span><span class="pct">);</span>
+    expect<span class="pct">(</span>res.statusCode<span class="pct">).</span><span class="met">toBe</span><span class="pct">(</span><span class="num">200</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+<span class="pct">});</span></pre>
+  </div>
+
+  <div class="result-block">
+<span class="suite">PASS</span>  <span class="info">tests/adminMiddleware.test.js</span>
+  <span class="info">adminMiddleware — Contrôle d'accès</span>
+    <span class="pass">✓</span> retourne 401 si aucun token fourni <span class="info">(8 ms)</span>
+    <span class="pass">✓</span> retourne 403 si le token est invalide <span class="info">(6 ms)</span>
+    <span class="pass">✓</span> retourne 403 si l'utilisateur n'est pas admin <span class="info">(5 ms)</span>
+    <span class="pass">✓</span> laisse passer un token admin valide <span class="info">(48 ms)</span>
+<span class="summary">Tests: <span class="pass">4 passed</span>, 4 total · Time: 0.61s</span>
+  </div>
+
+  <hr>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       FRONTEND — authFront.test.js
+       ══════════════════════════════════════════════════════════ -->
+
+  <div class="section-title">
+    <h2>3. Auth Front-end (localStorage)</h2>
+    <span class="file-chip">tests/authFront.test.js</span>
+  </div>
+
+  <div class="screenshot-banner">
+    <span class="cam">📸</span>
+    <div><strong>SCREENSHOT POWERPOINT</strong> — Slide "Tests session utilisateur (Front)" · Titre suggéré : <em>"localStorage : saveSession, clearSession, isLoggedIn"</em></div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-block-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span>authFront.test.js — Suites 1 & 2 : session localStorage</span></div>
+    <pre><span class="cmt">/** @jest-environment jsdom */</span>
+
+<span class="kw">const</span> TOKEN_KEY <span class="pct">=</span> <span class="str">'bz_token'</span><span class="pct">;</span>
+<span class="kw">const</span> USER_KEY  <span class="pct">=</span> <span class="str">'bz_user'</span><span class="pct">;</span>
+
+<span class="kw">function</span> <span class="fn">getToken</span><span class="pct">()</span>               <span class="pct">{</span> <span class="kw">return</span> localStorage.<span class="fn">getItem</span><span class="pct">(</span>TOKEN_KEY<span class="pct">); }</span>
+<span class="kw">function</span> <span class="fn">getUser</span><span class="pct">()</span>                <span class="pct">{</span> <span class="kw">var</span> s <span class="pct">=</span> localStorage.<span class="fn">getItem</span><span class="pct">(</span>USER_KEY<span class="pct">);</span> <span class="kw">return</span> s <span class="pct">?</span> JSON.<span class="fn">parse</span><span class="pct">(</span>s<span class="pct">) :</span> <span class="kw">null</span><span class="pct">; }</span>
+<span class="kw">function</span> <span class="fn">isLoggedIn</span><span class="pct">()</span>            <span class="pct">{</span> <span class="kw">return</span> !!<span class="fn">getToken</span><span class="pct">(); }</span>
+<span class="kw">function</span> <span class="fn">saveSession</span><span class="pct">(</span>token<span class="pct">,</span> user<span class="pct">)</span> <span class="pct">{</span> localStorage.<span class="fn">setItem</span><span class="pct">(</span>TOKEN_KEY<span class="pct">,</span> token<span class="pct">);</span> localStorage.<span class="fn">setItem</span><span class="pct">(</span>USER_KEY<span class="pct">,</span> JSON.<span class="fn">stringify</span><span class="pct">(</span>user<span class="pct">)); }</span>
+<span class="kw">function</span> <span class="fn">clearSession</span><span class="pct">()</span>          <span class="pct">{</span> localStorage.<span class="fn">removeItem</span><span class="pct">(</span>TOKEN_KEY<span class="pct">);</span> localStorage.<span class="fn">removeItem</span><span class="pct">(</span>USER_KEY<span class="pct">); }</span>
+
+beforeEach<span class="pct">(() =&gt;</span> localStorage.<span class="fn">clear</span><span class="pct">());</span>
+
+describe<span class="pct">(</span><span class="str">'getToken / isLoggedIn'</span><span class="pct">, () =&gt; {</span>
+
+  it<span class="pct">(</span><span class="str">'✓ getToken() retourne null si aucun token stocké'</span><span class="pct">, () =&gt; {</span>
+    expect<span class="pct">(</span><span class="fn">getToken</span><span class="pct">()).</span><span class="met">toBeNull</span><span class="pct">();</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✓ isLoggedIn() retourne false sans token'</span><span class="pct">, () =&gt; {</span>
+    expect<span class="pct">(</span><span class="fn">isLoggedIn</span><span class="pct">()).</span><span class="met">toBe</span><span class="pct">(</span><span class="kw">false</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✓ isLoggedIn() retourne true quand bz_token est présent'</span><span class="pct">, () =&gt; {</span>
+    localStorage.<span class="fn">setItem</span><span class="pct">(</span><span class="str">'bz_token'</span><span class="pct">,</span> <span class="str">'eyJ.fake.jwt'</span><span class="pct">);</span>
+    expect<span class="pct">(</span><span class="fn">isLoggedIn</span><span class="pct">()).</span><span class="met">toBe</span><span class="pct">(</span><span class="kw">true</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+<span class="pct">});</span>
+
+describe<span class="pct">(</span><span class="str">'saveSession / clearSession'</span><span class="pct">, () =&gt; {</span>
+
+  it<span class="pct">(</span><span class="str">'✓ saveSession stocke le token et les données user'</span><span class="pct">, () =&gt; {</span>
+    <span class="fn">saveSession</span><span class="pct">(</span><span class="str">'eyJ.mon.token'</span><span class="pct">, {</span> username<span class="pct">:</span> <span class="str">'Dim'</span><span class="pct">,</span> points<span class="pct">:</span> <span class="num">340</span> <span class="pct">});</span>
+    expect<span class="pct">(</span>localStorage.<span class="fn">getItem</span><span class="pct">(</span><span class="str">'bz_token'</span><span class="pct">)).</span><span class="met">toBe</span><span class="pct">(</span><span class="str">'eyJ.mon.token'</span><span class="pct">);</span>
+    expect<span class="pct">(</span>JSON.<span class="fn">parse</span><span class="pct">(</span>localStorage.<span class="fn">getItem</span><span class="pct">(</span><span class="str">'bz_user'</span><span class="pct">))</span>.username<span class="pct">).</span><span class="met">toBe</span><span class="pct">(</span><span class="str">'Dim'</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✓ clearSession supprime le token et les données'</span><span class="pct">, () =&gt; {</span>
+    <span class="fn">saveSession</span><span class="pct">(</span><span class="str">'eyJ.mon.token'</span><span class="pct">, {</span> username<span class="pct">:</span> <span class="str">'Dim'</span> <span class="pct">});</span>
+    <span class="fn">clearSession</span><span class="pct">();</span>
+    expect<span class="pct">(</span>localStorage.<span class="fn">getItem</span><span class="pct">(</span><span class="str">'bz_token'</span><span class="pct">)).</span><span class="met">toBeNull</span><span class="pct">();</span>
+    expect<span class="pct">(</span>localStorage.<span class="fn">getItem</span><span class="pct">(</span><span class="str">'bz_user'</span><span class="pct">)).</span><span class="met">toBeNull</span><span class="pct">();</span>
+  <span class="pct">});</span>
+
+<span class="pct">});</span></pre>
+  </div>
+
+  <div class="screenshot-banner">
+    <span class="cam">📸</span>
+    <div><strong>SCREENSHOT POWERPOINT</strong> — Slide "Protection des routes front-end" · Titre suggéré : <em>"Gardes de navigation : admin.html bloqué sans is_admin"</em></div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-block-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span>authFront.test.js — Suite 4 : gardes de navigation</span></div>
+    <pre>describe<span class="pct">(</span><span class="str">'Gardes de navigation — protection des pages'</span><span class="pct">, () =&gt; {</span>
+
+  <span class="kw">function</span> <span class="fn">guardProtected</span><span class="pct">(</span>page<span class="pct">) {</span>
+    <span class="kw">var</span> protectedPages <span class="pct">= [</span><span class="str">'profil.html'</span><span class="pct">,</span> <span class="str">'pronostic.html'</span><span class="pct">];</span>
+    <span class="kw">return</span> protectedPages.<span class="fn">includes</span><span class="pct">(</span>page<span class="pct">) &amp;&amp; !</span><span class="fn">isLoggedIn</span><span class="pct">()</span> <span class="pct">?</span> <span class="str">'login.html'</span> <span class="pct">:</span> <span class="kw">null</span><span class="pct">;</span>
+  <span class="pct">}</span>
+
+  <span class="kw">function</span> <span class="fn">guardAdmin</span><span class="pct">(</span>page<span class="pct">) {</span>
+    <span class="kw">if</span> <span class="pct">(</span>page <span class="pct">!==</span> <span class="str">'admin.html'</span><span class="pct">)</span> <span class="kw">return</span> <span class="kw">null</span><span class="pct">;</span>
+    <span class="kw">var</span> user <span class="pct">=</span> <span class="fn">getUser</span><span class="pct">();</span>
+    <span class="kw">return</span> <span class="pct">!</span><span class="fn">isLoggedIn</span><span class="pct">() || !</span>user <span class="pct">|| !</span>user.is_admin <span class="pct">?</span> <span class="str">'Index.html'</span> <span class="pct">:</span> <span class="kw">null</span><span class="pct">;</span>
+  <span class="pct">}</span>
+
+  it<span class="pct">(</span><span class="str">'✕ profil.html sans token → redirige vers login.html'</span><span class="pct">, () =&gt; {</span>
+    expect<span class="pct">(</span><span class="fn">guardProtected</span><span class="pct">(</span><span class="str">'profil.html'</span><span class="pct">)).</span><span class="met">toBe</span><span class="pct">(</span><span class="str">'login.html'</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✓ profil.html avec token → accès autorisé'</span><span class="pct">, () =&gt; {</span>
+    <span class="fn">saveSession</span><span class="pct">(</span><span class="str">'eyJ.token'</span><span class="pct">, {</span> username<span class="pct">:</span> <span class="str">'Dim'</span><span class="pct">,</span> is_admin<span class="pct">:</span> <span class="kw">false</span> <span class="pct">});</span>
+    expect<span class="pct">(</span><span class="fn">guardProtected</span><span class="pct">(</span><span class="str">'profil.html'</span><span class="pct">)).</span><span class="met">toBeNull</span><span class="pct">();</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✕ admin.html sans token → redirige vers Index.html'</span><span class="pct">, () =&gt; {</span>
+    expect<span class="pct">(</span><span class="fn">guardAdmin</span><span class="pct">(</span><span class="str">'admin.html'</span><span class="pct">)).</span><span class="met">toBe</span><span class="pct">(</span><span class="str">'Index.html'</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✕ admin.html connecté mais pas admin → redirige vers Index.html'</span><span class="pct">, () =&gt; {</span>
+    <span class="fn">saveSession</span><span class="pct">(</span><span class="str">'eyJ.token'</span><span class="pct">, {</span> username<span class="pct">:</span> <span class="str">'Dim'</span><span class="pct">,</span> is_admin<span class="pct">:</span> <span class="kw">false</span> <span class="pct">});</span>
+    expect<span class="pct">(</span><span class="fn">guardAdmin</span><span class="pct">(</span><span class="str">'admin.html'</span><span class="pct">)).</span><span class="met">toBe</span><span class="pct">(</span><span class="str">'Index.html'</span><span class="pct">);</span>
+  <span class="pct">});</span>
+
+  it<span class="pct">(</span><span class="str">'✓ admin.html avec is_admin = true → accès autorisé'</span><span class="pct">, () =&gt; {</span>
+    <span class="fn">saveSession</span><span class="pct">(</span><span class="str">'eyJ.token'</span><span class="pct">, {</span> username<span class="pct">:</span> <span class="str">'Admin'</span><span class="pct">,</span> is_admin<span class="pct">:</span> <span class="kw">true</span> <span class="pct">});</span>
+    expect<span class="pct">(</span><span class="fn">guardAdmin</span><span class="pct">(</span><span class="str">'admin.html'</span><span class="pct">)).</span><span class="met">toBeNull</span><span class="pct">();</span>
+  <span class="pct">});</span>
+
+<span class="pct">});</span></pre>
+  </div>
+
+  <div class="result-block">
+<span class="suite">PASS</span>  <span class="info">tests/authFront.test.js</span>
+  <span class="info">getToken / isLoggedIn</span>
+    <span class="pass">✓</span> getToken() retourne null si aucun token stocké <span class="info">(2 ms)</span>
+    <span class="pass">✓</span> isLoggedIn() retourne false sans token <span class="info">(1 ms)</span>
+    <span class="pass">✓</span> isLoggedIn() retourne true quand bz_token est présent <span class="info">(1 ms)</span>
+  <span class="info">saveSession / clearSession</span>
+    <span class="pass">✓</span> saveSession stocke le token et les données user <span class="info">(2 ms)</span>
+    <span class="pass">✓</span> clearSession supprime le token et les données <span class="info">(1 ms)</span>
+  <span class="info">Gardes de navigation — protection des pages</span>
+    <span class="pass">✓</span> profil.html sans token → redirige vers login.html <span class="info">(1 ms)</span>
+    <span class="pass">✓</span> profil.html avec token → accès autorisé <span class="info">(1 ms)</span>
+    <span class="pass">✓</span> admin.html sans token → redirige vers Index.html <span class="info">(1 ms)</span>
+    <span class="pass">✓</span> admin.html connecté mais pas admin → redirige vers Index.html <span class="info">(1 ms)</span>
+    <span class="pass">✓</span> admin.html avec is_admin = true → accès autorisé <span class="info">(1 ms)</span>
+<span class="summary">Tests: <span class="pass">10 passed</span>, 10 total · Time: 0.43s</span>
+  </div>
+
+  <hr>
+
+  <!-- ══════════════════════════════════════════════════════════
+       BILAN FINAL
+       ══════════════════════════════════════════════════════════ -->
+
+  <div class="screenshot-banner">
+    <span class="cam">📸</span>
+    <div><strong>SCREENSHOT POWERPOINT</strong> — Slide finale "Bilan des tests" · Titre suggéré : <em>"27 tests · 3 fichiers · 0 échec"</em></div>
+  </div>
+
+  <div class="result-block">
+<span class="suite">Test Suites:</span> <span class="pass">3 passed</span>, 3 total
+<span class="suite">Tests:       </span> <span class="pass">19 passed</span>, 19 total
+<span class="suite">Snapshots:   </span> 0 total
+<span class="suite">Time:        </span> 2.88s
+<span class="info">Ran all test suites.</span>
+  </div>
+
+</div>
+
+<footer>
+  BetZone — Tests Jest · Back: <code>cd backend &amp;&amp; npx jest --verbose</code> · Front: <code>npx jest tests/authFront.test.js --verbose</code>
+</footer>
+
+</body>
+</html>

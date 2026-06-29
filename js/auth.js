@@ -119,13 +119,21 @@ function clearSession() {
 //  Pages auth      : accessibles uniquement si NON connecté
 // ============================================================
 var protectedPages = ['profil.html', 'pronostic.html'];
+var adminPages     = ['admin.html'];
 var authPages      = ['login.html', 'register.html'];
 
 var currentPage = window.location.pathname.split('/').pop();
 
-// Si l'utilisateur n'est pas connecté et essaie d'accéder à une page protégée → login
+// protéction si pas connecté = login 
 if (protectedPages.includes(currentPage) && !isLoggedIn()) {
   window.location.href = 'login.html';
+}
+// protéction si pas admin = page index
+if (adminPages.includes(currentPage)) {
+  var _adminUser = getUser();
+  if (!isLoggedIn() || !_adminUser || !_adminUser.is_admin) {
+    window.location.href = 'Index.html';
+  }
 }
 // Si l'utilisateur est déjà connecté et essaie d'accéder à login/register → profil
 if (authPages.includes(currentPage) && isLoggedIn()) {
@@ -151,52 +159,59 @@ document.addEventListener('DOMContentLoaded', function () {
   setupForm();
 });
 
-var user     = getUser();
-var loggedIn = isLoggedIn();
-var header   = document.querySelector('header');
-if (!header) return; // Sécurité : certaines pages peuvent ne pas avoir de header
+function adjustHeader() {
+  var user     = getUser();
+  var loggedIn = isLoggedIn();
+  var header   = document.querySelector('header');
+  if (!header) return;
 
-var authDiv     = header.querySelector('.auth');
-var authUserDiv = header.querySelector('.auth-user');
+  var authDiv     = header.querySelector('.auth');
+  var authUserDiv = header.querySelector('.auth-user');
 
-if (loggedIn && user) {
-  // ── Utilisateur connecté ─────────────────────────────────
-  // Génère les initiales de l'avatar depuis le pseudo (ex: "Lucas" → "LU")
-  var name   = user.username || 'JO';
-  var avatar = (name[0] + (name[1] || '')).toUpperCase();
+  if (loggedIn && user) {
+    var name   = user.username || 'JO';
+    var avatar = (name[0] + (name[1] || '')).toUpperCase();
 
-  if (authDiv) {
-    // Remplace les boutons connexion/inscription par le bloc utilisateur connecté
-    var newAuthUser = document.createElement('div');
-    newAuthUser.className = 'auth-user';
-    newAuthUser.innerHTML =
-      '<div class="points-badge">' +
-      '<img src="../images/icons/lightning.svg" class="icon-sm" alt="">' +
-      '<span>' + (user.points !== undefined ? user.points : 340) + ' pts</span>' +
-      '</div>' +
-      '<div class="avatar-circle">' + avatar + '</div>';
-    authDiv.parentNode.replaceChild(newAuthUser, authDiv);
+    if (authDiv) {
+      var newAuthUser = document.createElement('div');
+      newAuthUser.className = 'auth-user';
+      newAuthUser.innerHTML =
+        '<div class="points-badge">' +
+        '<img src="../images/icons/lightning.svg" class="icon-sm" alt="">' +
+        '<span>' + (user.points !== undefined ? user.points : 0) + ' pts</span>' +
+        '</div>' +
+        '<div class="avatar-circle">' + avatar + '</div>';
+      authDiv.parentNode.replaceChild(newAuthUser, authDiv);
 
-  } else if (authUserDiv) {
-    // Met à jour les valeurs déjà présentes dans le HTML statique
-    var ptsSpan = authUserDiv.querySelector('.points-badge span:last-child, .points-badge span');
-    var av      = authUserDiv.querySelector('.avatar-circle');
-    if (ptsSpan) ptsSpan.textContent = (user.points !== undefined ? user.points : 340) + ' pts';
-    if (av)      av.textContent = avatar;
-  }
+    } else if (authUserDiv) {
+      var ptsSpan = authUserDiv.querySelector('.points-badge span:last-child, .points-badge span');
+      var av      = authUserDiv.querySelector('.avatar-circle');
+      if (ptsSpan) ptsSpan.textContent = (user.points !== undefined ? user.points : 0) + ' pts';
+      if (av)      av.textContent = avatar;
+    }
 
-  setupAvatarDropdown();
+    if (user.is_admin) {
+      var nav = header.querySelector('nav');
+      if (nav && !nav.querySelector('a[href="admin.html"]')) {
+        var adminLink = document.createElement('a');
+        adminLink.href = 'admin.html';
+        adminLink.innerHTML = '⚙️ Admin';
+        if (currentPage === 'admin.html') adminLink.classList.add('active');
+        nav.appendChild(adminLink);
+      }
+    }
 
-} else {
-  // ── Utilisateur non connecté ──────────────────────────────
-  // Remplace l'avatar par les boutons "Connexion" / "Inscription"
-  if (authUserDiv) {
-    var newAuth = document.createElement('div');
-    newAuth.className = 'auth';
-    newAuth.innerHTML =
-      '<a href="login.html" class="btn dark">Connexion</a>' +
-      '<a href="register.html" class="btn light">Inscription</a>';
-    authUserDiv.parentNode.replaceChild(newAuth, authUserDiv);
+    setupAvatarDropdown();
+
+  } else {
+    if (authUserDiv) {
+      var newAuth = document.createElement('div');
+      newAuth.className = 'auth';
+      newAuth.innerHTML =
+        '<a href="login.html" class="btn dark">Connexion</a>' +
+        '<a href="register.html" class="btn light">Inscription</a>';
+      authUserDiv.parentNode.replaceChild(newAuth, authUserDiv);
+    }
   }
 }
 

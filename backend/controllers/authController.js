@@ -43,7 +43,7 @@ require('dotenv').config();
 //  → JWT_EXPIRES_IN = "24h" : le token expire après 24 heures,
 //    l'utilisateur devra se reconnecter au-delà.
 // ============================================================
-const JWT_SECRET     = process.env.JWT_SECRET     || 'super_secret_key_betzone_12345';
+const JWT_SECRET     = process.env.JWT_SECRET;
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '24h';
 
 

@@ -1,0 +1,11 @@
+# Variables d'environnement — ne jamais commiter
+.env
+.env.local
+.env.production
+
+# Dépendances
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*

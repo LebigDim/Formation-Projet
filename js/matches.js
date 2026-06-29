@@ -155,9 +155,11 @@ function buildMatchCard(match) {
     actionBtn = '<a href="pronostic.html?id=' + match.id + '" class="card-action-btn locked" disabled>Verrouillé</a>';
 
   } else if (match.status === 'finished') {
+    var hs = match.home_score !== null && match.home_score !== undefined ? match.home_score : '-';
+    var as = match.away_score !== null && match.away_score !== undefined ? match.away_score : '-';
     statusBadge = '<span class="status-badge finished">Terminé</span>';
     centerBlock =
-      '<span class="score-text">' + match.home_score + ' - ' + match.away_score + '</span>' +
+      '<span class="score-text">' + hs + ' - ' + as + '</span>' +
       '<span class="time-label">FT</span>';
     actionBtn = '<button class="card-action-btn disabled" disabled>Terminé</button>';
 

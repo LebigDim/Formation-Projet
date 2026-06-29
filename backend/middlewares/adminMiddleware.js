@@ -13,7 +13,7 @@ module.exports = (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'super_secret_key_betzone_12345');
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.user = decoded;
 
     if (!decoded.is_admin) {
