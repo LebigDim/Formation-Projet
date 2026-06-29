@@ -212,12 +212,16 @@ class FootballApiService {
              ON DUPLICATE KEY UPDATE
                home_score = VALUES(home_score),
                away_score = VALUES(away_score),
+               match_date = VALUES(match_date),
                status = IF(
-                 status = 'finished' OR (status = 'live' AND VALUES(status) = 'upcoming'),
+                 (status = 'live' AND VALUES(status) = 'upcoming')
+                 OR (status = 'finished' AND VALUES(status) = 'upcoming' AND VALUES(match_date) <= NOW()),
                  status,
                  VALUES(status)
                ),
-               result = COALESCE(result, VALUES(result))`,
+               result = IF(VALUES(status) = 'upcoming', NULL, COALESCE(result, VALUES(result))),
+               home_score = IF(VALUES(status) = 'upcoming', NULL, VALUES(home_score)),
+               away_score = IF(VALUES(status) = 'upcoming', NULL, VALUES(away_score))`,
             [fix.api_id, home_team_id, away_team_id, fix.home_score, fix.away_score, fix.status, fix.match_date, result]
           );
           insertedCount++;
@@ -264,14 +268,16 @@ class FootballApiService {
               `INSERT INTO matches (api_id, home_team_id, away_team_id, home_score, away_score, status, match_date, result)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                ON DUPLICATE KEY UPDATE
-                 home_score = VALUES(home_score),
-                 away_score = VALUES(away_score),
+                 match_date = VALUES(match_date),
                  status = IF(
-                   status = 'finished' OR (status = 'live' AND VALUES(status) = 'upcoming'),
+                   (status = 'live' AND VALUES(status) = 'upcoming')
+                   OR (status = 'finished' AND VALUES(status) = 'upcoming' AND VALUES(match_date) <= NOW()),
                    status,
                    VALUES(status)
                  ),
-                 result = COALESCE(result, VALUES(result))`,
+                 result = IF(VALUES(status) = 'upcoming', NULL, COALESCE(result, VALUES(result))),
+                 home_score = IF(VALUES(status) = 'upcoming', NULL, VALUES(home_score)),
+                 away_score = IF(VALUES(status) = 'upcoming', NULL, VALUES(away_score))`,
               [fix.api_id, home_team_id, away_team_id, fix.home_score, fix.away_score, fix.status, fix.match_date, result]
             );
             count++;
