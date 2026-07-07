@@ -1,41 +1,9 @@
 /* Page profil */
 
-/* En-tête partagé */
+/* en-tête  */
 body { background: #f5f7fa; color: #333; }
 
-.auth-user {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.points-badge {
-  background: #fff2ea;
-  color: #ff6b2b;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-weight: 700;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 2px 8px rgba(255,107,43,0.08);
-}
-
-.avatar-circle {
-  background: #eaeaea;
-  color: #666;
-  width: 38px; height: 38px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-weight: 700;
-  font-size: 14px;
-  border: 1px solid #ddd;
-}
-
-/* Mise en page de la page */
+/* page */
 .profil-page {
   max-width: 1200px;
   margin: 0 auto;
@@ -46,14 +14,14 @@ body { background: #f5f7fa; color: #333; }
   align-items: start;
 }
 
-/* Colonne profil gauche */
+/*  gauche */
 .profile-column {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* Carte profil */
+/* carte profil */
 .profile-card {
   background: white;
   border-radius: 22px;
@@ -68,19 +36,17 @@ body { background: #f5f7fa; color: #333; }
   overflow: hidden;
 }
 
-/* Photo de couverture */
+/* bandeau couverture */
 .profile-card::before {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 68px;
-  background:
-    linear-gradient(155deg, rgba(200,70,0,0.80) 0%, rgba(255,107,43,0.65) 100%),
-    url('../images/backgrnd/football_player.jpg') center 20% / cover no-repeat;
+  background: linear-gradient(155deg, rgba(200,70,0,0.80) 0%, rgba(255,107,43,0.65) 100%);
   border-radius: 22px 22px 0 0;
 }
 
-/* Avatar */
+/* avatar */
 .profile-avatar-wrap {
   position: relative;
   margin-bottom: 16px;
@@ -102,27 +68,7 @@ body { background: #f5f7fa; color: #333; }
   border: 4px solid white;
 }
 
-.avatar-ring {
-  position: absolute;
-  inset: -5px;
-  border-radius: 50%;
-  border: 2.5px dashed #ffb899;
-  animation: spin 12s linear infinite;
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.online-dot {
-  position: absolute;
-  bottom: 4px; right: 4px;
-  width: 14px; height: 14px;
-  background: #2ec4b6;
-  border-radius: 50%;
-  border: 2.5px solid white;
-  z-index: 2;
-}
-
-/* Nom et rang */
+/* nom rang */
 .profile-name {
   font-size: 22px;
   font-weight: 800;
@@ -143,7 +89,7 @@ body { background: #f5f7fa; color: #333; }
   margin-bottom: 16px;
 }
 
-/* Affichage des points */
+/* affichage points */
 .profile-pts-big {
   display: flex;
   align-items: baseline;
@@ -164,49 +110,7 @@ body { background: #f5f7fa; color: #333; }
   font-weight: 600;
 }
 
-/* Séparateur */
-.profile-divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #f0ede8, transparent);
-  margin-bottom: 18px;
-}
-
-/* Petites statistiques */
-.mini-stats {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  width: 100%;
-  justify-content: space-around;
-}
-
-.mini-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-}
-
-.mini-val {
-  font-size: 18px;
-  font-weight: 800;
-  color: #333;
-}
-
-.mini-key {
-  font-size: 11px;
-  color: #aaa;
-  font-weight: 600;
-}
-
-.mini-stat-sep {
-  width: 1px;
-  height: 32px;
-  background: #f0ede8;
-}
-
-/* Carte vitrine badges */
+/* badges */
 .vitrine-card {
   background: white;
   border-radius: 22px;
@@ -251,16 +155,11 @@ body { background: #f5f7fa; color: #333; }
   justify-content: center;
   font-size: 22px;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .badge-item.earned {
   background: #fff2ea;
   border: 1.5px solid #ffdcd0;
-}
-.badge-item.earned:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(255,107,43,0.18);
 }
 
 .badge-item.locked {
@@ -270,14 +169,13 @@ body { background: #f5f7fa; color: #333; }
   opacity: 0.55;
 }
 
-/* Colonne stats droite */
+/* stats droite */
 .stats-column {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-/* Cartes statistiques */
 .stat-cards-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -294,12 +192,6 @@ body { background: #f5f7fa; color: #333; }
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 35px rgba(255,107,43,0.12);
 }
 
 .stat-icon {
@@ -329,7 +221,7 @@ body { background: #f5f7fa; color: #333; }
   font-weight: 600;
 }
 
-/* Carte historique */
+/* carte histo */
 .history-card {
   background: white;
   border-radius: 22px;
@@ -368,7 +260,7 @@ body { background: #f5f7fa; color: #333; }
 }
 .voir-tout:hover { opacity: 0.75; }
 
-/* Tableau historique */
+/* tab histo */
 .history-table-wrap {
   overflow-x: auto;
   border-radius: 14px;
@@ -413,7 +305,7 @@ body { background: #f5f7fa; color: #333; }
 
 .match-rank { margin-right: 6px; }
 
-/* Badges de résultats */
+/* badges */
 .result-badge {
   display: inline-flex;
   align-items: center;
@@ -436,7 +328,7 @@ body { background: #f5f7fa; color: #333; }
   border: 1px solid #fad5d5;
 }
 
-/* Colonne points */
+/* points */
 .pts-col {
   font-weight: 900;
   font-size: 15px;
@@ -444,63 +336,7 @@ body { background: #f5f7fa; color: #333; }
 .pts-col.plus { color: #27ae60; }
 .pts-col.zero { color: #bbb; }
 
-/* Carte graphique */
-.chart-card {
-  background: white;
-  border-radius: 22px;
-  padding: 26px 28px;
-  border: 1px solid #ffdcd0;
-  box-shadow: 0 12px 32px rgba(255,107,43,0.07);
-}
-
-.chart-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 20px;
-}
-
-.chart-title {
-  font-size: 16px;
-  font-weight: 800;
-  color: #222;
-  margin-bottom: 4px;
-}
-
-.chart-sub {
-  font-size: 12px;
-  color: #aaa;
-  font-weight: 600;
-}
-
-.chart-legend {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  color: #888;
-  font-weight: 600;
-}
-
-.legend-dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-}
-.orange-dot { background: #ff6b2b; }
-
-.chart-wrap {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.chart-wrap canvas {
-  width: 100% !important;
-  height: auto !important;
-  display: block;
-}
-
-/* Responsive */
+/* responsive */
 @media (max-width: 1024px) {
   .profil-page {
     grid-template-columns: 240px 1fr;
@@ -517,41 +353,9 @@ body { background: #f5f7fa; color: #333; }
   }
   .profile-card { padding: 24px 18px 22px; }
   .stat-cards-row { grid-template-columns: repeat(2, 1fr); }
-  .history-card, .chart-card { padding: 20px 16px; }
+  .history-card { padding: 20px 16px; }
 }
 
 @media (max-width: 480px) {
   .stat-cards-row { grid-template-columns: 1fr; }
-}
-
-/* Animations d'entrée */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(22px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.profile-card { animation: fadeInUp 0.5s ease both; }
-.vitrine-card { animation: fadeInUp 0.5s 0.12s ease both; }
-
-.stat-card { animation: fadeInUp 0.42s ease both; }
-.stat-cards-row .stat-card:nth-child(1) { animation-delay: 0.06s; }
-.stat-cards-row .stat-card:nth-child(2) { animation-delay: 0.11s; }
-.stat-cards-row .stat-card:nth-child(3) { animation-delay: 0.16s; }
-.stat-cards-row .stat-card:nth-child(4) { animation-delay: 0.21s; }
-
-.history-card { animation: fadeInUp 0.5s 0.22s ease both; }
-.chart-card   { animation: fadeInUp 0.5s 0.28s ease both; }
-
-/* Lueur de l'avatar au survol */
-.profile-avatar { transition: box-shadow 0.3s ease; }
-.profile-card:hover .profile-avatar {
-  box-shadow: 0 10px 32px rgba(255, 107, 43, 0.42);
-}
-
-/* Badge se soulève au survol */
-.badge-item.earned:hover { transform: translateY(-4px) scale(1.05); }
-
-/* Pulse du score au chargement */
-.pts-num {
-  animation: fadeInUp 0.6s 0.3s ease both;
 }

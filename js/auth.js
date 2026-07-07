@@ -1,159 +1,67 @@
 
-// ============================================================
-//  auth.js — Gestion de l'authentification côté FRONT-END
-// ============================================================
-//
-//  Ce fichier est chargé sur TOUTES les pages du site (via <script src="../js/auth.js">).
-//  Son rôle : gérer la session utilisateur sans rechargement de page,
-//  en s'appuyant sur le localStorage du navigateur et les tokens JWT.
-//
-//  POURQUOI CE FICHIER EST CHARGÉ SUR TOUTES LES PAGES ?
-//  → Il s'exécute dès le chargement et met à jour le header automatiquement
-//    (avatar, points, boutons connexion/inscription) selon si l'utilisateur est connecté ou non.
-// ============================================================
-
-
-// ============================================================
-//  1. URL DE BASE DE L'API BACK-END
-// ============================================================
-//
-//  Toutes les requêtes HTTP (fetch) partent vers cette adresse.
-//  Le front-end (fichiers HTML) et le back-end (Node.js/Express) tournent
-//  sur des ports différents : le front ouvre les .html directement dans
-//  le navigateur, le back écoute sur le port 3000.
-//  CORS est activé côté serveur pour autoriser ces requêtes cross-origin.
-// ============================================================
 var API_URL = 'http://localhost:3000/api';
 
 
-// ============================================================
-//  2. CLÉS DE STOCKAGE DANS LE localStorage
-// ============================================================
-//
-//  POURQUOI LE localStorage ET PAS LES COOKIES ?
-//  → Le localStorage est plus simple à utiliser en JavaScript pur
-//    (pas besoin de parser des chaînes de cookies).
-//  → Il persiste après fermeture de l'onglet, ce qui permet de rester
-//    connecté d'une visite à l'autre (comme sur la plupart des sites).
-//  → Pas d'envoi automatique avec chaque requête HTTP (contrairement aux cookies),
-//    donc on contrôle précisément quand on envoie le token.
-//
-//  POURQUOI DES NOMS PRÉFIXÉS "bz_" ?
-//  → Pour éviter les conflits si d'autres scripts ou bibliothèques
-//    utilisent aussi des clés "token" ou "user" dans le localStorage.
-// ============================================================
-var TOKEN_KEY = 'bz_token'; // Stocke le JWT reçu après connexion ou inscription
-var USER_KEY  = 'bz_user';  // Stocke les données utilisateur (pseudo, points, is_admin...)
+var TOKEN_KEY = 'bz_token'; /* stocke le JWT reçu après connexion ou inscription */
+var USER_KEY  = 'bz_user';  /* donné user (admin, pts etc) */
 
 
-// ============================================================
-//  3. FONCTIONS UTILITAIRES DE SESSION
-// ============================================================
-
-// Lit le token JWT depuis le localStorage
+/* lit token depuis le locale */
 function getToken() {
   return localStorage.getItem(TOKEN_KEY);
 }
 
-// Lit et désérialise les données utilisateur depuis le localStorage
 function getUser() {
   var str = localStorage.getItem(USER_KEY);
   return str ? JSON.parse(str) : null;
-  // JSON.parse : le localStorage ne stocke que des chaînes de caractères,
-  // donc l'objet utilisateur a été converti en JSON lors de la sauvegarde.
+  /* objet user convertit en json*/
 }
 
-// Vérifie si un token est présent → l'utilisateur est considéré connecté
+/* si token = connecté */
 function isLoggedIn() {
   return !!getToken();
-  // !! convertit la valeur en booléen :
-  //   null → false  (pas de token = pas connecté)
-  //   "eyJ..." → true (token présent = connecté)
-  // Note : on ne vérifie pas ici si le token est encore valide (non expiré).
-  // La validation côté serveur se fait automatiquement à chaque appel API.
 }
 
-// ============================================================
-//  saveSession — appelée après connexion ou inscription réussie
-//
-//  POURQUOI STOCKER LE TOKEN JWT DANS LE localStorage ?
-//  → Le back-end ne garde PAS de session en mémoire (il est "stateless").
-//    Il ne sait pas qui est connecté entre deux requêtes.
-//    Le token JWT est la preuve d'identité que le front-end doit renvoyer
-//    à chaque requête pour prouver "je suis bien l'utilisateur X".
-//
-//  COMMENT ÇA FONCTIONNE ?
-//    1. L'utilisateur se connecte → le back-end génère un JWT signé et le renvoie.
-//    2. On le sauvegarde ici dans le localStorage.
-//    3. À chaque requête protégée (paris, profil, admin...), on l'envoie
-//       dans le header HTTP : Authorization: Bearer <token>
-//    4. Le back-end vérifie la signature du token, et si elle est valide,
-//       il sait qui fait la requête sans consulter la base de données.
-// ============================================================
+/* token sauvegardé en locale, chaque page le renvoi pour valider */
 function saveSession(token, user) {
   localStorage.setItem(TOKEN_KEY, token);
   localStorage.setItem(USER_KEY, JSON.stringify(user));
-  // JSON.stringify : convertit l'objet JS en chaîne pour le localStorage
 }
 
-// Supprime le token et les données utilisateur → déconnexion
+/* supprime token */
 function clearSession() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
-  // Après cette suppression, isLoggedIn() retournera false
-  // et toutes les pages protégées redirigeront vers login.html
 }
 
 
-// ============================================================
-//  4. PROTECTION DES PAGES (GARDE DE NAVIGATION)
-// ============================================================
-//
-//  POURQUOI FAIRE ÇA CÔTÉ FRONT-END ?
-//  → Pour une meilleure UX : redirection immédiate sans attendre une réponse serveur.
-//  → La vraie sécurité est assurée côté back-end : même si quelqu'un
-//    contournait cette redirection, toute requête API sans token valide
-//    serait rejetée avec une erreur 401 (Unauthorized).
-//
-//  Pages protégées : nécessitent d'être connecté pour y accéder
-//  Pages auth      : accessibles uniquement si NON connecté
-// ============================================================
+/* si pas connecté / pas admin = redirection
+   backend jwt (401) protection */
+
 var protectedPages = ['profil.html', 'pronostic.html'];
 var adminPages     = ['admin.html'];
 var authPages      = ['login.html', 'register.html'];
 
 var currentPage = window.location.pathname.split('/').pop();
 
-// protéction si pas connecté = login 
+/* pas co = connection */
 if (protectedPages.includes(currentPage) && !isLoggedIn()) {
   window.location.href = 'login.html';
 }
-// protéction si pas admin = page index
+/* pas admin = page acceuile*/
 if (adminPages.includes(currentPage)) {
   var _adminUser = getUser();
   if (!isLoggedIn() || !_adminUser || !_adminUser.is_admin) {
-    window.location.href = 'Index.html';
+    window.location.href = 'index.html';
   }
 }
-// Si l'utilisateur est déjà connecté et essaie d'accéder à login/register → profil
+/* si co = profil*/
 if (authPages.includes(currentPage) && isLoggedIn()) {
   window.location.href = 'profil.html';
 }
 
 
-// ============================================================
-//  5. MISE À JOUR DU HEADER AU CHARGEMENT DE LA PAGE
-// ============================================================
-//
-//  Dès que le DOM est prêt, on met à jour le header dynamiquement :
-//  → Connecté  : affiche l'avatar avec les initiales + les points
-//  → Déconnecté: affiche les boutons "Connexion" et "Inscription"
-//
-//  POURQUOI EN JAVASCRIPT PLUTÔT QU'EN HTML STATIQUE ?
-//  → Le header est identique sur toutes les pages, mais son contenu
-//    change selon l'état de connexion. On évite ainsi de dupliquer
-//    deux versions du header dans chaque fichier HTML.
-// ============================================================
+/* mets le header et navbar a jours (pts initale etc) */
 document.addEventListener('DOMContentLoaded', function () {
   adjustHeader();
   setupForm();
@@ -169,8 +77,7 @@ function adjustHeader() {
   var authUserDiv = header.querySelector('.auth-user');
 
   if (loggedIn && user) {
-    var name   = user.username || 'JO';
-    var avatar = (name[0] + (name[1] || '')).toUpperCase();
+    var avatar = getInitials(user.username);
 
     if (authDiv) {
       var newAuthUser = document.createElement('div');
@@ -216,18 +123,7 @@ function adjustHeader() {
 }
 
 
-// ============================================================
-//  6. MENU DÉROULANT SUR L'AVATAR (Profil + Déconnexion)
-// ============================================================
-//
-//  Un clic sur l'avatar affiche un petit menu avec :
-//  → "Mon Profil" → redirige vers profil.html
-//  → "Déconnexion" → appelle clearSession() puis redirige vers login.html
-//
-//  La déconnexion côté front-end consiste simplement à supprimer le token
-//  du localStorage. Le back-end n'a rien à faire car il est stateless :
-//  sans token valide envoyé, les requêtes sont automatiquement rejetées.
-// ============================================================
+/* burger profil / déco, déco supprime le jwt du localestorage */
 function setupAvatarDropdown() {
   var avatarCircle = document.querySelector('.avatar-circle');
   var authUserDiv  = document.querySelector('.auth-user');
@@ -253,7 +149,7 @@ function setupAvatarDropdown() {
   logoutLink.textContent = '👋 Déconnexion';
   logoutLink.addEventListener('click', function (e) {
     e.preventDefault();
-    clearSession(); // Supprime le token JWT et les données user du localStorage
+    clearSession(); /* supprime le token JWT et les données user du localStorage */
     window.location.href = 'login.html';
   });
   dropdown.appendChild(logoutLink);
@@ -269,17 +165,9 @@ function setupAvatarDropdown() {
 }
 
 
-// ============================================================
-//  7. GESTION DES FORMULAIRES (Login / Inscription)
-// ============================================================
-//
-//  Les formulaires envoient les données au back-end via fetch() (requête HTTP).
-//  On n'utilise PAS le comportement natif du formulaire (rechargement de page)
-//  car on veut :
-//    → Afficher les erreurs sans rechargement
-//    → Récupérer le token JWT de la réponse et le stocker
-//    → Rediriger vers profil.html après succès
-// ============================================================
+/* gestion formulaires (login / inscription) via fetch,
+   plutôt que le rechargement natif du formulaire, pour pouvoir
+   afficher les erreurs et stocker le token sans recharger la page */
 function setupForm() {
   var form = document.querySelector('.auth-card');
   if (!form) return;
@@ -292,21 +180,10 @@ function setupForm() {
 }
 
 
-// ============================================================
-//  handleLogin — Connexion de l'utilisateur
-// ============================================================
-//
-//  Flux complet :
-//    1. Récupère email/pseudo + mot de passe du formulaire
-//    2. Envoie une requête POST /api/auth/login au back-end
-//    3. Le back-end vérifie le mot de passe (bcrypt) et retourne un JWT
-//    4. On sauvegarde le token dans le localStorage via saveSession()
-//    5. Redirection vers profil.html
-//
-//  En cas d'échec : affichage du message d'erreur dans le formulaire
-// ============================================================
+/* connexion : récupère identifiant + mot de passe, POST /api/auth/login,
+   stocke le token renvoyé puis redirige vers profil.html */
 function handleLogin(e) {
-  e.preventDefault(); // Empêche le rechargement natif de la page
+  e.preventDefault(); /* empêche le rechargement natif de la page */
   var form     = e.target;
   var inputs   = form.querySelectorAll('input[type="text"], input[type="email"], input[type="password"]');
   var loginId  = inputs[0] ? inputs[0].value.trim() : '';
@@ -329,10 +206,6 @@ function handleLogin(e) {
     .then(function (res) { return res.json(); })
     .then(function (data) {
       if (data.success) {
-        // ── CONNEXION RÉUSSIE ──────────────────────────────────────
-        // Le back-end renvoie : { success: true, token: "eyJ...", user: {...} }
-        // On stocke le token JWT et les données dans le localStorage
-        // → Toutes les prochaines requêtes incluront ce token dans le header
         saveSession(data.token, data.user);
         window.location.href = 'profil.html';
       } else {
@@ -349,17 +222,8 @@ function handleLogin(e) {
 }
 
 
-// ============================================================
-//  handleRegister — Inscription d'un nouvel utilisateur
-// ============================================================
-//
-//  Flux complet :
-//    1. Valide les champs (correspondance des mots de passe, CGU...)
-//    2. Envoie une requête POST /api/auth/register
-//    3. Le back-end hache le mot de passe (bcrypt), crée le compte en BDD,
-//       et retourne immédiatement un JWT pour connexion automatique
-//    4. On stocke la session → l'utilisateur est connecté dès l'inscription
-// ============================================================
+/* inscription : valide les champs POST /api/auth/register,
+  Back renvoi un jwt valide donc pas besoin de se reco */
 function handleRegister(e) {
   e.preventDefault();
   var form            = e.target;
@@ -395,9 +259,6 @@ function handleRegister(e) {
     .then(function (res) { return res.json(); })
     .then(function (data) {
       if (data.success) {
-        // ── INSCRIPTION RÉUSSIE ────────────────────────────────────
-        // Le back-end crée le compte et renvoie directement un JWT
-        // → L'utilisateur est connecté automatiquement sans avoir à se reconnecter
         saveSession(data.token, data.user);
         window.location.href = 'profil.html';
       } else {
@@ -414,9 +275,7 @@ function handleRegister(e) {
 }
 
 
-// ============================================================
-//  showFormError — Affiche un message d'erreur dans le formulaire
-// ============================================================
+/* erreur formulaire */
 function showFormError(form, message) {
   var errorEl = form.querySelector('.form-error');
   if (!errorEl) {

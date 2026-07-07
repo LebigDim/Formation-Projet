@@ -1,32 +1,26 @@
 const db = require('../config/db');
 
-/**
- * OBTENIR LE CLASSEMENT GÉNÉRAL DES UTILISATEURS
- * Trie les utilisateurs par points décroissants (ORDER BY points DESC).
- */
+/* classement general des users */
 exports.getRankings = async (req, res) => {
   try {
-    // Récupérer les utilisateurs avec le nombre total de paris et de victoires
-    const [rows] = await db.query(`
-      SELECT 
-        u.id, 
-        u.username, 
-        u.points,
-        COUNT(p.id) as total_played,
-        SUM(CASE WHEN p.status = 'win' THEN 1 ELSE 0 END) as total_wins
-      FROM users u
-      LEFT JOIN predictions p ON u.id = p.user_id
-      GROUP BY u.id
-      ORDER BY u.points DESC, u.username ASC
+    const [users] = await db.query(`
+      SELECT id, username, points
+      FROM users
+      ORDER BY points DESC, username ASC
     `);
 
-    // Formater la réponse pour inclure l'avatar initials et le taux de réussite
-    const rankings = rows.map((user, index) => {
-      const totalPlayed = Number(user.total_played) || 0;
-      const totalWins = Number(user.total_wins) || 0;
+    /* recupere tous les pronostics pour calculer les stats user en js */
+    const [predictions] = await db.query('SELECT user_id, status FROM predictions');
+
+    const rankings = [];
+    for (let i = 0; i < users.length; i++) {
+      const user = users[i];
+      const userPredictions = predictions.filter(p => p.user_id === user.id);
+      const totalPlayed = userPredictions.length;
+      const totalWins = userPredictions.filter(p => p.status === 'win').length;
       const successRate = totalPlayed > 0 ? Math.round((totalWins / totalPlayed) * 100) : 0;
-      
-      // Générer l'avatar à partir du pseudo (ex: "JulienD" -> "JD", "Lucas" -> "LU")
+
+      /* genere avatar par initial */
       const name = user.username || '';
       let avatar = '??';
       if (name.length >= 2) {
@@ -35,19 +29,19 @@ exports.getRankings = async (req, res) => {
         avatar = name[0].toUpperCase();
       }
 
-      return {
-        rank: index + 1, // Le rang est basé sur la position triée (1-indexed)
+      rankings.push({
+        rank: i + 1, /* le rang est basé sur la position trier */
         id: user.id,
         username: user.username,
-        avatar,
+        avatar: avatar,
         points: user.points,
         stats: {
-          totalPlayed,
-          totalWins,
-          successRate
+          totalPlayed: totalPlayed,
+          totalWins: totalWins,
+          successRate: successRate
         }
-      };
-    });
+      });
+    }
 
     return res.status(200).json({
       success: true,

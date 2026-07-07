@@ -1,6 +1,4 @@
-/* admin.css — Panneau d'administration BetZone */
-
-/* Bannière */
+/* bannière */
 .banner-admin {
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   color: white;
@@ -14,28 +12,14 @@
 .banner-admin h2 span { color: #ff6b2b; }
 .banner-admin p { color: rgba(255,255,255,0.6); margin-top: 6px; font-size: 0.95rem; }
 
-.banner-stats {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  background: rgba(255,255,255,0.08);
-  border-radius: 12px;
-  padding: 16px 28px;
-}
-
-.banner-stat { text-align: center; }
-.banner-stat strong { display: block; font-size: 1.8rem; font-weight: 800; color: #ff6b2b; }
-.banner-stat span { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.05em; }
-.banner-sep { width: 1px; height: 40px; background: rgba(255,255,255,0.15); }
-
-/* Container principal */
+/* container principal */
 .admin-container {
   max-width: 960px;
   margin: 40px auto;
   padding: 0 24px;
 }
 
-/* Toast de notification */
+/* notification */
 .toast {
   position: fixed;
   top: 90px;
@@ -48,52 +32,11 @@
   box-shadow: 0 4px 20px rgba(0,0,0,0.15);
   transition: opacity 0.3s;
 }
-.toast.success { background: #22c55e; color: white; }
-.toast.error   { background: #ef4444; color: white; }
-.toast.hidden  { display: none; }
+.toast.hidden { display: none; }
 
-/* Section */
+/* section */
 .admin-section { margin-bottom: 48px; }
 
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.section-header h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #1a1a2e;
-}
-
-/* Onglets filtre */
-.filter-tabs { display: flex; gap: 8px; }
-
-.tab-btn {
-  padding: 7px 16px;
-  border: 2px solid #e5e7eb;
-  border-radius: 20px;
-  background: white;
-  color: #6b7280;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.tab-btn:hover { border-color: #ff6b2b; color: #ff6b2b; }
-.tab-btn.active { background: #ff6b2b; border-color: #ff6b2b; color: white; }
-
-/* Grille des matchs admin */
-.matches-admin-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.loading-state,
 .empty-state {
   text-align: center;
   padding: 48px;
@@ -102,151 +45,3 @@
   background: white;
   border-radius: 14px;
 }
-
-/* Carte match admin */
-.match-admin-card {
-  background: white;
-  border-radius: 14px;
-  padding: 24px 28px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-  border: 1px solid #f0f0f0;
-  transition: box-shadow 0.2s;
-}
-
-.match-admin-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
-
-.match-admin-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.match-date-tag {
-  font-size: 0.82rem;
-  color: #6b7280;
-  font-weight: 500;
-}
-
-.match-status-tag {
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.status-upcoming { background: #eff6ff; color: #3b82f6; }
-.status-live     { background: #fef3c7; color: #d97706; }
-.status-finished { background: #f0fdf4; color: #16a34a; }
-
-/* Noms des équipes */
-.match-teams {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  margin-bottom: 20px;
-}
-
-.team-name {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #1a1a2e;
-  flex: 1;
-  text-align: center;
-}
-
-.vs-badge {
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: #9ca3af;
-  background: #f3f4f6;
-  padding: 4px 10px;
-  border-radius: 6px;
-}
-
-/* Score déjà enregistré */
-.score-display {
-  text-align: center;
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: #1a1a2e;
-  padding: 12px;
-  background: #f9fafb;
-  border-radius: 10px;
-}
-
-.score-final {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #16a34a;
-  margin-left: 8px;
-}
-
-/* Formulaire de score */
-.score-form { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-
-.score-inputs {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  width: 100%;
-  max-width: 400px;
-}
-
-.score-team {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-}
-
-.score-team label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #6b7280;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  text-align: center;
-}
-
-.score-team input {
-  width: 72px;
-  height: 56px;
-  text-align: center;
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: #1a1a2e;
-  border: 2px solid #e5e7eb;
-  border-radius: 10px;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.score-team input:focus { border-color: #ff6b2b; }
-
-.score-sep {
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #d1d5db;
-  margin-top: 20px;
-}
-
-.btn-validate {
-  background: #ff6b2b;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 12px 32px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
-}
-
-.btn-validate:hover  { background: #e55a1f; }
-.btn-validate:active { transform: scale(0.98); }
-.btn-validate:disabled { background: #d1d5db; cursor: not-allowed; }

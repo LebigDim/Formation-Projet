@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-/* Page connexion / inscription */
+/* page connexion / inscription */
 
 * {
   margin: 0;
@@ -18,25 +18,14 @@ body {
   color: #333;
 }
 
-/* Navigation */
+/* navigation */
 header {
   position: sticky;
   top: 0;
   z-index: 1000;
 }
 
-/* Barre de navigation */
-
-.navbar {
-  width: 100%;
-  height: 68px;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 48px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-}
+/*  nav */
 
 .logo {
   display: flex;
@@ -73,17 +62,7 @@ nav a.active {
   border-bottom: 2px solid #555;
 }
 
-.login-btn {
-  background: #b8b8b8;
-  color: #fff;
-  text-decoration: none;
-  padding: 12px 22px;
-  border-radius: 4px;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-/* Page auth — 2 colonnes */
+/* 2 colonne */
 .auth-page {
   min-height: calc(100vh - 68px);
   display: grid;
@@ -91,7 +70,7 @@ nav a.active {
   background: #f5f5f5;
 }
 
-/* Panneau gauche (image + texte) */
+/* pann gauche */
 .left-panel {
   position: relative;
   padding: 58px 80px;
@@ -202,7 +181,7 @@ nav a.active {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* Panneau droit (formulaire) */
+/* pann droite */
 .right-panel {
   display: flex;
   align-items: center;
@@ -210,7 +189,7 @@ nav a.active {
   background: linear-gradient(160deg, #fff 55%, #fff5f0 100%);
 }
 
-/* Carte formulaire */
+/*  formulaire */
 .auth-card {
   width: 430px;
   background: #ffffff;
@@ -218,23 +197,9 @@ nav a.active {
   border-radius: 24px;
   border: 1px solid #ffdcd0;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
-  animation: slideInRight 0.4s ease both;
 }
 
-/* Animation d'entrée */
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* Onglets connexion / inscription */
+/* onglets co / inscr */
 .tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -255,7 +220,7 @@ nav a.active {
   text-decoration: none;
   font-weight: 700;
   font-size: 14px;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .tab:hover:not(.active) {
@@ -290,7 +255,7 @@ nav a.active {
   color: #333;
 }
 
-/* Champ de saisie */
+/* champ txt */
 .input-box {
   height: 48px;
   background: #f7f7f7;
@@ -353,7 +318,7 @@ nav a.active {
   text-decoration: none;
 }
 
-/* Bouton de connexion */
+/* btn  connexion */
 .submit-btn {
   width: 100%;
   height: 50px;
@@ -366,18 +331,11 @@ nav a.active {
   letter-spacing: 0.3px;
   box-shadow: 0 8px 24px rgba(255, 107, 43, 0.35);
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background 0.25s ease;
 }
 
 .submit-btn:hover {
   background: linear-gradient(135deg, #e05318, #ff6b2b);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(255, 107, 43, 0.48);
-}
-
-.submit-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 6px 16px rgba(255, 107, 43, 0.3);
 }
 
 
@@ -404,26 +362,17 @@ nav a.active {
   cursor: pointer;
   color: #444;
   font-size: 14px;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .socials button:hover {
   background: #fff;
   border-color: #ff6b2b;
   color: #ff6b2b;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(255, 107, 43, 0.12);
 }
 
-/* Responsive */
+/* responsive */
 @media (max-width: 900px) {
-  .navbar {
-    flex-direction: column;
-    height: auto;
-    padding: 18px;
-    gap: 15px;
-  }
-
   nav {
     flex-wrap: wrap;
     justify-content: center;

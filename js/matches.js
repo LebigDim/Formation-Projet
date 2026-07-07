@@ -1,7 +1,7 @@
-// API Match //
+/* API match */
 
 var allMatches = [];
-var activeFilter = 'all'; // Filtre //
+var activeFilter = 'all'; /* filtre */
 var refreshTimer = null;
 var REFRESH_INTERVAL = 60;
 var refreshCountdown = REFRESH_INTERVAL;
@@ -12,16 +12,16 @@ document.addEventListener('DOMContentLoaded', function () {
   loadMatches();
 });
 
-// Date //
+/* date */
 function updateDateBadge() {
   var badge = document.querySelector('.date-badge');
   if (!badge) return;
   badge.innerHTML =
     '<img src="../images/icons/calendar.svg" class="icon-sm" alt=""> ' +
-    new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    formatLongDate(new Date());
 }
 
-// Filtres //
+/* filtres */
 function setupFilters() {
   document.querySelectorAll('.cat-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -37,12 +37,12 @@ function setupFilters() {
   });
 }
 
-// API //
+/* API */
 function loadMatches() {
   var grid = document.querySelector('.matches-grid');
   if (!grid) return;
 
-  grid.innerHTML = buildSkeletons(6);
+  grid.innerHTML = '<p style="text-align:center;color:#888;padding:40px 0">Chargement...</p>';
 
   fetch(API_URL + '/matches')
     .then(function (res) { return res.json(); })
@@ -52,11 +52,8 @@ function loadMatches() {
         return;
       }
 
-      // live > bientôt > fini //
-      allMatches = data.matches.sort(function (a, b) {
-        var order = { live: 0, upcoming: 1, finished: 2 };
-        return (order[a.status] || 1) - (order[b.status] || 1);
-      });
+      /* live > bientôt > fini */
+      allMatches = sortMatchesByStatus(data.matches);
 
       updateFilterCounts();
       renderMatches();
@@ -72,7 +69,15 @@ function loadMatches() {
     });
 }
 
-// Matchs par filtres  //
+/* range les matchs : live d'abord, puis a venir, puis termines */
+function sortMatchesByStatus(matches) {
+  var live = matches.filter(function (m) { return m.status === 'live'; });
+  var upcoming = matches.filter(function (m) { return m.status === 'upcoming'; });
+  var finished = matches.filter(function (m) { return m.status === 'finished'; });
+  return live.concat(upcoming, finished);
+}
+
+/* matchs par filtres */
 function renderMatches() {
   var grid = document.querySelector('.matches-grid');
   var info = document.querySelector('.pagination-info');
@@ -102,7 +107,7 @@ function renderMatches() {
   }
 }
 
-// Update des filtres  //
+/* update des filtres */
 function updateFilterCounts() {
   var counts = { all: allMatches.length, live: 0, upcoming: 0, finished: 0 };
   allMatches.forEach(function (m) { if (counts[m.status] !== undefined) counts[m.status]++; });
@@ -121,15 +126,11 @@ function updateFilterCounts() {
   });
 }
 
-// ┌──────────────────────────────────────────────────────────────────┐
-// │  📸  POWERPOINT — Slide : INTERFACE DYNAMIQUE (FRONTEND)        │
-// │  Carte match générée selon statut : live / à venir / terminé    │
-// └──────────────────────────────────────────────────────────────────┘
 
-// Construction d'une carte match //
+/* construction d'une carte match */
 function buildMatchCard(match) {
   var date = new Date(match.match_date);
-  var timeStr = date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  var timeStr = formatTime(date);
   var today = new Date().toDateString();
   var tomorrow = new Date(Date.now() + 86400000).toDateString();
   var dayLabel;
@@ -149,8 +150,10 @@ function buildMatchCard(match) {
 
   if (match.status === 'live') {
     statusBadge = '<span class="status-badge live"><span class="live-dot"></span>En cours</span>';
+    var lhs = match.home_score !== null && match.home_score !== undefined ? match.home_score : '-';
+    var las = match.away_score !== null && match.away_score !== undefined ? match.away_score : '-';
     centerBlock =
-      '<span class="score-text">' + match.home_score + ' - ' + match.away_score + '</span>' +
+      '<span class="score-text">' + lhs + ' - ' + las + '</span>' +
       '<span class="score-time">LIVE</span>';
     actionBtn = '<a href="pronostic.html?id=' + match.id + '" class="card-action-btn locked" disabled>Verrouillé</a>';
 
@@ -193,7 +196,7 @@ function buildMatchCard(match) {
   );
 }
 
-// Logo /fallback texte / Skelett //
+/* logo /fallback texte / skelett */
 function buildTeamLogo(logoUrl, teamName) {
   if (logoUrl) {
     return (
@@ -207,24 +210,8 @@ function buildTeamLogo(logoUrl, teamName) {
   return '<div class="team-badge">' + makeAbbr(teamName) + '</div>';
 }
 
-function buildSkeletons(count) {
-  var html = '';
-  for (var i = 0; i < count; i++) {
-    html +=
-      '<div class="match-card skeleton">' +
-      '<div class="skel-line short"></div>' +
-      '<div class="skel-teams">' +
-      '<div class="skel-circle"></div>' +
-      '<div class="skel-score"></div>' +
-      '<div class="skel-circle"></div>' +
-      '</div>' +
-      '<div class="skel-line"></div>' +
-      '</div>';
-  }
-  return html;
-}
 
-// refresh toutes les 60 secondes /Doublons 
+/* refresh toutes les 60 secondes /doublons */
 function startAutoRefresh() {
   if (refreshTimer) clearInterval(refreshTimer);
   refreshCountdown = REFRESH_INTERVAL;
@@ -246,7 +233,7 @@ function updateRefreshBadge() {
   badge.textContent = 'Màj dans ' + refreshCountdown + 's';
 }
 
-// Mise à jour du banner  //
+/* maj banner stat */
 function updateBannerStats() {
   var live = allMatches.filter(function (m) { return m.status === 'live'; }).length;
   var upcoming = allMatches.filter(function (m) { return m.status === 'upcoming'; }).length;
@@ -257,18 +244,6 @@ function updateBannerStats() {
 
   var todaySpan = document.getElementById('todayDate');
   if (todaySpan) {
-    todaySpan.textContent = new Date().toLocaleDateString('fr-FR', {
-      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-    });
+    todaySpan.textContent = formatLongDate(new Date());
   }
-}
-
-// nom = 2-3 lettre  //
-function makeAbbr(name) {
-  if (!name) return '???';
-  var words = name.split(' ');
-  if (words.length === 1) return name.substring(0, 3).toUpperCase();
-  return words.filter(function (w) { return w.length > 1; })
-    .map(function (w) { return w[0]; })
-    .join('').substring(0, 3).toUpperCase();
 }

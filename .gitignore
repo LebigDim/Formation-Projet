@@ -1,4 +1,4 @@
-# Variables d'environnement — ne jamais commiter
+# Variable a jamais commit
 .env
 .env.local
 .env.production

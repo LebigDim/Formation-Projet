@@ -1,47 +1,13 @@
 /* Page pronostic */
 
-/* Corps de la page */
 body {
   background: #f5f7fa;
   color: #333;
   min-height: 100vh;
 }
 
-/* En-tête utilisateur */
-.auth-user {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
 
-.points-badge {
-  background: #fff2ea;
-  color: #ff6b2b;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-weight: 700;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 2px 8px rgba(255, 107, 43, 0.08);
-}
-
-.avatar-circle {
-  background: #eaeaea;
-  color: #666;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-weight: 700;
-  font-size: 14px;
-  border: 1px solid #ddd;
-}
-
-/* Fil d'Ariane */
+/* btn retour */
 .breadcrumb {
   max-width: 780px;
   margin: 22px auto 0;
@@ -66,7 +32,7 @@ body {
 
 .breadcrumb span:last-child { color: #ff6b2b; }
 
-/* Mise en page principale */
+/* page princp */
 .pronostic-page {
   max-width: 780px;
   margin: 0 auto;
@@ -76,7 +42,7 @@ body {
   gap: 24px;
 }
 
-/* Bannière du match */
+/* bannière */
 .match-banner {
   background: white;
   border-radius: 22px;
@@ -111,7 +77,7 @@ body {
   font-weight: 600;
 }
 
-/* Affichage des équipes */
+/* affiche équipe */
 .matchup {
   display: flex;
   justify-content: space-between;
@@ -139,10 +105,7 @@ body {
   font-size: 16px;
   font-weight: 800;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease;
 }
-
-.club-logo:hover { transform: scale(1.05); }
 
 .prono-team-logo {
   width: 70px;
@@ -172,7 +135,7 @@ body {
   letter-spacing: 2px;
 }
 
-/* Ballon décoratif derrière VS */
+/* VS */
 .vs-block::before {
   content: '';
   position: absolute;
@@ -188,7 +151,7 @@ body {
   position: relative;
 }
 
-/* Étiquette d'étape */
+/* étape */
 .step-label {
   display: flex;
   align-items: center;
@@ -213,7 +176,7 @@ body {
   font-weight: 700;
 }
 
-/* Section pronostic */
+/* pronostic */
 .prediction-section {
   background: white;
   border-radius: 22px;
@@ -222,7 +185,7 @@ body {
   box-shadow: 0 12px 32px rgba(255, 107, 43, 0.07);
 }
 
-/* Cartes de choix */
+/* choix */
 .choice-cards {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -235,7 +198,7 @@ body {
   padding: 20px 12px 16px;
   text-align: center;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: border-color 0.25s ease, background 0.25s ease;
   background: #fafafa;
   position: relative;
   user-select: none;
@@ -244,15 +207,12 @@ body {
 .choice-card:hover {
   border-color: #ffb899;
   background: #fff6f2;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(255, 107, 43, 0.10);
 }
 
 .choice-card.selected {
   border-color: #ff6b2b;
   background: #fff2ea;
   box-shadow: 0 8px 24px rgba(255, 107, 43, 0.18);
-  transform: translateY(-4px);
 }
 
 .choice-num {
@@ -298,11 +258,7 @@ body {
   border-radius: 20px;
 }
 
-/* Ticket de mise */
-.ticket-section {
-  /* wrapper – no extra bg */
-}
-
+/* ticket */
 .ticket-card {
   background: white;
   border-radius: 22px;
@@ -386,7 +342,7 @@ body {
   margin: 6px 0;
 }
 
-/* Ligne de mise */
+/* mise */
 .stake-row { flex-wrap: wrap; gap: 8px; }
 
 .stake-buttons {
@@ -403,7 +359,7 @@ body {
   padding: 9px 22px;
   border-radius: 20px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
 .stake-btn:hover {
@@ -419,7 +375,7 @@ body {
   box-shadow: 0 4px 14px rgba(255, 107, 43, 0.30);
 }
 
-/* Note en bas du ticket */
+/* explication ticket */
 .ticket-footer-note {
   margin-top: 14px;
   font-size: 11px;
@@ -430,7 +386,7 @@ body {
   border-top: 1px solid #f0f0f0;
 }
 
-/* Bouton valider */
+/* bouton valider */
 .submit-wrapper {
   display: flex;
   justify-content: center;
@@ -451,7 +407,7 @@ body {
   justify-content: center;
   align-items: center;
   gap: 10px;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease;
   letter-spacing: 0.3px;
 }
 
@@ -463,11 +419,9 @@ body {
 
 .validate-btn.ready:hover {
   background: linear-gradient(135deg, #e05318, #ff6b2b);
-  box-shadow: 0 12px 35px rgba(255, 107, 43, 0.45);
-  transform: translateY(-2px);
 }
 
-/* Overlay de confirmation */
+/* overlay confirmation */
 .confirm-overlay {
   position: fixed;
   inset: 0;
@@ -479,7 +433,6 @@ body {
   z-index: 9999;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease;
 }
 
 .confirm-overlay.show {
@@ -495,11 +448,7 @@ body {
   max-width: 400px;
   width: 90%;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
-  transform: scale(0.92);
-  transition: transform 0.3s ease;
 }
-
-.confirm-overlay.show .confirm-card { transform: scale(1); }
 
 .confirm-icon {
   font-size: 52px;
@@ -520,33 +469,7 @@ body {
   margin-bottom: 28px;
 }
 
-/* Animation d'entrée */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.match-banner   { animation: fadeInUp 0.45s ease both; }
-.prediction-section { animation: fadeInUp 0.45s 0.1s ease both; }
-.ticket-card    { animation: fadeInUp 0.45s 0.18s ease both; }
-.submit-wrapper { animation: fadeInUp 0.45s 0.25s ease both; }
-
-/* Bouton pulsant quand prêt */
-.validate-btn.ready {
-  animation: readyGlow 2.5s ease-in-out infinite;
-}
-
-@keyframes readyGlow {
-  0%, 100% { box-shadow: 0 8px 28px rgba(255, 107, 43, 0.35); }
-  50%       { box-shadow: 0 10px 38px rgba(255, 107, 43, 0.58); }
-}
-
-/* Animation de la carte de confirmation */
-.confirm-card {
-  animation: fadeInUp 0.3s ease both;
-}
-
-/* Responsive */
+/* responsive */
 @media (max-width: 600px) {
   .matchup { flex-direction: column; gap: 10px; }
   .vs-text { font-size: 22px; }

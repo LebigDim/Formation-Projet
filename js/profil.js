@@ -5,12 +5,12 @@ document.addEventListener('DOMContentLoaded', function () {
   loadRank();
 });
 
-// Profil = API //
+/* Profil = API */
 function loadProfile() {
   var token = getToken();
   if (!token) return;
 
-  // GET  //(JWT)
+  /* GET  //(JWT) */
   fetch(API_URL + '/auth/me', {
     headers: { 'Authorization': 'Bearer ' + token }
   })
@@ -20,14 +20,14 @@ function loadProfile() {
 
       var user = data.user;
 
-      // Refresh localStorage avec Back // 
+      /*  refresh localStorage avec Back */ 
       var stored = getUser() || {};
       localStorage.setItem('bz_user', JSON.stringify(Object.assign(stored, user)));
 
-      // Avatar  //
-      var avatar = (user.username[0] + (user.username[1] || '')).toUpperCase();
+      /* avatar  */
+      var avatar = getInitials(user.username);
 
-      // Carte gauche
+      /* carte gauche */
       var profileAvatar = document.querySelector('.profile-avatar');
       if (profileAvatar) profileAvatar.textContent = avatar;
 
@@ -37,14 +37,7 @@ function loadProfile() {
       var ptsNum = document.querySelector('.pts-num');
       if (ptsNum) ptsNum.textContent = user.points;
 
-      // Stat  //
-      var miniVals = document.querySelectorAll('.mini-val');
-      if (user.stats) {
-        if (miniVals[0]) miniVals[0].textContent = user.stats.successRate + '%';
-        if (miniVals[1]) miniVals[1].textContent = user.stats.totalPlayed;
-      }
-
-      // Cartes droite  //
+      /* cartes droite  */
       var statCards = document.querySelectorAll('.stat-card');
       statCards.forEach(function (card) {
         var desc = card.querySelector('.stat-desc');
@@ -62,7 +55,7 @@ function loadProfile() {
         }
       });
 
-      // Mise à jour du header / stats bannière  //
+      /* stat / points etc MAJ  */
       var ptsBadge = document.querySelector('.points-badge span:last-child');
       if (ptsBadge) ptsBadge.textContent = user.points + ' pts';
       var headerAvatar = document.querySelector('.avatar-circle');
@@ -78,7 +71,7 @@ function loadProfile() {
     });
 }
 
-// rang réel depuis le classement / badge //
+/* rang classement badge */
 function loadRank() {
   var user = getUser();
   if (!user) return;
@@ -101,7 +94,7 @@ function loadRank() {
     .catch(function () { });
 }
 
-// historique des pronostics //
+/* prono historqiue */
 function loadPredictionHistory() {
   var token = getToken();
   if (!token) return;
@@ -111,7 +104,7 @@ function loadPredictionHistory() {
 
   tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#aaa;padding:20px;">Chargement...</td></tr>';
 
-  // GET /api/predictions/me  //
+  /* GET /api/predictions/me  */
   fetch(API_URL + '/predictions/me', {
     headers: { 'Authorization': 'Bearer ' + token }
   })
@@ -129,7 +122,7 @@ function loadPredictionHistory() {
 
       tbody.innerHTML = '';
 
-      //  5 derniers pronostics //
+      /*  5 prono */
       data.predictions.slice(0, 5).forEach(function (pred) {
         var labelMap = {
           home_win: 'Victoire ' + pred.home_team_name,
@@ -142,11 +135,7 @@ function loadPredictionHistory() {
 
         var resultBadge, pointsDisplay;
 
-        // ┌──────────────────────────────────────────────────────────────────┐
-        // │  📸  POWERPOINT — Slide : HISTORIQUE DES PARIS (PROFIL)        │
-        // │  Badges : ✓ Réussi / ✗ Perdu / En attente + points gagnés     │
-        // └──────────────────────────────────────────────────────────────────┘
-
+        /* badge résultat : réussi / perdu / attente / points gagnés */
         if (isPending) {
           resultBadge = '<span class="result-badge" style="background:#f39c12;color:#fff;padding:2px 10px;border-radius:20px;font-size:0.78rem;">En attente</span>';
           pointsDisplay = '<span style="color:#f39c12;">—</span>';

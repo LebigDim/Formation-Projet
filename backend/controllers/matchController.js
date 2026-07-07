@@ -1,20 +1,17 @@
 const db = require('../config/db');
-const footballApiService = require('../services/footballApiService');
+const footballApiService = require('../services/footballapiservice');
 
-/**
- * 1. match
- */
+/* liste des matchs */
 exports.getMatches = async (req, res) => {
   try {
-    // Étape A : Vérifier s'il y a déjà des matchs en base de données.
-    // Si la table est vide, on déclenche une synchronisation automatique pour peupler l'application.
+    /* si la table est vide, on lance une synchro initiale */
     const [countCheck] = await db.query('SELECT COUNT(*) as count FROM matches');
     if (countCheck[0].count === 0) {
       console.log('[Match Controller] Base de données vide. Lancement d\'une synchronisation initiale...');
       await footballApiService.syncMatches();
     }
 
-    // détails des équipes
+    /* recupere les matchs avec les details des equipes */
     const [matches] = await db.query(`
       SELECT 
         m.id, 
@@ -51,9 +48,7 @@ exports.getMatches = async (req, res) => {
   }
 };
 
-/**
- * 2. match par ID
- */
+/*  match par id */
 exports.getMatchById = async (req, res) => {
   try {
     const matchId = req.params.id;
@@ -81,60 +76,45 @@ exports.getMatchById = async (req, res) => {
   }
 };
 
-/**
- * 3. Synchro match + points
- */
+/* synchro des matchs + calcul des points */
 exports.syncMatches = async (req, res) => {
   try {
     console.log('[Match Controller] Lancement de la synchronisation des matchs et calcul des points...');
-    
+
     const syncResult = await footballApiService.syncMatches();
-
-    // ┌──────────────────────────────────────────────────────────────────┐
-    // │  📸  POWERPOINT — Slide : CALCUL DES POINTS GAGNANTS/PERDANTS  │
-    // │  Gagnant → mise × 2 restituée | Perdant → points_won = 0       │
-    // └──────────────────────────────────────────────────────────────────┘
-
-    // 2. Lancer le calcul automatique des points pour les pronostics en suspens
-    // Requête A : Pour les pronostics GAGNANTS (mise doublée ajoutée au solde)
-    // Nous mettons à jour la table 'users' et la table 'predictions' en une seule transaction
-    const [winnersUpdate] = await db.query(`
-      UPDATE users u
-      JOIN predictions p ON u.id = p.user_id
+    const [pendingPredictions] = await db.query(`
+      SELECT p.id, p.user_id, p.stake, p.prediction, m.result
+      FROM predictions p
       JOIN matches m ON p.match_id = m.id
-      SET 
-        u.points = u.points + (p.stake * 2), 
-        p.points_won = p.stake * 2, 
-        p.status = 'win'
-      WHERE m.status = 'finished' 
-        AND p.status = 'pending' 
-        AND p.prediction = m.result
+      WHERE m.status = 'finished' AND p.status = 'pending'
     `);
 
-    // Perdu = 0
-  
-    const [losersUpdate] = await db.query(`
-      UPDATE predictions p
-      JOIN matches m ON p.match_id = m.id
-      SET 
-        p.points_won = 0, 
-        p.status = 'loss'
-      WHERE m.status = 'finished' 
-        AND p.status = 'pending' 
-        AND p.prediction != m.result
-    `);
+    let winnersCount = 0;
+    let losersCount = 0;
+
+    for (const pred of pendingPredictions) {
+      if (pred.prediction === pred.result) {
+        const pointsWon = pred.stake * 2;
+        await db.query('UPDATE users SET points = points + ? WHERE id = ?', [pointsWon, pred.user_id]);
+        await db.query('UPDATE predictions SET points_won = ?, status = "win" WHERE id = ?', [pointsWon, pred.id]);
+        winnersCount++;
+      } else {
+        await db.query('UPDATE predictions SET points_won = 0, status = "loss" WHERE id = ?', [pred.id]);
+        losersCount++;
+      }
+    }
 
     console.log(`[Match Controller] Calcul des points effectué.`);
-    console.log(`- Gagnants mis à jour : ${winnersUpdate.affectedRows}`);
-    console.log(`- Perdants mis à jour : ${losersUpdate.affectedRows}`);
+    console.log(`- Gagnants mis à jour : ${winnersCount}`);
+    console.log(`- Perdants mis à jour : ${losersCount}`);
 
     return res.status(200).json({
       success: true,
       message: "Synchronisation et calcul des points terminés avec succès !",
       details: {
         matchesSynced: syncResult.count,
-        winnersResolved: winnersUpdate.affectedRows,
-        losersResolved: losersUpdate.affectedRows
+        winnersResolved: winnersCount,
+        losersResolved: losersCount
       }
     });
 

@@ -1,32 +1,16 @@
-
-// Utilisées seulement si la page est ouverte sans identifiant de BDD (?id=)
-var MATCH_FALLBACK = {
-  'psg-om': { team1: 'Paris SG', badge1: 'PSG', team2: 'Marseille', badge2: 'OM', league: 'Ligue 1', datetime: 'Mardi 2 Juillet 2026 · 21:00', color1: '#004170', color2: '#00A8E0' },
-  'nice-monaco': { team1: 'Nice', badge1: 'NIC', team2: 'Monaco', badge2: 'ASM', league: 'Ligue 1', datetime: 'Mercredi 3 Juillet 2026 · 18:30', color1: '#D50032', color2: '#E31837' },
-  'lyon-lille': { team1: 'Lyon', badge1: 'OL', team2: 'Lille', badge2: 'LIL', league: 'Ligue 1', datetime: 'Mercredi 3 Juillet 2026 · 20:00', color1: '#003399', color2: '#FF0000' },
-  'brest-strasbourg': { team1: 'Brest', badge1: 'BST', team2: 'Strasbourg', badge2: 'RCS', league: 'Ligue 1', datetime: 'Jeudi 4 Juillet 2026 · 19:00', color1: '#EE2D22', color2: '#0052A1' },
-  'renne-lens': { team1: 'Rennes', badge1: 'REN', team2: 'Lens', badge2: 'RCL', league: 'Ligue 1', datetime: 'Jeudi 4 Juillet 2026 · 21:00', color1: '#CC0000', color2: '#FFD700' }
-};
-
-// Choix  //
+/* choix */
 var selectedChoice = null;
 var selectedStake = null;
 var currentMatchId = null;
 var currentMatch = null;
 
-// Initialisation  //
+/* start */
 document.addEventListener('DOMContentLoaded', function () {
-  var urlParams = new URLSearchParams(window.location.search);
-  var matchId = urlParams.get('id');
-  var matchKey = urlParams.get('match');
+  var matchId = getMatchIdFromUrl();
 
   if (matchId) {
-    // API match avec l'ID BDD
+  /* API match avec l'id bdd */
     loadMatchFromApi(matchId);
-  } else if (matchKey && MATCH_FALLBACK[matchKey]) {
-    // fallback : données locales 
-    currentMatch = MATCH_FALLBACK[matchKey];
-    renderMatchInfo(currentMatch);
   } else {
     document.querySelector('.match-banner').innerHTML =
       '<p style="text-align:center;color:#e74c3c;padding:40px;">Match introuvable. ' +
@@ -34,9 +18,24 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
-// ─── Charger match depuis l'API ───────────────────────────────────
+/* lit le param "id" dans l'url (ex: pronostic.html?id=42) */
+function getMatchIdFromUrl() {
+  var search = window.location.search; // "?id=42"
+  if (!search) return null;
+
+  var pairs = search.substring(1).split('&');
+  for (var i = 0; i < pairs.length; i++) {
+    var pair = pairs[i].split('=');
+    if (pair[0] === 'id') {
+      return pair[1];
+    }
+  }
+  return null;
+}
+
+  /* charge match bdd */
 function loadMatchFromApi(matchId) {
-  // GET /api/matches/:id
+  /* GET /api/matches/:id */
   fetch(API_URL + '/matches/' + matchId)
     .then(function (res) { return res.json(); })
     .then(function (data) {
@@ -45,12 +44,11 @@ function loadMatchFromApi(matchId) {
       var m = data.match;
       currentMatchId = m.id;
 
-      //  date et l'heure  // 
       var matchDate = new Date(m.match_date);
-      var dateStr = matchDate.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      var timeStr = matchDate.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      var dateStr = formatLongDate(matchDate);
+      var timeStr = formatTime(matchDate);
 
-      //  objet match  //
+      /*  objet match  */
       currentMatch = {
         team1: m.home_team_name,
         badge1: makeAbbr(m.home_team_name),
@@ -65,7 +63,7 @@ function loadMatchFromApi(matchId) {
 
       renderMatchInfo(currentMatch);
 
-      // Bloquer si match pas dispo  //
+      /* si match pas dispo = bloqué  */
       if (m.status === 'finished') {
         blockPrediction('Ce match est terminé. Vous ne pouvez plus pronostiquer.');
       } else if (m.status === 'live') {
@@ -78,7 +76,7 @@ function loadMatchFromApi(matchId) {
     });
 }
 
-//  Informations du match dans la page  //
+/*  info match (équipe logo etc)  */
 function renderMatchInfo(m) {
   var t1Name = document.getElementById('team1Name');
   var t2Name = document.getElementById('team2Name');
@@ -95,7 +93,7 @@ function renderMatchInfo(m) {
   if (t1Name) t1Name.textContent = m.team1;
   if (t2Name) t2Name.textContent = m.team2;
 
-  // Afficher logo / fallback //
+  /* logo */
   if (logo1) {
     if (m.logo1) {
       logo1.innerHTML = '<img src="' + m.logo1 + '" alt="' + m.team1 + '" class="prono-team-logo" onerror="this.parentNode.innerHTML=\'<span>' + m.badge1 + '</span>\'">';
@@ -118,7 +116,7 @@ function renderMatchInfo(m) {
   document.title = 'BetZone · ' + m.team1 + ' vs ' + m.team2;
 }
 
-//  Bloquer le pronostic  //
+/*  prono bloquer */
 function blockPrediction(message) {
   document.querySelectorAll('.choice-card').forEach(function (c) {
     c.style.opacity = '0.5';
@@ -133,7 +131,7 @@ function blockPrediction(message) {
   if (note) note.textContent = message;
 }
 
-//  pronostic / Mise / gain / valider //
+/*  pronostic / Mise / gain / valider */
 function selectChoice(el) {
   document.querySelectorAll('.choice-card').forEach(function (c) { c.classList.remove('selected'); });
   el.classList.add('selected');
@@ -188,23 +186,17 @@ function checkValid() {
   }
 }
 
-// Envoyer le prono à l'API  //
+/* envoi prono a l'API */
 
 function submitPronostic() {
   if (!selectedChoice || !selectedStake) return;
 
   var token = getToken();
 
-  // pas de token JWT → rediriger vers la connexion  //
+  /* pas token JWT = page connec */
   if (!token) {
     alert('Vous devez être connecté pour pronostiquer.');
     window.location.href = 'login.html';
-    return;
-  }
-
-  // Mode statique (pas d'ID BDD) : juste afficher la confirmation visuelle  //
-  if (!currentMatchId) {
-    showConfirmOverlay();
     return;
   }
 
@@ -214,7 +206,7 @@ function submitPronostic() {
     validateBtn.textContent = 'Envoi en cours...';
   }
 
-  // POST /api/predictions  //
+  /* POST /api/predictions  */
   fetch(API_URL + '/predictions', {
     method: 'POST',
     headers: {
@@ -230,7 +222,7 @@ function submitPronostic() {
     .then(function (res) { return res.json(); })
     .then(function (data) {
       if (data.success) {
-        // Mettre à jour les points en localStorage  //
+        /* mettre a jours points local storage  */
         var user = getUser();
         if (user && data.remainingPoints !== undefined) {
           user.points = data.remainingPoints;
@@ -256,7 +248,7 @@ function submitPronostic() {
     });
 }
 
-// Afficher l'overlay de confirmation  //
+/* overlay de confirmation */
 function showConfirmOverlay() {
   var labelMap = {
     home_win: currentMatch ? 'Victoire ' + currentMatch.team1 : 'Victoire équipe 1',
@@ -277,12 +269,4 @@ function closeConfirm() {
   var overlay = document.getElementById('confirmOverlay');
   if (overlay) overlay.classList.remove('show');
   window.location.href = 'matches.html';
-}
-
-// 3 lettres d'un nom d'équipe  //
-function makeAbbr(name) {
-  if (!name) return '???';
-  var words = name.split(' ');
-  if (words.length === 1) return name.substring(0, 3).toUpperCase();
-  return words.map(function (w) { return w[0]; }).join('').substring(0, 3).toUpperCase();
 }

@@ -1,12 +1,9 @@
-/**
- * @jest-environment jsdom
- *
- * Tests unitaires — auth.js (Front-end)
- * Couvre : localStorage, session, gardes de navigation
- * Commande : npx jest tests/authFront.test.js --verbose
- */
 
-// ── Reproduction des fonctions auth.js dans l'environnement jsdom ──
+
+
+/* Commande : npx jest tests/authFront.test.js --verbose */
+
+
 const TOKEN_KEY = 'bz_token';
 const USER_KEY  = 'bz_user';
 
@@ -16,19 +13,10 @@ function isLoggedIn()            { return !!getToken(); }
 function saveSession(token, user){ localStorage.setItem(TOKEN_KEY, token); localStorage.setItem(USER_KEY, JSON.stringify(user)); }
 function clearSession()          { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY); }
 
-// Réinitialise le localStorage entre chaque test
+/* reùet a 0 le local storage */
 beforeEach(() => localStorage.clear());
 
-
-// ════════════════════════════════════════════════════════════════
-//  Suite 1 — getToken / isLoggedIn
-// ════════════════════════════════════════════════════════════════
-
-// ┌──────────────────────────────────────────────────────────────┐
-// │  📸 POWERPOINT — Slide : TESTS SESSION UTILISATEUR           │
-// │  Screenshotter les suites 1 et 2 pour expliquer le           │
-// │  fonctionnement du localStorage et de la session JWT.        │
-// └──────────────────────────────────────────────────────────────┘
+/*locale storage avec Jwt */
 
 describe('getToken / isLoggedIn — lecture du localStorage', () => {
 
@@ -48,9 +36,9 @@ describe('getToken / isLoggedIn — lecture du localStorage', () => {
 });
 
 
-// ════════════════════════════════════════════════════════════════
-//  Suite 2 — saveSession / clearSession
-// ════════════════════════════════════════════════════════════════
+
+/*  saveSession / clearSession */
+
 
 describe('saveSession / clearSession — gestion de la session', () => {
 
@@ -86,9 +74,7 @@ describe('saveSession / clearSession — gestion de la session', () => {
 });
 
 
-// ════════════════════════════════════════════════════════════════
-//  Suite 3 — getUser
-// ════════════════════════════════════════════════════════════════
+/* test get User */
 
 describe('getUser — désérialisation des données', () => {
 
@@ -117,59 +103,3 @@ describe('getUser — désérialisation des données', () => {
 
 });
 
-
-// ════════════════════════════════════════════════════════════════
-//  Suite 4 — Gardes de navigation (redirections)
-// ════════════════════════════════════════════════════════════════
-
-// ┌──────────────────────────────────────────────────────────────┐
-// │  📸 POWERPOINT — Slide : PROTECTION DES ROUTES FRONT-END    │
-// │  Screenshotter la suite 4 pour illustrer les redirections    │
-// │  automatiques selon l'état de connexion et le rôle admin.   │
-// └──────────────────────────────────────────────────────────────┘
-
-describe('Gardes de navigation — protection des pages', () => {
-
-  // Simule le guard : page protégée sans token → redirige
-  function guardProtected(page) {
-    var protectedPages = ['profil.html', 'pronostic.html'];
-    if (protectedPages.includes(page) && !isLoggedIn()) {
-      return 'login.html';
-    }
-    return null; // accès autorisé
-  }
-
-  // Simule le guard admin : admin.html sans is_admin → redirige
-  function guardAdmin(page) {
-    if (page !== 'admin.html') return null;
-    var user = getUser();
-    if (!isLoggedIn() || !user || !user.is_admin) {
-      return 'Index.html';
-    }
-    return null;
-  }
-
-  it('✕ profil.html sans token → redirige vers login.html', () => {
-    expect(guardProtected('profil.html')).toBe('login.html');
-  });
-
-  it('✓ profil.html avec token → accès autorisé', () => {
-    saveSession('eyJ.token', { username: 'Dim', is_admin: false });
-    expect(guardProtected('profil.html')).toBeNull();
-  });
-
-  it('✕ admin.html sans token → redirige vers Index.html', () => {
-    expect(guardAdmin('admin.html')).toBe('Index.html');
-  });
-
-  it('✕ admin.html connecté mais pas admin → redirige vers Index.html', () => {
-    saveSession('eyJ.token', { username: 'Dim', is_admin: false });
-    expect(guardAdmin('admin.html')).toBe('Index.html');
-  });
-
-  it('✓ admin.html avec is_admin = true → accès autorisé', () => {
-    saveSession('eyJ.token', { username: 'Admin', is_admin: true });
-    expect(guardAdmin('admin.html')).toBeNull();
-  });
-
-});

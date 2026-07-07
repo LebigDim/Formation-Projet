@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-/* Styles globaux */
+/* styles */
 *{
     margin:0;
     padding:0;
@@ -14,29 +14,29 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Champs de saisie sélectionnables */
+/* champ selectionnable */
 input, textarea, [contenteditable] {
     user-select:text;
     -webkit-user-select:text;
 }
 
-/* Police des boutons */
+/* police btn */
 button{
     font-family:inherit;
 }
 
-/* Scrollbar personnalisée */
+/* scrollbar perso */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #f1f1f1; }
 ::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #ff6b2b; }
 
-/* Fond de page */
+/* fond page */
 body{
     background:#f5f5f5;
 }
 
-/* En-tête fixé en haut */
+/* en-tête */
 header{
     height:75px;
     background:white;
@@ -50,7 +50,7 @@ header{
     z-index:100;
 }
 
-/* Logo */
+/* logo */
 .logo{
     display:flex;
     align-items:center;
@@ -68,7 +68,7 @@ header{
     box-shadow:0 0 12px rgba(255,107,43,0.25);
 }
 
-/* Liens de navigation */
+/* nav */
 nav{
     display:flex;
     gap:40px;
@@ -102,7 +102,7 @@ nav a.active::after {
     border-radius:2px;
 }
 
-/* Boutons connexion / inscription */
+/* btn co / inscri */
 .auth{
     display:flex;
     gap:10px;
@@ -126,7 +126,7 @@ nav a.active::after {
     color:#ff6b2b;
 }
 
-/* Section hero */
+/* section hero */
 .hero{
     height:520px;
 
@@ -182,12 +182,6 @@ nav a.active::after {
     align-items:center;
     gap:6px;
     box-shadow:0 4px 18px rgba(0,0,0,0.18);
-    transition:transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.btn-white:hover {
-    transform:translateY(-2px);
-    box-shadow:0 8px 28px rgba(0,0,0,0.24);
 }
 
 .btn-orange{
@@ -200,13 +194,11 @@ nav a.active::after {
     font-size:15px;
     cursor:pointer;
     box-shadow:0 4px 20px rgba(255,107,43,0.45);
-    transition:all 0.2s ease;
+    transition:background 0.2s ease;
 }
 
 .btn-orange:hover {
     background:linear-gradient(135deg, #e05318, #ff6b2b);
-    transform:translateY(-2px);
-    box-shadow:0 8px 30px rgba(255,107,43,0.55);
 }
 
 .hero p{
@@ -229,10 +221,9 @@ nav a.active::after {
     font-size:13px;
     font-weight:600;
     letter-spacing:0.4px;
-    animation:fadeInUp 0.6s 0.3s ease both;
 }
 
-/* Cartes de fonctionnalités */
+/* carte fonctio */
 .features {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -248,16 +239,6 @@ nav a.active::after {
     border-radius: 20px;
     border: 1px solid #ffdcd0;
     box-shadow: 0 8px 24px rgba(255, 107, 43, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    animation: fadeInUp 0.5s ease both;
-}
-.features .feature-card:nth-child(1) { animation-delay: 0.05s; }
-.features .feature-card:nth-child(2) { animation-delay: 0.12s; }
-.features .feature-card:nth-child(3) { animation-delay: 0.19s; }
-
-.feature-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 40px rgba(255, 107, 43, 0.12);
 }
 
 .feature-icon {
@@ -269,11 +250,6 @@ nav a.active::after {
     justify-content: center;
     align-items: center;
     margin-bottom: 20px;
-    transition: transform 0.3s ease;
-}
-
-.feature-card:hover .feature-icon {
-    transform: scale(1.1) rotate(-3deg);
 }
 
 .feat-icon-svg {
@@ -295,7 +271,7 @@ nav a.active::after {
     line-height: 1.5;
 }
 
-/* Section matchs accueil */
+/* match accueil */
 .matches-section {
     padding: 40px;
     max-width: 1200px;
@@ -330,29 +306,23 @@ nav a.active::after {
     color: #ff6b2b;
 }
 
-/* Grille des matchs */
+/* grille match */
 .matches {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
 }
 
-/* Carte de match */
+/* carte match */
 .match-card {
     background: white;
     border-radius: 18px;
     padding: 25px 20px;
     border: 1px solid #ffdcd0;
     box-shadow: 0 12px 24px rgba(255, 107, 43, 0.06);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-}
-
-.match-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(255, 107, 43, 0.12);
 }
 
 .card-header {
@@ -433,7 +403,7 @@ nav a.active::after {
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: background 0.25s ease;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -443,8 +413,6 @@ nav a.active::after {
 
 .predict-btn:hover:not([disabled]) {
     background: linear-gradient(135deg, #e05318, #ff6b2b);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(255, 107, 43, 0.38);
 }
 
 .predict-btn[disabled] {
@@ -453,7 +421,7 @@ nav a.active::after {
     cursor: not-allowed;
 }
 
-/* En-tête utilisateur partagé */
+/* en tête partagé */
 .auth-user {
   display: flex;
   align-items: center;
@@ -473,7 +441,7 @@ nav a.active::after {
   box-shadow: 0 2px 8px rgba(255,107,43,0.08);
 }
 
-/* Menu déroulant avatar */
+/* menu burger */
 .avatar-wrapper {
   position: relative;
   display: inline-block;
@@ -492,11 +460,10 @@ nav a.active::after {
   border: 1px solid #ddd;
   cursor: pointer;
   user-select: none;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .avatar-circle:hover {
-  transform: scale(1.05);
   border-color: #ff6b2b;
 }
 
@@ -512,18 +479,6 @@ nav a.active::after {
   overflow: hidden;
   z-index: 1000;
   border: 1px solid #ffdcd0;
-  animation: fadeInDropdown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes fadeInDropdown {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .avatar-dropdown.show {
@@ -547,7 +502,7 @@ nav a.active::after {
   color: #ff6b2b !important;
 }
 
-/* Icônes utilitaires */
+/* icon utilitaire */
 .nav-icon {
   width: 16px;
   height: 16px;
@@ -621,13 +576,6 @@ nav a.active .nav-icon {
   vertical-align: middle;
 }
 
-.podium-crown-img {
-  width: 28px;
-  height: 28px;
-  display: block;
-  margin: 0 auto;
-}
-
 .shop-img-icon {
   width: 40px;
   height: 40px;
@@ -650,46 +598,29 @@ nav a.active .nav-icon {
   filter: invert(55%) sepia(60%) saturate(400%) hue-rotate(90deg) brightness(1);
 }
 
-/* Animation d'entrée */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Cartes de matchs */
-.matches .match-card { animation: fadeInUp 0.45s ease both; }
-.matches .match-card:nth-child(1) { animation-delay: 0.05s; }
-.matches .match-card:nth-child(2) { animation-delay: 0.12s; }
-.matches .match-card:nth-child(3) { animation-delay: 0.19s; }
-
-/* Contenu hero */
+/* contenu hero */
 .hero-content {
   max-width: 520px;
-  animation: fadeInUp 0.55s 0.1s ease both;
 }
 
-/* Lien de section */
+/* lien section */
 .section-title a {
   transition: color 0.2s, opacity 0.2s;
 }
 .section-title a:hover { color: #ff6b2b; }
 
-/* Boutons auth */
+/* boutons auth */
 .btn.dark:hover {
   background: #444;
-  transform: translateY(-1px);
-  transition: all 0.2s ease;
 }
 .btn.light:hover {
   background: #ff6b2b;
   color: white;
   border-color: #ff6b2b;
-  transform: translateY(-1px);
-  transition: all 0.2s ease;
 }
-.btn { transition: all 0.2s ease; }
+.btn { transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
 
-/* Bannière des pages */
+/* bannière pages */
 .page-banner {
   height: 160px;
   background:
@@ -700,10 +631,9 @@ nav a.active .nav-icon {
   justify-content: space-between;
   padding: 0 60px;
   color: white;
-  animation: fadeInUp 0.45s ease both;
 }
 
-/* Image spécifique par page */
+/* image par page */
 .banner-matches {
   background:
     linear-gradient(155deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.42) 55%, rgba(180,55,0,0.28) 100%),
@@ -777,7 +707,7 @@ nav a.active .nav-icon {
   background: rgba(255, 255, 255, 0.22);
 }
 
-/* Bande CTA (page d'accueil) */
+/* CTA (page d'acc */
 .cta-band {
   background:
     linear-gradient(160deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.50) 55%, rgba(180,60,0,0.38) 100%),
@@ -842,17 +772,15 @@ nav a.active .nav-icon {
   font-weight: 800;
   font-size: 15px;
   box-shadow: 0 8px 28px rgba(255,107,43,0.50);
-  transition: all 0.25s ease;
+  transition: background 0.25s ease;
   letter-spacing: 0.2px;
 }
 
 .cta-btn:hover {
   background: linear-gradient(135deg, #e05318, #ff6b2b);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 38px rgba(255,107,43,0.60);
 }
 
-/* Responsive mobile */
+/* responsive mobile */
 @media (max-width: 768px) {
   header {
     padding: 0 24px;

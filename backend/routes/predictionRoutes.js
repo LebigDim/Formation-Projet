@@ -1,14 +1,14 @@
 const express = require('express');
 const router = express.Router();
-const predictionController = require('../controllers/predictionController');
-const authMiddleware = require('../middlewares/authMiddleware');
+const predictionController = require('../controllers/predictioncontroller');
+const authMiddleware = require('../middlewares/authmiddleware');
 
-// Placer un pronostic sur un match
-// POST /api/predictions
+/* prono sur un match 
+POST /api/predictions */
 router.post('/', authMiddleware, predictionController.placePrediction);
 
-// Récupérer l'historique des pronostics de l'utilisateur connecté
-// GET /api/predictions/me
+/* pronostic user
+GET /api/predictions/me */
 router.get('/me', authMiddleware, predictionController.getUserPredictions);
 
 module.exports = router;

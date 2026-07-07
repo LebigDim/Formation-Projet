@@ -1,9 +1,9 @@
 const express = require('express');
 const router = express.Router();
-const rankingController = require('../controllers/rankingController');
+const rankingController = require('../controllers/rankingcontroller');
 
-// Récupérer le classement général des utilisateurs
-// GET /api/rankings
+/* Classment des users 
+ GET /api/rankings */
 router.get('/', rankingController.getRankings);
 
 module.exports = router;

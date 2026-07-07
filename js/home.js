@@ -1,4 +1,4 @@
-// API Match //
+/* API match */
 var API_URL = 'http://localhost:3000/api';
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (btnWatch) btnWatch.onclick = function () { window.location.href = 'matches.html'; };
 });
 
-// header dynamique //
+/* header dynamique */
 function adjustHeaderHome() {
   var token = localStorage.getItem('bz_token');
   var user = localStorage.getItem('bz_user') ? JSON.parse(localStorage.getItem('bz_user')) : null;
@@ -20,7 +20,7 @@ function adjustHeaderHome() {
   if (!authDiv) return;
 
   if (token && user) {
-    var avatar = ((user.username || 'JO')[0] + ((user.username || 'JO')[1] || '')).toUpperCase();
+    var avatar = getInitials(user.username);
     authDiv.outerHTML =
       '<div class="auth-user" style="display:flex;align-items:center;gap:12px;">' +
       '<div class="points-badge" style="background:#fff2ea;color:#ff6b2b;padding:8px 16px;border-radius:20px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;">' +
@@ -32,7 +32,7 @@ function adjustHeaderHome() {
   }
 }
 
-// charger 3 match Live -> Bientot -> fini //
+/* charger 3 match live -> bientot -> fini */
 function loadHomeMatches() {
   var grid = document.querySelector('.matches');
   if (!grid) return;
@@ -54,11 +54,10 @@ function loadHomeMatches() {
     .catch(function () {
     });
 }
-// Cartes dyna //
+/* cartes dyna */
 function buildHomeCard(m) {
   var date = new Date(m.match_date);
-  var timeStr = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' · ' +
-    date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  var timeStr = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' · ' + formatTime(date);
 
   var statusLabel = m.status === 'live' ? 'En cours' : m.status === 'finished' ? 'Terminé' : 'À venir';
   var statusStyle = m.status === 'live'
@@ -69,11 +68,11 @@ function buildHomeCard(m) {
 
   var homeImg = m.home_team_logo
     ? '<img src="' + m.home_team_logo + '" alt="' + m.home_team_name + '" style="width:54px;height:54px;object-fit:contain;" onerror="this.style.display=\'none\'">'
-    : '<div style="width:54px;height:54px;border-radius:50%;background:#1c2434;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">' + abbr(m.home_team_name) + '</div>';
+    : '<div style="width:54px;height:54px;border-radius:50%;background:#1c2434;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">' + makeAbbr(m.home_team_name) + '</div>';
 
   var awayImg = m.away_team_logo
     ? '<img src="' + m.away_team_logo + '" alt="' + m.away_team_name + '" style="width:54px;height:54px;object-fit:contain;" onerror="this.style.display=\'none\'">'
-    : '<div style="width:54px;height:54px;border-radius:50%;background:#1c2434;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">' + abbr(m.away_team_name) + '</div>';
+    : '<div style="width:54px;height:54px;border-radius:50%;background:#1c2434;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">' + makeAbbr(m.away_team_name) + '</div>';
 
   var center = m.status === 'upcoming'
     ? '<strong style="color:#bbb;font-size:14px;font-weight:600;flex:0;padding:0 10px;">VS</strong>'
@@ -98,11 +97,4 @@ function buildHomeCard(m) {
     btn +
     '</div>'
   );
-}
-
-function abbr(name) {
-  if (!name) return '?';
-  var w = name.split(' ');
-  return w.length === 1 ? name.substring(0, 3).toUpperCase()
-    : w.filter(function (x) { return x.length > 1; }).map(function (x) { return x[0]; }).join('').substring(0, 3).toUpperCase();
 }

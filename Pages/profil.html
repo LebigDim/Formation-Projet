@@ -9,6 +9,7 @@
     content="Consultez votre profil, vos statistiques de pronostics, votre historique et votre progression sur BetZone." />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/profil.css" />
+  <script src="../js/utils.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/profil.js"></script>
 </head>
@@ -21,7 +22,7 @@
       <span>BetZone</span>
     </div>
     <nav>
-      <a href="Index.html"><img src="../images/icons/home.svg" class="nav-icon" alt=""> Home</a>
+      <a href="index.html"><img src="../images/icons/home.svg" class="nav-icon" alt=""> Home</a>
       <a href="matches.html"><img src="../images/icons/trophy.svg" class="nav-icon" alt=""> Matchs</a>
       <a href="classement.html"><img src="../images/icons/chart.svg" class="nav-icon" alt=""> Classement</a>
       <a href="profil.html" class="active"><img src="../images/icons/user.svg" class="nav-icon" alt=""> Profil</a>
@@ -57,8 +58,6 @@
         <!-- avatar  -->
         <div class="profile-avatar-wrap">
           <div class="profile-avatar">DV</div>
-          <div class="avatar-ring"></div>
-          <span class="online-dot"></span>
         </div>
 
         <h2 class="profile-name">David V.</h2>
@@ -71,21 +70,6 @@
         <div class="profile-pts-big">
           <span class="pts-num">340</span>
           <span class="pts-label">points</span>
-        </div>
-
-        <div class="profile-divider"></div>
-
-        <!-- stats -->
-        <div class="mini-stats">
-          <div class="mini-stat">
-            <span class="mini-val">68%</span>
-            <span class="mini-key">Réussite</span>
-          </div>
-          <div class="mini-stat-sep"></div>
-          <div class="mini-stat">
-            <span class="mini-val">28</span>
-            <span class="mini-key">Prono joués</span>
-          </div>
         </div>
       </div>
 
@@ -163,174 +147,15 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="match-rank"><img src="../images/icons/trophy.svg" class="icon-xs"
-                      alt=""></span><strong>PSG vs OM</strong></td>
-                <td>PSG gagne 2-1</td>
-                <td><span class="result-badge correct">✓ Correct</span></td>
-                <td class="pts-col plus">+30</td>
-              </tr>
-              <tr>
-                <td><span class="match-rank"><img src="../images/icons/trophy.svg" class="icon-xs"
-                      alt=""></span><strong>Lyon vs Monaco</strong></td>
-                <td>Match nul</td>
-                <td><span class="result-badge incorrect">✗ Incorrect</span></td>
-                <td class="pts-col zero">+0</td>
-              </tr>
-              <tr>
-                <td><span class="match-rank"><img src="../images/icons/trophy.svg" class="icon-xs"
-                      alt=""></span><strong>Real vs Barça</strong></td>
-                <td>Real gagne 3-2</td>
-                <td><span class="result-badge correct">✓ Correct</span></td>
-                <td class="pts-col plus">+50</td>
-              </tr>
-              <tr>
-                <td><span class="match-rank"><img src="../images/icons/trophy.svg" class="icon-xs"
-                      alt=""></span><strong>Man City vs Liverpool</strong></td>
-                <td>City gagne 1-0</td>
-                <td><span class="result-badge correct">✓ Correct</span></td>
-                <td class="pts-col plus">+25</td>
-              </tr>
-              <tr>
-                <td><span class="match-rank"><img src="../images/icons/trophy.svg" class="icon-xs"
-                      alt=""></span><strong>Bayern vs Dortmund</strong></td>
-                <td>Bayern gagne 2-0</td>
-                <td><span class="result-badge incorrect">✗ Incorrect</span></td>
-                <td class="pts-col zero">+0</td>
+                <td colspan="4" style="text-align:center;color:#aaa;padding:20px;">Chargement...</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- graph chart hebdo-->
-      <div class="chart-card">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title"><img src="../images/icons/chart.svg" class="heading-icon" alt=""> Performances
-              hebdomadaires</h3>
-            <p class="chart-sub">Points gagnés par semaine · 8 dernières semaines</p>
-          </div>
-          <div class="chart-legend">
-            <span class="legend-dot orange-dot"></span>
-            <span>Points gagnés</span>
-          </div>
-        </div>
-
-        <div class="chart-wrap">
-          <canvas id="perfChart" width="680" height="200"></canvas>
-        </div>
-      </div>
-
     </section>
   </main>
-
-  <!-- script du graph chart  -->
-  <script>
-    const canvas = document.getElementById('perfChart');
-    const ctx = canvas.getContext('2d');
-
-    const data = [45, 70, 30, 85, 60, 95, 50, 80];
-    const labels = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'];
-
-    const W = canvas.width;
-    const H = canvas.height;
-    const PAD_L = 36, PAD_R = 16, PAD_T = 16, PAD_B = 36;
-
-    const chartW = W - PAD_L - PAD_R;
-    const chartH = H - PAD_T - PAD_B;
-    const maxVal = 100;
-    const barW = (chartW / data.length) * 0.55;
-    const gap = chartW / data.length;
-
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-
-      ctx.strokeStyle = '#f0ede8';
-      ctx.lineWidth = 1;
-      [0, 25, 50, 75, 100].forEach(v => {
-        const y = PAD_T + chartH - (v / maxVal) * chartH;
-        ctx.beginPath();
-        ctx.moveTo(PAD_L, y);
-        ctx.lineTo(W - PAD_R, y);
-        ctx.stroke();
-        ctx.fillStyle = '#bbb';
-        ctx.font = '10px Arial';
-        ctx.fillText(v, 2, y + 3);
-      });
-
-      data.forEach((val, i) => {
-        const x = PAD_L + i * gap + (gap - barW) / 2;
-        const barH = (val / maxVal) * chartH;
-        const y = PAD_T + chartH - barH;
-
-        ctx.shadowColor = 'rgba(255,107,43,0.22)';
-        ctx.shadowBlur = 10;
-
-        const grad = ctx.createLinearGradient(x, y, x, y + barH);
-        grad.addColorStop(0, '#ff6b2b');
-        grad.addColorStop(1, '#ffb899');
-        ctx.fillStyle = grad;
-
-        const r = 6;
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.lineTo(x + barW - r, y);
-        ctx.quadraticCurveTo(x + barW, y, x + barW, y + r);
-        ctx.lineTo(x + barW, y + barH);
-        ctx.lineTo(x, y + barH);
-        ctx.lineTo(x, y + r);
-        ctx.quadraticCurveTo(x, y, x + r, y);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.shadowBlur = 0;
-
-        ctx.fillStyle = '#ff6b2b';
-        ctx.font = 'bold 11px Arial';
-        ctx.textAlign = 'center';
-        ctx.fillText(val + 'pts', x + barW / 2, y - 5);
-
-        ctx.fillStyle = '#aaa';
-        ctx.font = '11px Arial';
-        ctx.fillText(labels[i], x + barW / 2, H - 6);
-      });
-
-      ctx.textAlign = 'left';
-    }
-
-    draw();
-
-    let hovered = -1;
-    canvas.addEventListener('mousemove', e => {
-      const rect = canvas.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
-      hovered = Math.floor((mx - PAD_L) / gap);
-      drawHover();
-    });
-    canvas.addEventListener('mouseleave', () => { hovered = -1; draw(); });
-
-    function drawHover() {
-      draw();
-      if (hovered < 0 || hovered >= data.length) return;
-      const i = hovered;
-      const x = PAD_L + i * gap + (gap - barW) / 2;
-      const barH = (data[i] / maxVal) * chartH;
-      const y = PAD_T + chartH - barH;
-
-      ctx.fillStyle = 'rgba(255,107,43,0.12)';
-      ctx.fillRect(x - 4, y - 4, barW + 8, barH + 4);
-
-      const tipX = Math.min(x, W - 90);
-      const tipY = Math.max(y - 40, 4);
-      ctx.fillStyle = '#ff6b2b';
-      ctx.beginPath();
-      ctx.roundRect(tipX - 6, tipY, 80, 26, 6);
-      ctx.fill();
-      ctx.fillStyle = 'white';
-      ctx.font = 'bold 12px Arial';
-      ctx.fillText(`${labels[i]}: ${data[i]} pts`, tipX, tipY + 17);
-    }
-  </script>
 
 </body>
 

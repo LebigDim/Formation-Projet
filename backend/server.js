@@ -2,56 +2,42 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
-// Initialisation de l'application Express
+/* expres */
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Configuration des Middlewares
-// CORS est configuré pour accepter les requêtes de vos pages front-end locales (fichiers HTML)
+/* cors accepte les requetes page html locale */
 app.use(cors({
-  origin: '*', // Permet toutes les connexions (pratique pour tester localement avec des fichiers open via navigateur)
+  origin: '*',  /* permet les co (test local) */
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
-// Analyse les requêtes entrantes avec du contenu JSON (remplace body-parser)
+/* lis le body et parse */
 app.use(express.json());
 
-// Importation des routes API
-const authRoutes = require('./routes/authRoutes');
-const matchRoutes = require('./routes/matchRoutes');
-const predictionRoutes = require('./routes/predictionRoutes');
-const rankingRoutes = require('./routes/rankingRoutes');
-const adminRoutes = require('./routes/adminRoutes');
+/* Routes API */
+const authRoutes = require('./routes/authroutes');
+const matchRoutes = require('./routes/matchroutes');
+const predictionRoutes = require('./routes/predictionroutes');
+const rankingRoutes = require('./routes/rankingroutes');
 
-// Branchement des routes de l'API REST
+/* branchement API rest */
 app.use('/api/auth', authRoutes);
 app.use('/api/matches', matchRoutes);
 app.use('/api/predictions', predictionRoutes);
 app.use('/api/rankings', rankingRoutes);
-app.use('/api/admin', adminRoutes);
 
-// Route de base pour s'assurer que le serveur fonctionne
+/* route base pour voir si server on */
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
     message: "Serveur API BetZone opérationnel !",
-    version: "1.0.0",
-    simulationMode: process.env.API_FOOTBALL_SIMULATE === 'true' || !process.env.API_FOOTBALL_KEY
+    version: "1.0.0"
   });
 });
 
-// Gestionnaire d'erreurs global (fallback)
-app.use((err, req, res, next) => {
-  console.error('[Erreur Serveur Global]', err);
-  res.status(500).json({
-    success: false,
-    message: "Une erreur interne est survenue sur le serveur.",
-    error: process.env.NODE_ENV === 'development' ? err.message : {}
-  });
-});
-
-const footballApiService = require('./services/footballApiService');
+const footballApiService = require('./services/footballapiservice');
 const db = require('./config/db');
 
 const SYNC_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes
@@ -66,60 +52,58 @@ async function autoSync() {
   }
 }
 
-// ┌──────────────────────────────────────────────────────────────────┐
-// │  📸  POWERPOINT — Slide : AUTOMATISATION EN TEMPS RÉEL          │
-// │  Scheduler toutes les 60s : upcoming → live → finished + points │
-// └──────────────────────────────────────────────────────────────────┘
-
-// Met à jour les statuts en temps réel et calcule les points dès qu'un match se termine
+/* mettre a jours points etc statut */
 async function autoUpdateMatchStatus() {
   try {
     const now = new Date();
 
-    // upcoming → live quand l'heure du match est atteinte
+    // a venir -> live quand c l'heure
     const [startedMatches] = await db.query(
       `UPDATE matches SET status = 'live' WHERE status = 'upcoming' AND match_date <= ?`,
       [now]
     );
 
-    // live → finished après 95 minutes (durée standard d'un match)
+    /* live -> fini apres 95 mn */
     const cutoff = new Date(now.getTime() - 95 * 60 * 1000);
-    const [finishedMatches] = await db.query(
-      `UPDATE matches SET
-        status = 'finished',
-        result = CASE
-          WHEN home_score IS NOT NULL AND home_score > away_score THEN 'home_win'
-          WHEN home_score IS NOT NULL AND home_score < away_score THEN 'away_win'
-          WHEN home_score IS NOT NULL THEN 'draw'
-          ELSE NULL
-        END
-       WHERE status = 'live' AND match_date <= ?`,
+    const [matchesToFinish] = await db.query(
+      `SELECT id, home_score, away_score FROM matches WHERE status = 'live' AND match_date <= ?`,
       [cutoff]
     );
 
-    // Si des matchs viennent de se terminer, calculer les points des parieurs
-    if (finishedMatches.affectedRows > 0) {
-      await db.query(`
-        UPDATE users u
-        JOIN predictions p ON u.id = p.user_id
+    for (const match of matchesToFinish) {
+      let result = null;
+      if (match.home_score !== null && match.away_score !== null) {
+        if (match.home_score > match.away_score) result = 'home_win';
+        else if (match.home_score < match.away_score) result = 'away_win';
+        else result = 'draw';
+      }
+
+      await db.query(
+        `UPDATE matches SET status = 'finished', result = ? WHERE id = ?`,
+        [result, match.id]
+      );
+    }
+
+    /* si match fini = calc pts */
+    if (matchesToFinish.length > 0) {
+      const [pendingPredictions] = await db.query(`
+        SELECT p.id, p.user_id, p.stake, p.prediction, m.result
+        FROM predictions p
         JOIN matches m ON p.match_id = m.id
-        SET u.points = u.points + (p.stake * 2),
-            p.points_won = p.stake * 2,
-            p.status = 'win'
-        WHERE m.status = 'finished'
-          AND p.status = 'pending'
-          AND p.prediction = m.result
-          AND m.result IS NOT NULL
+        WHERE m.status = 'finished' AND p.status = 'pending'
       `);
-      await db.query(`
-        UPDATE predictions p
-        JOIN matches m ON p.match_id = m.id
-        SET p.points_won = 0, p.status = 'loss'
-        WHERE m.status = 'finished'
-          AND p.status = 'pending'
-          AND (p.prediction != m.result OR m.result IS NULL)
-      `);
-      console.log(`[StatusScheduler] ${finishedMatches.affectedRows} match(s) terminé(s) — points calculés`);
+
+      for (const pred of pendingPredictions) {
+        if (pred.result !== null && pred.prediction === pred.result) {
+          const pointsWon = pred.stake * 2;
+          await db.query('UPDATE users SET points = points + ? WHERE id = ?', [pointsWon, pred.user_id]);
+          await db.query('UPDATE predictions SET points_won = ?, status = "win" WHERE id = ?', [pointsWon, pred.id]);
+        } else {
+          await db.query('UPDATE predictions SET points_won = 0, status = "loss" WHERE id = ?', [pred.id]);
+        }
+      }
+
+      console.log(`[StatusScheduler] ${matchesToFinish.length} match(s) terminé(s) — points calculés`);
     }
     if (startedMatches.affectedRows > 0) {
       console.log(`[StatusScheduler] ${startedMatches.affectedRows} match(s) passé(s) en direct`);
@@ -129,21 +113,21 @@ async function autoUpdateMatchStatus() {
   }
 }
 
-// Lancement du serveur d'écoute
+/* message good */
 app.listen(PORT, async () => {
   console.log('====================================================');
   console.log(`[BetZone Server] Démarré avec succès !`);
   console.log(`[BetZone Server] API disponible sur : http://localhost:${PORT}`);
   console.log('====================================================');
 
-  // Sync initiale au démarrage
+  /* sync au start */
   await autoSync();
 
-  // Sync automatique toutes les 30 minutes
+  /* refresh 30 min */
   setInterval(autoSync, SYNC_INTERVAL_MS);
   console.log('[AutoSync] Mise à jour automatique activée (toutes les 30 min)');
 
-  // Vérification des statuts de matchs toutes les 60 secondes
+  /* verif 60 sec */
   setInterval(autoUpdateMatchStatus, 60 * 1000);
   console.log('[StatusScheduler] Vérification des statuts activée (toutes les 60s)');
 });

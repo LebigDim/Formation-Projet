@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initDailyReward();
 });
 
-//  classement Api Charge par GET//
+/*  classement API charge par GET */
 function loadRankings() {
 
   fetch(API_URL + '/rankings')
@@ -29,7 +29,7 @@ function loadRankings() {
     });
 }
 
-// le podium (1er, 2ème, 3ème) //
+/*  podium  */
 function renderPodium(top3) {
   var cards = document.querySelectorAll('.podium-card');
 
@@ -46,21 +46,27 @@ function renderPodium(top3) {
   });
 }
 
-//  tableau du classement //
+/*  tableau du classement */
 function renderLeaderboard(players, allRankings) {
   var lbRows = document.querySelector('.lb-rows');
   if (!lbRows) return;
 
-  var currentUser = getUser(); //  auth.js //
+  var currentUser = getUser(); /* auth.js */
 
   lbRows.innerHTML = '';
 
-  // Afficher les 3 //
+  /* afficher les 3 */
   allRankings.forEach(function (player) {
     var isMe = currentUser && player.username === currentUser.username;
-    var rateClass = player.stats.successRate >= 70 ? 'good'
-      : player.stats.successRate >= 50 ? 'mid'
-        : 'low';
+
+    var rateClass;
+    if (player.stats.successRate >= 70) {
+      rateClass = 'good';
+    } else if (player.stats.successRate >= 50) {
+      rateClass = 'mid';
+    } else {
+      rateClass = 'low';
+    }
 
     var row = document.createElement('div');
     row.className = 'lb-row' + (isMe ? ' lb-row-me' : '');
@@ -77,7 +83,7 @@ function renderLeaderboard(players, allRankings) {
     lbRows.appendChild(row);
   });
 
-  //  points de l'utilisateur connecté
+  /*  points user connecté */
   if (currentUser) {
     var me = allRankings.find(function (p) { return p.username === currentUser.username; });
     if (me) {
@@ -89,7 +95,15 @@ function renderLeaderboard(players, allRankings) {
   }
 }
 
-// Réc quoti comptes à rebours //
+/* ajoute un 0 devant les nombres < 10 (ex: 5 -> "05") */
+function addZero(num) {
+  if (num < 10) {
+    return '0' + num;
+  }
+  return '' + num;
+}
+
+/* réc quoti comptes à rebours */
 function startCountdown() {
   function tick() {
     var el = document.getElementById('countdown');
@@ -98,16 +112,16 @@ function startCountdown() {
     var end = new Date();
     end.setHours(24, 0, 0, 0);
     var diff = end - now;
-    var h = String(Math.floor(diff / 3600000)).padStart(2, '0');
-    var m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-    var s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    var h = addZero(Math.floor(diff / 3600000));
+    var m = addZero(Math.floor((diff % 3600000) / 60000));
+    var s = addZero(Math.floor((diff % 60000) / 1000));
     el.textContent = h + ':' + m + ':' + s;
   }
   tick();
   setInterval(tick, 1000);
 }
 
-//  boutique //
+/*  boutique */
 function initShop() {
   var SHOP_ITEMS = [
     { name: 'Gants Pro', cost: 500 },
@@ -123,7 +137,7 @@ function initShop() {
     var info = SHOP_ITEMS[i];
     if (!info) return;
 
-    // vérif //
+    /* vérif */
     var owned = JSON.parse(localStorage.getItem('bz_owned') || '[]');
     if (owned.includes(info.name)) {
       btn.textContent = '✓ Obtenu';
@@ -142,7 +156,7 @@ function initShop() {
         return;
       }
 
-      // Déduire / obtenue / a jours //
+      /* enlever / obtenue / a jours */
       user.points = (user.points || 0) - info.cost;
       localStorage.setItem('bz_user', JSON.stringify(user));
 
@@ -166,7 +180,7 @@ function initShop() {
   });
 }
 
-// Récompense quotidienne //
+/* réc quotidie*/
 function initDailyReward() {
   var btn = document.getElementById('claimBtn');
   if (!btn) return;
@@ -175,13 +189,13 @@ function initDailyReward() {
   var lastClaim = localStorage.getItem('bz_daily_claim');
 
   if (lastClaim === today) {
-    btn.innerHTML = '<img src="../images/icons/check-circle.svg" class="btn-icon" alt=""> Déjà récupéré aujourd\'hui';
+    btn.textContent = 'Déjà récupéré aujourd\'hui';
     btn.disabled = true;
     btn.style.background = '#aaa';
     return;
   }
 
-  // Points a jour //
+  /* pts a jour */
   var todayDot = document.querySelector('.day-dot.today span');
   if (todayDot) todayDot.textContent = '+25';
 }
@@ -199,7 +213,7 @@ function claimReward() {
   user.points = (user.points || 0) + 25;
   localStorage.setItem('bz_user', JSON.stringify(user));
 
-  btn.innerHTML = '<img src="../images/icons/check-circle.svg" class="btn-icon" alt=""> Points récupérés !';
+  btn.textContent = 'Points récupérés !';
   btn.disabled = true;
   btn.style.background = '#2ec4b6';
 
@@ -209,7 +223,7 @@ function claimReward() {
   showToast('+25 points récupérés !', 'success');
 }
 
-// Toast notification //
+/* toast notification */
 function showToast(message, type) {
   var existing = document.querySelector('.bz-toast');
   if (existing) existing.remove();

@@ -1,50 +1,43 @@
 const db = require('../config/db');
 
-/**
- * 1. prono
- */
+/* enregistrer un pronostic */
 exports.placePrediction = async (req, res) => {
   const connection = await db.getConnection();
   try {
-    const userId = req.user.id; // Injecté par authMiddleware
+    const userId = req.user.id; /* injecté par authMiddleware */
     const { matchId, prediction, stake } = req.body;
 
-    // Validation 
+    /* valid champ */
     if (!matchId || !prediction || !stake) {
-      return res.status(400).json({ 
-        success: false, 
-        message: "Champs manquants. Veuillez fournir matchId, prediction et stake." 
+      return res.status(400).json({
+        success: false,
+        message: "Champs manquants. Veuillez fournir matchId, prediction et stake."
       });
     }
 
-    //  la mise (5 ou 10 points)
+    /* 5 ou 10 pts */
     const allowedStakes = [5, 10];
     if (!allowedStakes.includes(Number(stake))) {
-      return res.status(400).json({ 
-        success: false, 
-        message: "La mise doit être de 5 ou 10 points uniquement." 
+      return res.status(400).json({
+        success: false,
+        message: "La mise doit être de 5 ou 10 points uniquement."
       });
     }
 
-    // Validation
+    /* valid choix */
     const allowedChoices = ['home_win', 'draw', 'away_win'];
     if (!allowedChoices.includes(prediction)) {
-      return res.status(400).json({ 
-        success: false, 
-        message: "Pronostic invalide. Choix possibles : home_win, draw, away_win." 
+      return res.status(400).json({
+        success: false,
+        message: "Pronostic invalide. Choix possibles : home_win, draw, away_win."
       });
     }
 
-    // ┌──────────────────────────────────────────────────────────────────┐
-    // │  📸  POWERPOINT — Slide : LOGIQUE MÉTIER DES PARIS             │
-    // │  Transaction atomique : vérif solde → déduction → enregistrement│
-    // └──────────────────────────────────────────────────────────────────┘
-
-    // Démarrer une transaction MySQL pour garantir la cohérence
-    // (Déduction des points utilisateur + Insertion du pronostic)
+    /* pari = pts enlever */
+    
     await connection.beginTransaction();
 
-    // 1. Récupérer les informations du match et vérifier s'il est pronosticable
+    /* prends match et verif si prono possible */
     const [matches] = await connection.query(
       'SELECT id, status, match_date FROM matches WHERE id = ?',
       [matchId]
@@ -57,16 +50,16 @@ exports.placePrediction = async (req, res) => {
 
     const match = matches[0];
 
-    // Sécurité: Empêcher de pronostiquer si le match a commencé ou est fini
+    /* empeche le prono si fini ou commence */
     if (match.status !== 'upcoming') {
       await connection.rollback();
-      return res.status(400).json({ 
-        success: false, 
-        message: "Impossible de pronostiquer : le match est déjà en cours ou terminé." 
+      return res.status(400).json({
+        success: false,
+        message: "Impossible de pronostiquer : le match est déjà en cours ou terminé."
       });
     }
 
-    // Vérifier si le match commence dans moins de 5 minutes
+    /* verif le match quand il commence */
     const timeLimit = new Date(match.match_date);
     timeLimit.setMinutes(timeLimit.getMinutes() - 5);
     if (new Date() > timeLimit) {
@@ -77,7 +70,7 @@ exports.placePrediction = async (req, res) => {
       });
     }
 
-    // 2. si prono déjà fait 
+    /* evite doublons */
     const [existing] = await connection.query(
       'SELECT id FROM predictions WHERE user_id = ? AND match_id = ?',
       [userId, matchId]
@@ -85,13 +78,13 @@ exports.placePrediction = async (req, res) => {
 
     if (existing.length > 0) {
       await connection.rollback();
-      return res.status(400).json({ 
-        success: false, 
-        message: "Vous avez déjà enregistré un pronostic pour ce match." 
+      return res.status(400).json({
+        success: false,
+        message: "Vous avez déjà enregistré un pronostic pour ce match."
       });
     }
 
-    // 3. Vérifier le solde de points de l'utilisateur
+    /* solde pour pari */
     const [users] = await connection.query(
       'SELECT points FROM users WHERE id = ?',
       [userId]
@@ -105,25 +98,24 @@ exports.placePrediction = async (req, res) => {
     const userPoints = users[0].points;
     if (userPoints < stake) {
       await connection.rollback();
-      return res.status(400).json({ 
-        success: false, 
-        message: `Points insuffisants. Votre solde : ${userPoints} pts. Mise demandée : ${stake} pts.` 
+      return res.status(400).json({
+        success: false,
+        message: `Points insuffisants. Votre solde : ${userPoints} pts. Mise demandée : ${stake} pts.`
       });
     }
 
-    // 4. Déduire les points de l'utilisateur
+    /* déduit points*/
     await connection.query(
       'UPDATE users SET points = points - ? WHERE id = ?',
       [stake, userId]
     );
 
-    // 5. Enregistrer le pronostic
+    /* enrigstre le prono */
     await connection.query(
       'INSERT INTO predictions (user_id, match_id, prediction, stake, status) VALUES (?, ?, ?, ?, "pending")',
       [userId, matchId, prediction, stake]
     );
 
-    // Valider la transaction
     await connection.commit();
 
     return res.status(201).json({
@@ -135,25 +127,23 @@ exports.placePrediction = async (req, res) => {
   } catch (error) {
     await connection.rollback();
     console.error("[Prediction Place Error]", error);
-    return res.status(500).json({ 
-      success: false, 
-      message: "Une erreur est survenue lors de l'enregistrement de votre pronostic." 
+    return res.status(500).json({
+      success: false,
+      message: "Une erreur est survenue lors de l'enregistrement de votre pronostic."
     });
   } finally {
     connection.release();
   }
 };
 
-/**
- * 2. OBTENIR L'HISTORIQUE DES PRONOSTICS DE L'UTILISATEUR CONNECTÉ
- */
+/* historique user prono */
 exports.getUserPredictions = async (req, res) => {
   try {
     const userId = req.user.id;
 
-    // Récupérer les pronostics joints aux détails des matchs et des équipes
+    /* prono détail match */
     const [predictions] = await db.query(`
-      SELECT 
+      SELECT
         p.id as prediction_id,
         p.prediction as user_choice,
         p.stake,
@@ -185,9 +175,9 @@ exports.getUserPredictions = async (req, res) => {
 
   } catch (error) {
     console.error("[Prediction GetHistory Error]", error);
-    return res.status(500).json({ 
-      success: false, 
-      message: "Impossible de récupérer l'historique des pronostics." 
+    return res.status(500).json({
+      success: false,
+      message: "Impossible de récupérer l'historique des pronostics."
     });
   }
 };

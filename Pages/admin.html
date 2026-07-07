@@ -7,6 +7,7 @@
   <title>BetZone - Admin</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/utils.js"></script>
   <script src="../js/auth.js"></script>
 </head>
 
@@ -18,7 +19,7 @@
       <span>BetZone</span>
     </div>
     <nav>
-      <a href="Index.html"><img src="../images/icons/home.svg" class="nav-icon" alt=""> Home</a>
+      <a href="index.html"><img src="../images/icons/home.svg" class="nav-icon" alt=""> Home</a>
       <a href="matches.html"><img src="../images/icons/trophy.svg" class="nav-icon" alt=""> Matchs</a>
       <a href="classement.html"><img src="../images/icons/chart.svg" class="nav-icon" alt=""> Classement</a>
       <a href="profil.html"><img src="../images/icons/user.svg" class="nav-icon" alt=""> Profil</a>
@@ -28,38 +29,21 @@
       <div class="avatar-circle" id="adminAvatar"></div>
     </div>
   </header>
-
+<!-- pannel admin -->
   <div class="page-banner banner-admin">
     <div class="banner-content">
       <h2>Panel <span>Admin</span></h2>
-      <p>Saisie des scores · Redistribution automatique des points</p>
-    </div>
-    <div class="banner-stats">
-      <div class="banner-stat"><strong id="statPending">—</strong><span>paris en attente</span></div>
-      <div class="banner-sep"></div>
-      <div class="banner-stat"><strong id="statMatches">—</strong><span>matchs</span></div>
+      <p>Espace Admin</p>
     </div>
   </div>
 
   <main class="admin-container">
 
-    <!-- Message de retour -->
+    <!-- message de retour -->
     <div id="toast" class="toast hidden"></div>
 
-    <!-- Section matchs à mettre à jour -->
     <section class="admin-section">
-      <div class="section-header">
-        <h2>Matchs à saisir</h2>
-        <div class="filter-tabs">
-          <button class="tab-btn active" data-filter="upcoming">À venir</button>
-          <button class="tab-btn" data-filter="finished">Terminés</button>
-          <button class="tab-btn" data-filter="all">Tous</button>
-        </div>
-      </div>
-
-      <div id="matchesList" class="matches-admin-grid">
-        <div class="loading-state">Chargement des matchs...</div>
-      </div>
+      <div class="empty-state"> Give points ou delete user soon je pense </div>
     </section>
 
   </main>
